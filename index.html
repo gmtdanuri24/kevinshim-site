@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" id="meta-desc" content="Kevinshim 공식 허브 — AI 자동화 도구(AI Hub Helper)와 글로벌 인디 게임(태극영웅전), YouTube·Telegram 공식 채널을 한 곳에서.">
+<meta name="description" id="meta-desc" content="Kevinshim 공식 허브 — AI 자문·워크플로 설계, YouTube·Reddit·Telegram 콘텐츠 자동화, Android 앱(AI Hub Helper) 설계·개발.">
 <meta name="theme-color" content="#06060d">
-<meta property="og:title" content="Kevinshim — AI Automation Tools &amp; Global Indie Games">
-<meta property="og:description" content="AI automation tools &amp; global indie games by Kevinshim.">
+<meta property="og:title" content="Kevinshim — AI 자문 · 홍보 자동화 · 앱 설계">
+<meta property="og:description" content="AI 자문과 워크플로 설계, 글로벌 멀티채널 콘텐츠 자동화, Android 생산성 앱 설계·개발.">
 <meta property="og:type" content="website">
-<title>Kevinshim — AI 자동화 도구 &amp; 글로벌 인디 게임</title>
+<title>Kevinshim — AI 자문 · 홍보 자동화 · 앱 설계</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
   *, *::before, *::after { box-sizing: border-box; }
@@ -41,6 +41,8 @@
     --yt-bg: rgba(255, 51, 85, .14);
     --tg: #38bdf8;
     --tg-bg: rgba(56, 189, 248, .16);
+    --rd: #ff5a1f;
+    --rd-bg: rgba(255, 90, 31, .16);
     color-scheme: dark;
   }
   html[data-theme="light"] {
@@ -70,6 +72,8 @@
     --yt-bg: rgba(225, 29, 72, .10);
     --tg: #0284c7;
     --tg-bg: rgba(2, 132, 199, .10);
+    --rd: #c2410c;
+    --rd-bg: rgba(234, 88, 12, .10);
     color-scheme: light;
   }
 
@@ -213,6 +217,7 @@
   .section-sub { margin: 0; max-width: 62ch; color: var(--muted); font-size: .98rem; line-height: 1.7; word-break: keep-all; overflow-wrap: anywhere; }
 
   .grid-2 { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr; gap: 18px; }
 
   /* ---------- product cards ---------- */
   .product-card {
@@ -273,6 +278,7 @@
   .channel-icon { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; flex: 0 0 auto; }
   .channel-icon.yt { background: var(--yt-bg); color: var(--yt); }
   .channel-icon.tg { background: var(--tg-bg); color: var(--tg); }
+  .channel-icon.rd { background: var(--rd-bg); color: var(--rd); }
   .channel-body { flex: 1 1 auto; min-width: 0; }
   .channel-name { display: block; margin: 0 0 4px; font-size: 1.02rem; font-weight: 800; letter-spacing: -.01em; overflow-wrap: anywhere; }
   .channel-desc { display: block; margin: 0; color: var(--muted); font-size: .89rem; line-height: 1.58; word-break: keep-all; overflow-wrap: anywhere; }
@@ -340,6 +346,18 @@
   .notice-contact a { color: var(--cyan); font-weight: 800; text-decoration: none; }
   .notice-contact a:hover { text-decoration: underline; }
 
+  /* ---------- principles ---------- */
+  .principles-card { position: relative; overflow: hidden; border-radius: 24px; border: 1px solid var(--border); background: var(--surface); padding: 22px; }
+  .principles-card::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 140px; pointer-events: none;
+    background: radial-gradient(ellipse 60% 100% at 15% 0%, var(--violet-soft), transparent 70%);
+  }
+  .principles-grid { position: relative; display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .principle-item { border: 1px solid var(--border); background: var(--surface-2); border-radius: 16px; padding: 18px 18px 16px; }
+  .principle-head { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font-size: 1.02rem; font-weight: 800; letter-spacing: -.01em; }
+  .principle-num { font-size: .72rem; font-weight: 800; letter-spacing: .08em; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+  .principle-desc { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.66; word-break: keep-all; overflow-wrap: anywhere; }
+
   /* ---------- footer ---------- */
   .site-footer { border-top: 1px solid var(--border); padding: 34px 20px 46px; }
   .footer-inner { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
@@ -363,12 +381,18 @@
     .nav { display: inline-flex; }
     .hero { padding-top: 108px; padding-bottom: 72px; }
     .section { padding-top: 64px; padding-bottom: 64px; }
-    .grid-2 { gap: 20px; }
+    .grid-2, .grid-3 { gap: 20px; }
     .product-card { padding: 32px; }
     .notice-card { padding: 32px; }
+    .principles-card { padding: 32px; }
+    .principles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   }
   @media (min-width: 880px) {
     .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-3 .product-card { padding: 26px; }
+    .grid-3 .channel-card { padding: 20px; gap: 13px; }
+    .grid-3 .channel-icon { width: 46px; height: 46px; }
   }
   @media (max-width: 420px) {
     .wrap { padding-left: 16px; padding-right: 16px; }
@@ -379,6 +403,7 @@
     .channel-card { padding: 18px; gap: 13px; }
     .channel-icon { width: 46px; height: 46px; }
     .notice-card { padding: 22px; border-radius: 20px; }
+    .principles-card { padding: 18px; border-radius: 20px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -413,7 +438,8 @@
     </a>
 
     <nav class="nav" aria-label="Primary">
-      <a href="#products" data-i18n="nav.products">제품</a>
+      <a href="#services" data-i18n="nav.services">서비스</a>
+      <a href="#principles" data-i18n="nav.principles">원칙</a>
       <a href="#channels" data-i18n="nav.channels">채널</a>
       <a href="#notice" data-i18n="nav.notice">이용 안내</a>
     </nav>
@@ -446,8 +472,8 @@
       <span>KEVINSHIM · OFFICIAL HUB</span>
     </div>
     <h1 class="hero-title">Kevinshim</h1>
-    <p class="hero-tagline" data-i18n="hero.tagline">AI 자동화 도구 &amp; 글로벌 인디 게임을 만듭니다</p>
-    <p class="hero-desc" data-i18n="hero.desc">AI로 반복 업무를 줄이는 도구와, 한국의 이야기를 담은 인디 게임을 만듭니다. 제작 과정과 새 소식은 YouTube와 Telegram으로 전합니다.</p>
+    <p class="hero-tagline" data-i18n="hero.tagline">AI 자문 · 홍보 자동화 · 앱 설계를 합니다</p>
+    <p class="hero-desc" data-i18n="hero.desc">실무형 멀티 AI 워크플로 설계부터 글로벌 채널 운영 자동화, Android 생산성 앱 개발까지 — 검증과 보안 원칙을 지키며 직접 만들고 운영합니다.</p>
 
     <div class="hero-actions">
       <a class="btn btn-primary" href="https://www.youtube.com/@kevinshim_ai_factory" target="_blank" rel="noopener noreferrer">
@@ -458,79 +484,141 @@
         <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
         <span data-i18n="hero.telegram">Telegram 채널</span>
       </a>
+      <a class="btn btn-ghost" href="https://www.reddit.com/user/kevinshim_ai_factory/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.688-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/></svg>
+        <span data-i18n="hero.reddit">Reddit</span>
+      </a>
     </div>
 
     <ul class="hero-chips">
-      <li data-i18n="chip.1">AI 자동화 도구</li>
-      <li data-i18n="chip.2">인디 게임</li>
-      <li data-i18n="chip.3">KO · EN · JA</li>
+      <li data-i18n="chip.1">AI 자문 · 워크플로</li>
+      <li data-i18n="chip.2">콘텐츠 자동화</li>
+      <li data-i18n="chip.3">앱 설계 · Android</li>
+      <li data-i18n="chip.4">KO · EN · JA</li>
     </ul>
   </section>
 
-  <!-- ===================== PRODUCTS ===================== -->
-  <section id="products" class="section wrap">
+  <!-- ===================== SERVICES ===================== -->
+  <section id="services" class="section wrap">
     <div class="section-head reveal">
-      <p class="eyebrow">PRODUCTS</p>
-      <h2 class="section-title" data-i18n="products.title">제품</h2>
-      <p class="section-sub" data-i18n="products.sub">지금 만들고 있는 두 가지 — 모두 Google Play 출시를 준비 중입니다.</p>
+      <p class="eyebrow">WHAT I DO</p>
+      <h2 class="section-title" data-i18n="services.title">서비스</h2>
+      <p class="section-sub" data-i18n="services.sub">세 가지 축으로 AI를 실무에 붙입니다. 자문·설계에서 시작해 운영 자동화와 앱 구현까지 이어집니다.</p>
     </div>
 
-    <div class="grid-2">
-      <!-- AI Hub Helper -->
+    <div class="grid-3">
+      <!-- 01 AI Advisory & Workflow Design -->
       <article class="product-card reveal">
         <div class="product-top">
           <div class="product-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="2.6"/>
-              <circle cx="5" cy="5" r="1.8"/>
-              <circle cx="19" cy="5" r="1.8"/>
-              <circle cx="5" cy="19" r="1.8"/>
-              <circle cx="19" cy="19" r="1.8"/>
-              <path d="M10.2 10.2 6.3 6.3M13.8 10.2l3.9-3.9M10.2 13.8l-3.9 3.9M13.8 13.8l3.9 3.9"/>
+              <circle cx="12" cy="5" r="2.2"/>
+              <circle cx="5" cy="19" r="2.2"/>
+              <circle cx="19" cy="19" r="2.2"/>
+              <path d="M12 7.2v4.6M12 11.8 5 16.9M12 11.8l7 5.1"/>
             </svg>
           </div>
           <span class="product-num" aria-hidden="true">01</span>
         </div>
-        <h3 class="product-name">AI Hub Helper</h3>
-        <p class="product-sub" data-i18n="p1.sub">생산성 도구 · Android</p>
-        <p class="product-tagline" data-i18n="p1.tagline">한 번의 질문, 여러 관점의 AI 답변</p>
-        <p class="product-desc" data-i18n="p1.desc">하나의 질문을 여러 AI 앱에 보내고, 돌아온 답변을 한곳에서 모아 비교·요약하는 생산성 도구입니다. 데이터는 기기 안에서만 처리되고 별도 회원가입이 없습니다.</p>
+        <h3 class="product-name" data-i18n="s1.name">AI 자문 · 워크플로 컨설팅</h3>
+        <p class="product-sub" data-i18n="s1.sub">AI Advisory &amp; Workflow Design</p>
+        <p class="product-tagline" data-i18n="s1.tagline">멀티 AI 분업으로 반복 업무를 줄입니다</p>
+        <p class="product-desc" data-i18n="s1.desc">업무에 맞는 멀티 AI 분업 체계를 설계합니다. 무료·저비용 도구를 조합한 자동화 아키텍처와 검증·보안 원칙까지 한 번에 정리합니다.</p>
         <ul class="tags">
-          <li data-i18n="p1.tag1">생산성</li>
-          <li>multi-AI</li>
-          <li>Android</li>
+          <li data-i18n="s1.tag1">워크플로 설계</li>
+          <li data-i18n="s1.tag2">멀티 AI 분업</li>
+          <li data-i18n="s1.tag3">저비용 자동화</li>
+          <li data-i18n="s1.tag4">검증 · 보안 원칙</li>
         </ul>
         <div class="product-footer">
-          <span class="status-pill"><span class="dot" aria-hidden="true"></span><span data-i18n="status.soon">Google Play 출시 준비 중</span></span>
-          <span class="product-platform">Google Play</span>
+          <span class="status-pill"><span class="dot" aria-hidden="true"></span><span data-i18n="s1.pill">실무 자문</span></span>
+          <span class="product-platform" data-i18n="s1.platform">Multi-AI Workflow</span>
         </div>
       </article>
 
-      <!-- 태극영웅전 -->
+      <!-- 02 AI Marketing & Content Automation -->
       <article class="product-card reveal">
         <div class="product-top">
           <div class="product-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 3 4.5 6v5.4c0 4.4 3.1 7.6 7.5 9.6 4.4-2 7.5-5.2 7.5-9.6V6L12 3z"/>
-              <path d="m9 12 2.2 2.2L15.2 10"/>
+              <path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/>
+              <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>
             </svg>
           </div>
           <span class="product-num" aria-hidden="true">02</span>
         </div>
-        <h3 class="product-name" data-i18n="p2.name">태극영웅전</h3>
-        <p class="product-sub" data-i18n="p2.sub">Taegeuk Heroes</p>
-        <p class="product-tagline" data-i18n="p2.tagline">KO/EN/JA 3개국어 글로벌 역사 인디 게임</p>
-        <p class="product-desc" data-i18n="p2.desc">한국의 역사와 영웅 이야기를 한국어·영어·일본어 3개국어로 담은 글로벌 역사 인디 게임입니다. Google Play 출시를 준비 중입니다.</p>
+        <h3 class="product-name" data-i18n="s2.name">AI 홍보 · 콘텐츠 자동화</h3>
+        <p class="product-sub" data-i18n="s2.sub">AI Marketing &amp; Content Automation</p>
+        <p class="product-tagline" data-i18n="s2.tagline">YouTube · Reddit · Telegram 멀티채널 운영</p>
+        <p class="product-desc" data-i18n="s2.desc">YouTube·Reddit·Telegram 등 글로벌 채널을 자동 브리핑과 요약 파이프라인으로 운영합니다. 콘텐츠 제작·배포·정리를 반복 가능한 흐름으로 만듭니다.</p>
         <ul class="tags">
-          <li data-i18n="p2.tag1">역사</li>
-          <li data-i18n="p2.tag2">인디 게임</li>
-          <li>KO · EN · JA</li>
+          <li data-i18n="s2.tag1">글로벌 멀티채널</li>
+          <li data-i18n="s2.tag2">자동 브리핑</li>
+          <li data-i18n="s2.tag3">요약 파이프라인</li>
+          <li data-i18n="s2.tag4">콘텐츠 운영</li>
         </ul>
         <div class="product-footer">
-          <span class="status-pill"><span class="dot" aria-hidden="true"></span><span data-i18n="status.soon">Google Play 출시 준비 중</span></span>
+          <span class="status-pill"><span class="dot" aria-hidden="true"></span><span data-i18n="s2.pill">멀티채널 운영</span></span>
+          <span class="product-platform" data-i18n="s2.platform">YouTube · Reddit · Telegram</span>
+        </div>
+      </article>
+
+      <!-- 03 AI App Architecture & Engineering -->
+      <article class="product-card reveal">
+        <div class="product-top">
+          <div class="product-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="2.5" width="12" height="19" rx="2.5"/>
+              <path d="m9.8 9.5-1.8 2 1.8 2M14.2 9.5l1.8 2-1.8 2"/>
+            </svg>
+          </div>
+          <span class="product-num" aria-hidden="true">03</span>
+        </div>
+        <h3 class="product-name" data-i18n="s3.name">AI 앱 설계 · 개발</h3>
+        <p class="product-sub" data-i18n="s3.sub">AI App Architecture &amp; Engineering</p>
+        <p class="product-tagline" data-i18n="s3.tagline">생산성·자동화 도구를 설계하고 출시합니다</p>
+        <p class="product-desc" data-i18n="s3.desc">Android 생산성·자동화 앱 AI Hub Helper를 설계하고 Google Play 출시를 준비합니다. 데이터는 기기 안에서 처리하고 별도 회원가입이 없습니다.</p>
+        <ul class="tags">
+          <li>AI Hub Helper</li>
+          <li>Android</li>
+          <li data-i18n="s3.tag1">생산성 도구</li>
+          <li data-i18n="s3.tag2">자동화</li>
+        </ul>
+        <div class="product-footer">
+          <span class="status-pill"><span class="dot" aria-hidden="true"></span><span data-i18n="s3.pill">Google Play 출시 준비 중</span></span>
           <span class="product-platform">Google Play</span>
         </div>
       </article>
+    </div>
+  </section>
+
+  <!-- ===================== PRINCIPLES ===================== -->
+  <section id="principles" class="section wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">HOW I WORK</p>
+      <h2 class="section-title" data-i18n="principles.title">일하는 원칙</h2>
+      <p class="section-sub" data-i18n="principles.sub">AI를 도입할 때 가장 중요한 건 도구가 아니라 원칙입니다.</p>
+    </div>
+
+    <div class="principles-card reveal">
+      <div class="principles-grid">
+        <div class="principle-item">
+          <h3 class="principle-head"><span class="principle-num" aria-hidden="true">01</span><span data-i18n="pr.1.t">저비용 우선</span></h3>
+          <p class="principle-desc" data-i18n="pr.1.d">무료·오픈소스 도구를 먼저 조합하고, 꼭 필요한 곳에만 비용을 씁니다.</p>
+        </div>
+        <div class="principle-item">
+          <h3 class="principle-head"><span class="principle-num" aria-hidden="true">02</span><span data-i18n="pr.2.t">검증 우선</span></h3>
+          <p class="principle-desc" data-i18n="pr.2.d">AI의 답은 그대로 쓰지 않고 교차 검증해 사실과 추측을 구분합니다.</p>
+        </div>
+        <div class="principle-item">
+          <h3 class="principle-head"><span class="principle-num" aria-hidden="true">03</span><span data-i18n="pr.3.t">보안·개인정보 최소화</span></h3>
+          <p class="principle-desc" data-i18n="pr.3.d">꼭 필요한 정보만 다루고, 공개 채널에 개인정보를 남기지 않습니다.</p>
+        </div>
+        <div class="principle-item">
+          <h3 class="principle-head"><span class="principle-num" aria-hidden="true">04</span><span data-i18n="pr.4.t">법·저작권 준수</span></h3>
+          <p class="principle-desc" data-i18n="pr.4.d">참고 자료를 그대로 옮기지 않고, 권리를 침해하지 않는 선에서 새로 만듭니다.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -542,14 +630,14 @@
       <p class="section-sub" data-i18n="channels.sub">직접 운영하는 공식 채널입니다. 새 영상과 업데이트 소식을 가장 먼저 받아보세요.</p>
     </div>
 
-    <div class="grid-2">
+    <div class="grid-3">
       <a class="channel-card reveal" href="https://www.youtube.com/@kevinshim_ai_factory" target="_blank" rel="noopener noreferrer">
         <span class="channel-icon yt" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="27" height="27" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
         </span>
         <span class="channel-body">
           <span class="channel-name">YouTube · @kevinshim_ai_factory</span>
-          <span class="channel-desc" data-i18n="ch.yt.desc">AI 자동화 실험과 제작 과정, 게임 개발 일지를 영상으로 공유합니다.</span>
+          <span class="channel-desc" data-i18n="ch.yt.desc">AI 자동화 실험과 워크플로 설계, 앱 제작 과정을 영상으로 공유합니다.</span>
         </span>
         <span class="channel-arrow" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -562,7 +650,20 @@
         </span>
         <span class="channel-body">
           <span class="channel-name">Telegram · @kevinshim_ai_factory</span>
-          <span class="channel-desc" data-i18n="ch.tg.desc">새 영상·제품 업데이트·출시 소식을 공개 방송 채널로 전합니다.</span>
+          <span class="channel-desc" data-i18n="ch.tg.desc">새 영상·제품 업데이트·자동 브리핑 소식을 공개 방송 채널로 전합니다.</span>
+        </span>
+        <span class="channel-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+
+      <a class="channel-card reveal" href="https://www.reddit.com/user/kevinshim_ai_factory/" target="_blank" rel="noopener noreferrer">
+        <span class="channel-icon rd" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="27" height="27" fill="currentColor"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.688-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/></svg>
+        </span>
+        <span class="channel-body">
+          <span class="channel-name">Reddit · u/kevinshim_ai_factory</span>
+          <span class="channel-desc" data-i18n="ch.rd.desc">글로벌 커뮤니티에 AI 자동화와 앱 소식을 나누고 피드백을 주고받습니다.</span>
         </span>
         <span class="channel-arrow" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -610,14 +711,16 @@
     <div class="notice-card reveal">
       <ul class="notice-list">
         <li data-i18n="notice.1">이 페이지는 Kevinshim의 공식 소개 허브입니다. 사이트 자체는 회원가입·광고·추적 쿠키 없이 동작하며, 개인정보를 수집하지 않습니다.</li>
-        <li data-i18n="notice.2">YouTube, Telegram, Google Play 등 외부 링크로 이동하면 각 서비스의 약관과 개인정보처리방침이 적용됩니다.</li>
-        <li data-i18n="notice.3">제품명·로고·영상·게임 콘텐츠의 저작권은 Kevinshim에 있으며, 언급된 제3자 서비스의 상표는 각 권리자에게 귀속됩니다.</li>
-        <li data-i18n="notice.4">출시 예정 제품의 명칭·기능·일정은 변경될 수 있습니다. 개인정보 처리 방식은 개인정보처리방침에서 확인하세요.</li>
+        <li data-i18n="notice.2">YouTube, Telegram, Reddit, Google Play 등 외부 링크로 이동하면 각 서비스의 약관과 개인정보처리방침이 적용됩니다.</li>
+        <li data-i18n="notice.3">제품명·로고·영상·콘텐츠의 저작권은 Kevinshim에 있으며, 언급된 제3자 서비스의 상표는 각 권리자에게 귀속됩니다.</li>
+        <li data-i18n="notice.4">자문·협업 문의는 공식 채널(Telegram·Reddit) 메시지로 받습니다. 안내하는 내용은 일반적인 정보이며 법률·세무 등 전문 자문이 아닙니다.</li>
+        <li data-i18n="notice.5">출시 예정 제품의 명칭·기능·일정은 변경될 수 있습니다. 개인정보 처리 방식은 개인정보처리방침에서 확인하세요.</li>
       </ul>
       <p class="notice-contact">
         <span data-i18n="notice.contact">문의</span>
         <a href="https://www.youtube.com/@kevinshim_ai_factory" target="_blank" rel="noopener noreferrer">YouTube</a>
         <a href="https://t.me/kevinshim_ai_factory" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="https://www.reddit.com/user/kevinshim_ai_factory/" target="_blank" rel="noopener noreferrer">Reddit</a>
       </p>
     </div>
   </section>
@@ -640,10 +743,11 @@
       <span>Kevinshim</span>
     </a>
     <ul class="footer-nav">
-      <li><a href="privacy/index.html" data-privacy-link data-i18n="footer.privacy">개인정보처리방침</a></li>
+      <li><a href="./privacy/index.html" data-privacy-link data-i18n="footer.privacy">개인정보처리방침</a></li>
       <li><a href="#notice" data-i18n="footer.notice">이용 안내</a></li>
       <li><a href="https://www.youtube.com/@kevinshim_ai_factory" target="_blank" rel="noopener noreferrer">YouTube</a></li>
       <li><a href="https://t.me/kevinshim_ai_factory" target="_blank" rel="noopener noreferrer">Telegram</a></li>
+      <li><a href="https://www.reddit.com/user/kevinshim_ai_factory/" target="_blank" rel="noopener noreferrer">Reddit</a></li>
     </ul>
     <p class="footer-copy">© 2026 Kevinshim. All rights reserved.</p>
   </div>
@@ -659,44 +763,75 @@
 
   var I18N = {
     ko: {
-      'meta.title': 'Kevinshim — AI 자동화 도구 & 글로벌 인디 게임',
-      'meta.desc': 'Kevinshim 공식 허브 — AI 자동화 도구(AI Hub Helper)와 글로벌 인디 게임(태극영웅전), YouTube·Telegram 공식 채널을 한 곳에서.',
-      'nav.products': '제품',
+      'meta.title': 'Kevinshim — AI 자문 · 홍보 자동화 · 앱 설계',
+      'meta.desc': 'Kevinshim 공식 허브 — AI 자문·워크플로 설계, YouTube·Reddit·Telegram 콘텐츠 자동화, Android 앱(AI Hub Helper) 설계·개발.',
+      'nav.services': '서비스',
+      'nav.principles': '원칙',
       'nav.channels': '채널',
       'nav.notice': '이용 안내',
-      'hero.tagline': 'AI 자동화 도구 & 글로벌 인디 게임을 만듭니다',
-      'hero.desc': 'AI로 반복 업무를 줄이는 도구와, 한국의 이야기를 담은 인디 게임을 만듭니다. 제작 과정과 새 소식은 YouTube와 Telegram으로 전합니다.',
+      'hero.tagline': 'AI 자문 · 홍보 자동화 · 앱 설계를 합니다',
+      'hero.desc': '실무형 멀티 AI 워크플로 설계부터 글로벌 채널 운영 자동화, Android 생산성 앱 개발까지 — 검증과 보안 원칙을 지키며 직접 만들고 운영합니다.',
       'hero.youtube': 'YouTube 채널',
       'hero.telegram': 'Telegram 채널',
-      'chip.1': 'AI 자동화 도구',
-      'chip.2': '인디 게임',
-      'chip.3': 'KO · EN · JA',
-      'products.title': '제품',
-      'products.sub': '지금 만들고 있는 두 가지 — 모두 Google Play 출시를 준비 중입니다.',
-      'p1.sub': '생산성 도구 · Android',
-      'p1.tagline': '한 번의 질문, 여러 관점의 AI 답변',
-      'p1.desc': '하나의 질문을 여러 AI 앱에 보내고, 돌아온 답변을 한곳에서 모아 비교·요약하는 생산성 도구입니다. 데이터는 기기 안에서만 처리되고 별도 회원가입이 없습니다.',
-      'p1.tag1': '생산성',
-      'p2.name': '태극영웅전',
-      'p2.sub': 'Taegeuk Heroes',
-      'p2.tagline': 'KO/EN/JA 3개국어 글로벌 역사 인디 게임',
-      'p2.desc': '한국의 역사와 영웅 이야기를 한국어·영어·일본어 3개국어로 담은 글로벌 역사 인디 게임입니다. Google Play 출시를 준비 중입니다.',
-      'p2.tag1': '역사',
-      'p2.tag2': '인디 게임',
-      'status.soon': 'Google Play 출시 준비 중',
+      'hero.reddit': 'Reddit',
+      'chip.1': 'AI 자문 · 워크플로',
+      'chip.2': '콘텐츠 자동화',
+      'chip.3': '앱 설계 · Android',
+      'chip.4': 'KO · EN · JA',
+      'services.title': '서비스',
+      'services.sub': '세 가지 축으로 AI를 실무에 붙입니다. 자문·설계에서 시작해 운영 자동화와 앱 구현까지 이어집니다.',
+      's1.name': 'AI 자문 · 워크플로 컨설팅',
+      's1.sub': 'AI Advisory & Workflow Design',
+      's1.tagline': '멀티 AI 분업으로 반복 업무를 줄입니다',
+      's1.desc': '업무에 맞는 멀티 AI 분업 체계를 설계합니다. 무료·저비용 도구를 조합한 자동화 아키텍처와 검증·보안 원칙까지 한 번에 정리합니다.',
+      's1.tag1': '워크플로 설계',
+      's1.tag2': '멀티 AI 분업',
+      's1.tag3': '저비용 자동화',
+      's1.tag4': '검증 · 보안 원칙',
+      's1.pill': '실무 자문',
+      's1.platform': 'Multi-AI Workflow',
+      's2.name': 'AI 홍보 · 콘텐츠 자동화',
+      's2.sub': 'AI Marketing & Content Automation',
+      's2.tagline': 'YouTube · Reddit · Telegram 멀티채널 운영',
+      's2.desc': 'YouTube·Reddit·Telegram 등 글로벌 채널을 자동 브리핑과 요약 파이프라인으로 운영합니다. 콘텐츠 제작·배포·정리를 반복 가능한 흐름으로 만듭니다.',
+      's2.tag1': '글로벌 멀티채널',
+      's2.tag2': '자동 브리핑',
+      's2.tag3': '요약 파이프라인',
+      's2.tag4': '콘텐츠 운영',
+      's2.pill': '멀티채널 운영',
+      's2.platform': 'YouTube · Reddit · Telegram',
+      's3.name': 'AI 앱 설계 · 개발',
+      's3.sub': 'AI App Architecture & Engineering',
+      's3.tagline': '생산성·자동화 도구를 설계하고 출시합니다',
+      's3.desc': 'Android 생산성·자동화 앱 AI Hub Helper를 설계하고 Google Play 출시를 준비합니다. 데이터는 기기 안에서 처리하고 별도 회원가입이 없습니다.',
+      's3.tag1': '생산성 도구',
+      's3.tag2': '자동화',
+      's3.pill': 'Google Play 출시 준비 중',
+      'principles.title': '일하는 원칙',
+      'principles.sub': 'AI를 도입할 때 가장 중요한 건 도구가 아니라 원칙입니다.',
+      'pr.1.t': '저비용 우선',
+      'pr.1.d': '무료·오픈소스 도구를 먼저 조합하고, 꼭 필요한 곳에만 비용을 씁니다.',
+      'pr.2.t': '검증 우선',
+      'pr.2.d': 'AI의 답은 그대로 쓰지 않고 교차 검증해 사실과 추측을 구분합니다.',
+      'pr.3.t': '보안·개인정보 최소화',
+      'pr.3.d': '꼭 필요한 정보만 다루고, 공개 채널에 개인정보를 남기지 않습니다.',
+      'pr.4.t': '법·저작권 준수',
+      'pr.4.d': '참고 자료를 그대로 옮기지 않고, 권리를 침해하지 않는 선에서 새로 만듭니다.',
       'channels.title': '공식 채널',
       'channels.sub': '직접 운영하는 공식 채널입니다. 새 영상과 업데이트 소식을 가장 먼저 받아보세요.',
-      'ch.yt.desc': 'AI 자동화 실험과 제작 과정, 게임 개발 일지를 영상으로 공유합니다.',
-      'ch.tg.desc': '새 영상·제품 업데이트·출시 소식을 공개 방송 채널로 전합니다.',
+      'ch.yt.desc': 'AI 자동화 실험과 워크플로 설계, 앱 제작 과정을 영상으로 공유합니다.',
+      'ch.tg.desc': '새 영상·제품 업데이트·자동 브리핑 소식을 공개 방송 채널로 전합니다.',
+      'ch.rd.desc': '글로벌 커뮤니티에 AI 자동화와 앱 소식을 나누고 피드백을 주고받습니다.',
       'shorts.title': '대표 쇼츠',
       'short.ko.title': '한국어 1호 쇼츠 · Kevinshim AI Factory',
       'short.en.title': 'English #1 · Kevinshim AI Factory',
       'short.watch': 'Shorts 보기',
       'notice.title': '이용 안내',
       'notice.1': '이 페이지는 Kevinshim의 공식 소개 허브입니다. 사이트 자체는 회원가입·광고·추적 쿠키 없이 동작하며, 개인정보를 수집하지 않습니다.',
-      'notice.2': 'YouTube, Telegram, Google Play 등 외부 링크로 이동하면 각 서비스의 약관과 개인정보처리방침이 적용됩니다.',
-      'notice.3': '제품명·로고·영상·게임 콘텐츠의 저작권은 Kevinshim에 있으며, 언급된 제3자 서비스의 상표는 각 권리자에게 귀속됩니다.',
-      'notice.4': '출시 예정 제품의 명칭·기능·일정은 변경될 수 있습니다. 개인정보 처리 방식은 개인정보처리방침에서 확인하세요.',
+      'notice.2': 'YouTube, Telegram, Reddit, Google Play 등 외부 링크로 이동하면 각 서비스의 약관과 개인정보처리방침이 적용됩니다.',
+      'notice.3': '제품명·로고·영상·콘텐츠의 저작권은 Kevinshim에 있으며, 언급된 제3자 서비스의 상표는 각 권리자에게 귀속됩니다.',
+      'notice.4': '자문·협업 문의는 공식 채널(Telegram·Reddit) 메시지로 받습니다. 안내하는 내용은 일반적인 정보이며 법률·세무 등 전문 자문이 아닙니다.',
+      'notice.5': '출시 예정 제품의 명칭·기능·일정은 변경될 수 있습니다. 개인정보 처리 방식은 개인정보처리방침에서 확인하세요.',
       'notice.contact': '문의',
       'footer.privacy': '개인정보처리방침',
       'footer.notice': '이용 안내',
@@ -704,44 +839,75 @@
       'theme.aria.light': '어두운 테마로 전환'
     },
     en: {
-      'meta.title': 'Kevinshim — AI Automation Tools & Global Indie Games',
-      'meta.desc': 'Official hub of Kevinshim — AI automation tools (AI Hub Helper), a global indie game (Taegeuk Heroes), and official YouTube and Telegram channels.',
-      'nav.products': 'Products',
+      'meta.title': 'Kevinshim — AI Advisory, Content Automation & App Engineering',
+      'meta.desc': 'Official hub of Kevinshim — AI advisory and workflow design, content automation across YouTube, Reddit and Telegram, and Android app engineering (AI Hub Helper).',
+      'nav.services': 'Services',
+      'nav.principles': 'Principles',
       'nav.channels': 'Channels',
       'nav.notice': 'Notice',
-      'hero.tagline': 'Building AI automation tools & global indie games',
-      'hero.desc': 'I build tools that cut repetitive work with AI and an indie game rooted in Korean history. Follow the making-of and updates on YouTube and Telegram.',
+      'hero.tagline': 'AI advisory, content automation & app engineering',
+      'hero.desc': 'From hands-on multi-AI workflow design and automated global channel operations to Android productivity apps — I build and run them myself, with verification and security first.',
       'hero.youtube': 'YouTube Channel',
       'hero.telegram': 'Telegram Channel',
-      'chip.1': 'AI Automation',
-      'chip.2': 'Indie Games',
-      'chip.3': 'KO · EN · JA',
-      'products.title': 'Products',
-      'products.sub': 'Two things in the works — both preparing for launch on Google Play.',
-      'p1.sub': 'Productivity tool · Android',
-      'p1.tagline': 'One question, multiple AI perspectives',
-      'p1.desc': 'A productivity tool that sends one question to several AI apps and gathers their answers in one place to compare and summarize. Data is processed only on your device, and no account is required.',
-      'p1.tag1': 'Productivity',
-      'p2.name': 'Taegeuk Heroes',
-      'p2.sub': '태극영웅전',
-      'p2.tagline': 'A global historical indie game in Korean, English & Japanese',
-      'p2.desc': 'A global historical indie game that tells the stories of Korean history and heroes in Korean, English, and Japanese. Preparing for launch on Google Play.',
-      'p2.tag1': 'History',
-      'p2.tag2': 'Indie Game',
-      'status.soon': 'Coming soon to Google Play',
+      'hero.reddit': 'Reddit',
+      'chip.1': 'AI Advisory & Workflow',
+      'chip.2': 'Content Automation',
+      'chip.3': 'App Engineering · Android',
+      'chip.4': 'KO · EN · JA',
+      'services.title': 'Services',
+      'services.sub': 'Three pillars for putting AI to work — from advisory and workflow design to automated operations and app delivery.',
+      's1.name': 'AI Advisory & Workflow Consulting',
+      's1.sub': 'Advisory · Workflow Design',
+      's1.tagline': 'Cut repetitive work with a multi-AI division of labour',
+      's1.desc': 'I design a multi-AI workflow that fits your actual work — a low-cost automation architecture built from free and affordable tools, together with verification and security principles.',
+      's1.tag1': 'Workflow Design',
+      's1.tag2': 'Multi-AI Workflow',
+      's1.tag3': 'Low-Cost Automation',
+      's1.tag4': 'Verification & Security',
+      's1.pill': 'Advisory',
+      's1.platform': 'Multi-AI Workflow',
+      's2.name': 'AI Marketing & Content Automation',
+      's2.sub': 'Marketing · Content Automation',
+      's2.tagline': 'YouTube · Reddit · Telegram multi-channel operations',
+      's2.desc': 'I run global channels such as YouTube, Reddit and Telegram with automated briefings and summarisation pipelines, turning creation, distribution and curation into a repeatable flow.',
+      's2.tag1': 'Global Multi-Channel',
+      's2.tag2': 'Automated Briefing',
+      's2.tag3': 'Summary Pipeline',
+      's2.tag4': 'Content Operations',
+      's2.pill': 'Multi-Channel Ops',
+      's2.platform': 'YouTube · Reddit · Telegram',
+      's3.name': 'AI App Architecture & Engineering',
+      's3.sub': 'App Architecture · Engineering',
+      's3.tagline': 'Designing and shipping productivity & automation tools',
+      's3.desc': 'I design Android productivity and automation apps such as AI Hub Helper, preparing for launch on Google Play. Data stays on the device and no account is required.',
+      's3.tag1': 'Productivity',
+      's3.tag2': 'Automation',
+      's3.pill': 'Coming soon to Google Play',
+      'principles.title': 'How I Work',
+      'principles.sub': 'When bringing AI into real work, principles matter more than tools.',
+      'pr.1.t': 'Low Cost First',
+      'pr.1.d': 'Free and open-source tools come first; paid options only where they earn their place.',
+      'pr.2.t': 'Verify First',
+      'pr.2.d': 'AI answers are cross-checked, not copied — facts and guesses are kept apart.',
+      'pr.3.t': 'Minimum Data',
+      'pr.3.d': 'Only the data that is needed is used, and no personal information is left on public channels.',
+      'pr.4.t': 'Law & Copyright',
+      'pr.4.d': 'Reference material is never copied as-is; new work is made without infringing rights.',
       'channels.title': 'Official Channels',
       'channels.sub': 'Official channels run by Kevinshim. Get new videos and update news first.',
-      'ch.yt.desc': 'AI automation experiments, the making-of, and game dev logs — in video.',
-      'ch.tg.desc': 'New videos, product updates, and launch news on the public broadcast channel.',
+      'ch.yt.desc': 'AI automation experiments, workflow design, and app making-of — in video.',
+      'ch.tg.desc': 'New videos, product updates, and automated briefing news on the public broadcast channel.',
+      'ch.rd.desc': 'Sharing AI automation and app news with a global community and trading feedback.',
       'shorts.title': 'Featured Shorts',
       'short.ko.title': 'Korean #1 · Kevinshim AI Factory',
       'short.en.title': 'English #1 · Kevinshim AI Factory',
       'short.watch': 'Watch Short',
       'notice.title': 'Notice',
       'notice.1': 'This page is the official hub of Kevinshim. The site itself runs without sign-ups, ads, or tracking cookies and does not collect personal information.',
-      'notice.2': 'External links such as YouTube, Telegram, and Google Play lead to services governed by their own terms and privacy policies.',
-      'notice.3': 'Copyright in product names, logos, videos, and game content belongs to Kevinshim. Third-party service trademarks belong to their respective owners.',
-      'notice.4': 'Names, features, and schedules of unreleased products may change. See the Privacy Policy for details on how personal information is handled.',
+      'notice.2': 'External links such as YouTube, Telegram, Reddit, and Google Play lead to services governed by their own terms and privacy policies.',
+      'notice.3': 'Copyright in product names, logos, videos, and content belongs to Kevinshim. Third-party service trademarks belong to their respective owners.',
+      'notice.4': 'For advisory or collaboration enquiries, message me on the official channels (Telegram or Reddit). Everything shared is general information, not legal, tax, or other professional advice.',
+      'notice.5': 'Names, features, and schedules of unreleased products may change. See the Privacy Policy for details on how personal information is handled.',
       'notice.contact': 'Contact',
       'footer.privacy': 'Privacy Policy',
       'footer.notice': 'Notice',
@@ -749,44 +915,75 @@
       'theme.aria.light': 'Switch to dark theme'
     },
     ja: {
-      'meta.title': 'Kevinshim — AI自動化ツール＆グローバルインディーゲーム',
-      'meta.desc': 'Kevinshim 公式ハブ — AI自動化ツール（AI Hub Helper）、グローバル向けインディーゲーム（태극영웅전 / Taegeuk Heroes）、公式YouTube・Telegramチャンネルをまとめたページです。',
-      'nav.products': '製品',
+      'meta.title': 'Kevinshim — AIアドバイザリー・コンテンツ自動化・アプリ設計',
+      'meta.desc': 'Kevinshim 公式ハブ — AIアドバイザリーとワークフロー設計、YouTube・Reddit・Telegramでのコンテンツ自動化、Androidアプリ（AI Hub Helper）の設計・開発。',
+      'nav.services': 'サービス',
+      'nav.principles': '原則',
       'nav.channels': 'チャンネル',
       'nav.notice': 'ご利用案内',
-      'hero.tagline': 'AI自動化ツールとグローバル向けインディーゲームを開発しています',
-      'hero.desc': 'AIで繰り返し作業を減らすツールと、韓国の歴史を描いたインディーゲームを作っています。制作の過程や最新情報はYouTubeとTelegramで発信します。',
+      'hero.tagline': 'AIアドバイザリー・コンテンツ自動化・アプリ設計を行います',
+      'hero.desc': '実務的なマルチAIワークフローの設計から、グローバルチャンネル運営の自動化、Android向け生産性アプリの開発まで。検証とセキュリティの原則を守り、自ら作って運営します。',
       'hero.youtube': 'YouTube チャンネル',
       'hero.telegram': 'Telegram チャンネル',
-      'chip.1': 'AI自動化ツール',
-      'chip.2': 'インディーゲーム',
-      'chip.3': 'KO · EN · JA',
-      'products.title': '製品',
-      'products.sub': '現在制作中の2作品 — どちらもGoogle Playでのリリース準備中です。',
-      'p1.sub': '生産性ツール · Android',
-      'p1.tagline': 'ひとつの質問に、複数のAIから多角的な回答',
-      'p1.desc': 'ひとつの質問を複数のAIアプリに送り、返ってきた回答を一か所に集めて比較・要約する生産性ツールです。データは端末内だけで処理され、会員登録は不要です。',
-      'p1.tag1': '生産性',
-      'p2.name': 'Taegeuk Heroes',
-      'p2.sub': '태극영웅전（太極英雄伝）',
-      'p2.tagline': '韓国語・英語・日本語の3言語対応、歴史インディーゲーム',
-      'p2.desc': '韓国の歴史と英雄たちの物語を韓国語・英語・日本語の3言語で描いた、グローバルな歴史インディーゲームです。Google Playでのリリースを準備中です。',
-      'p2.tag1': '歴史',
-      'p2.tag2': 'インディーゲーム',
-      'status.soon': 'Google Play 配信準備中',
+      'hero.reddit': 'Reddit',
+      'chip.1': 'AIアドバイザリー・ワークフロー',
+      'chip.2': 'コンテンツ自動化',
+      'chip.3': 'アプリ設計・Android',
+      'chip.4': 'KO · EN · JA',
+      'services.title': 'サービス',
+      'services.sub': 'AIを実務に活かす3つの柱 — アドバイザリーと設計から、運用の自動化、アプリの実装まで。',
+      's1.name': 'AIアドバイザリー・ワークフロー設計',
+      's1.sub': 'AI Advisory & Workflow Design',
+      's1.tagline': 'マルチAIの分業で、繰り返し作業を減らす',
+      's1.desc': '実務に合ったマルチAIの分業体制を設計します。無料・低コストのツールを組み合わせた自動化アーキテクチャと、検証・セキュリティの原則までまとめて整理します。',
+      's1.tag1': 'ワークフロー設計',
+      's1.tag2': 'マルチAI分業',
+      's1.tag3': '低コスト自動化',
+      's1.tag4': '検証・セキュリティ',
+      's1.pill': '実務アドバイザリー',
+      's1.platform': 'Multi-AI Workflow',
+      's2.name': 'AIマーケティング・コンテンツ自動化',
+      's2.sub': 'AI Marketing & Content Automation',
+      's2.tagline': 'YouTube・Reddit・Telegram マルチチャンネル運用',
+      's2.desc': 'YouTube・Reddit・Telegram などのグローバルチャンネルを、自動ブリーフィングと要約パイプラインで運営します。制作・配信・整理を繰り返せる流れにします。',
+      's2.tag1': 'グローバル多チャンネル',
+      's2.tag2': '自動ブリーフィング',
+      's2.tag3': '要約パイプライン',
+      's2.tag4': 'コンテンツ運用',
+      's2.pill': 'マルチチャンネル運用',
+      's2.platform': 'YouTube · Reddit · Telegram',
+      's3.name': 'AIアプリ設計・開発',
+      's3.sub': 'AI App Architecture & Engineering',
+      's3.tagline': '生産性・自動化ツールを設計し、リリースする',
+      's3.desc': 'Android 向けの生産性・自動化アプリ「AI Hub Helper」などを設計し、Google Play でのリリースを準備しています。データは端末内で処理し、会員登録は不要です。',
+      's3.tag1': '生産性ツール',
+      's3.tag2': '自動化',
+      's3.pill': 'Google Play 配信準備中',
+      'principles.title': '仕事の原則',
+      'principles.sub': 'AIを実務に取り入れるとき、大切なのはツールより原則です。',
+      'pr.1.t': '低コスト優先',
+      'pr.1.d': '無料・オープンソースのツールを先に組み合わせ、本当に必要な場所にだけコストをかけます。',
+      'pr.2.t': '検証優先',
+      'pr.2.d': 'AIの回答はそのまま使わず、クロスチェックで事実と推測を分けます。',
+      'pr.3.t': 'セキュリティ・個人情報の最小化',
+      'pr.3.d': '必要な情報だけを扱い、公開チャンネルに個人情報を残しません。',
+      'pr.4.t': '法務・著作権の遵守',
+      'pr.4.d': '参考資料をそのまま写さず、権利を侵害しない形で新しく作ります。',
       'channels.title': '公式チャンネル',
       'channels.sub': '本人が運営する公式チャンネルです。新しい動画と更新情報をいち早くお届けします。',
-      'ch.yt.desc': 'AI自動化の実験や制作の過程、ゲーム開発日誌を動画で発信しています。',
-      'ch.tg.desc': '新着動画・製品アップデート・リリース情報を公開ブロードキャストチャンネルでお届けします。',
+      'ch.yt.desc': 'AI自動化の実験やワークフロー設計、アプリ制作の過程を動画で発信しています。',
+      'ch.tg.desc': '新着動画・製品アップデート・自動ブリーフィングの情報を公開ブロードキャストチャンネルでお届けします。',
+      'ch.rd.desc': 'AI自動化やアプリの情報をグローバルコミュニティで共有し、フィードバックを交換しています。',
       'shorts.title': '注目のショート',
       'short.ko.title': '韓国語 #1 · Kevinshim AI Factory',
       'short.en.title': 'English #1 · Kevinshim AI Factory',
       'short.watch': 'ショートを見る',
       'notice.title': 'ご利用案内',
       'notice.1': 'このページはKevinshimの公式ハブです。このサイト自体は会員登録・広告・トラッキングCookieを使用しておらず、個人情報を収集しません。',
-      'notice.2': 'YouTube、Telegram、Google Playなどの外部リンク先では、各サービスの利用規約およびプライバシーポリシーが適用されます。',
-      'notice.3': '製品名・ロゴ・動画・ゲームコンテンツの著作権はKevinshimに帰属します。第三者サービスの商標は各権利者に帰属します。',
-      'notice.4': 'リリース予定製品の名称・機能・スケジュールは変更される場合があります。個人情報の取り扱いの詳細はプライバシーポリシーをご確認ください。',
+      'notice.2': 'YouTube、Telegram、Reddit、Google Playなどの外部リンク先では、各サービスの利用規約およびプライバシーポリシーが適用されます。',
+      'notice.3': '製品名・ロゴ・動画・コンテンツの著作権はKevinshimに帰属します。第三者サービスの商標は各権利者に帰属します。',
+      'notice.4': 'アドバイザリー・コラボレーションのご相談は公式チャンネル（Telegram・Reddit）のメッセージで受け付けています。掲載内容は一般的な情報であり、法律・税務などの専門的な助言ではありません。',
+      'notice.5': 'リリース予定製品の名称・機能・スケジュールは変更される場合があります。個人情報の取り扱いの詳細はプライバシーポリシーをご確認ください。',
       'notice.contact': 'お問い合わせ',
       'footer.privacy': 'プライバシーポリシー',
       'footer.notice': 'ご利用案内',
@@ -840,13 +1037,15 @@
     });
     root.setAttribute('lang', lang);
     document.title = dict['meta.title'];
+    var ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', dict['meta.title']);
     var metaDesc = document.getElementById('meta-desc');
     if (metaDesc) metaDesc.setAttribute('content', dict['meta.desc']);
     document.querySelectorAll('.lang-switch button').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
     });
     document.querySelectorAll('a[data-privacy-link]').forEach(function (a) {
-      a.setAttribute('href', 'privacy/index.html?lang=' + lang);
+      a.setAttribute('href', './privacy/index.html?lang=' + lang);
     });
     applyTheme();
   }
