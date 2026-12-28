@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" id="meta-desc" content="Kevinshim 공식 허브 — AI 자동화 도구(AI Hub Helper)와 글로벌 인디 게임(태극영웅전), YouTube·Telegram 공식 채널을 한 곳에서.">
+<meta name="theme-color" content="#06060d">
+<meta property="og:title" content="Kevinshim — AI Automation Tools &amp; Global Indie Games">
+<meta property="og:description" content="AI automation tools &amp; global indie games by Kevinshim.">
+<meta property="og:type" content="website">
+<title>Kevinshim — AI 자동화 도구 &amp; 글로벌 인디 게임</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  html[data-theme="dark"] {
+    --bg: #06060d;
+    --bg-soft: #0c0d1b;
+    --surface: rgba(255, 255, 255, .045);
+    --surface-2: rgba(255, 255, 255, .075);
+    --border: rgba(255, 255, 255, .10);
+    --border-hover: rgba(255, 255, 255, .24);
+    --text: #f4f5fb;
+    --muted: #a6acc6;
+    --dim: #7e84a0;
+    --violet: #a78bfa;
+    --violet-soft: rgba(139, 92, 246, .20);
+    --cyan: #22d3ee;
+    --cyan-soft: rgba(34, 211, 238, .13);
+    --grad: linear-gradient(120deg, #a78bfa 0%, #22d3ee 100%);
+    --hero-grad: linear-gradient(115deg, #ffffff 8%, #c4b5fd 52%, #67e8f9 96%);
+    --btn-text: #0a0616;
+    --card-shadow: 0 24px 60px -24px rgba(0, 0, 0, .75);
+    --header-bg: rgba(6, 6, 13, .72);
+    --orb-1: rgba(124, 58, 237, .42);
+    --orb-2: rgba(6, 182, 212, .26);
+    --orb-3: rgba(79, 70, 229, .20);
+    --grid-line: rgba(255, 255, 255, .045);
+    --yt: #ff3355;
+    --yt-bg: rgba(255, 51, 85, .14);
+    --tg: #38bdf8;
+    --tg-bg: rgba(56, 189, 248, .16);
+    color-scheme: dark;
+  }
+  html[data-theme="light"] {
+    --bg: #f6f7fc;
+    --bg-soft: #eef0f9;
+    --surface: #ffffff;
+    --surface-2: #f1f3fb;
+    --border: #e2e5f2;
+    --border-hover: #c3c8e3;
+    --text: #12142a;
+    --muted: #555b78;
+    --dim: #6f7591;
+    --violet: #6d28d9;
+    --violet-soft: rgba(109, 40, 217, .10);
+    --cyan: #0e7490;
+    --cyan-soft: rgba(8, 145, 178, .10);
+    --grad: linear-gradient(120deg, #6d28d9 0%, #0891b2 100%);
+    --hero-grad: linear-gradient(115deg, #17193a 8%, #6d28d9 58%, #0891b2 100%);
+    --btn-text: #ffffff;
+    --card-shadow: 0 20px 50px -24px rgba(40, 30, 110, .30);
+    --header-bg: rgba(246, 247, 252, .80);
+    --orb-1: rgba(139, 92, 246, .20);
+    --orb-2: rgba(34, 211, 238, .18);
+    --orb-3: rgba(99, 102, 241, .10);
+    --grid-line: rgba(20, 20, 60, .05);
+    --yt: #e11d48;
+    --yt-bg: rgba(225, 29, 72, .10);
+    --tg: #0284c7;
+    --tg-bg: rgba(2, 132, 199, .10);
+    color-scheme: light;
+  }
+
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Noto Sans KR", "Noto Sans JP", "Noto Sans CJK KR", "Malgun Gothic", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: background-color .3s ease, color .3s ease;
+  }
+  ::selection { background: rgba(139, 92, 246, .35); }
+  a { color: inherit; }
+  img, svg { display: block; }
+
+  /* ---------- decorative background ---------- */
+  .bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .orb { position: absolute; border-radius: 50%; filter: blur(90px); }
+  .orb-1 { width: 620px; height: 620px; top: -240px; left: -160px; background: var(--orb-1); }
+  .orb-2 { width: 540px; height: 540px; top: 6%; right: -220px; background: var(--orb-2); }
+  .orb-3 { width: 520px; height: 520px; bottom: -260px; left: 30%; background: var(--orb-3); }
+  .grid-lines {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 20%, transparent 78%);
+    mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 20%, transparent 78%);
+  }
+
+  .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+
+  /* ---------- header ---------- */
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--header-bg);
+    -webkit-backdrop-filter: saturate(170%) blur(16px);
+    backdrop-filter: saturate(170%) blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; height: 64px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 1.08rem; letter-spacing: -.02em; }
+  .brand svg { width: 32px; height: 32px; border-radius: 9px; }
+  .nav { display: none; align-items: center; gap: 6px; }
+  .nav a {
+    text-decoration: none; color: var(--muted); font-weight: 600; font-size: .92rem;
+    padding: 7px 13px; border-radius: 999px; transition: color .2s, background .2s;
+  }
+  .nav a:hover { color: var(--text); background: var(--surface); }
+  .header-tools { display: flex; align-items: center; gap: 8px; }
+  .lang-switch {
+    display: inline-flex; align-items: center; gap: 2px; padding: 3px;
+    border: 1px solid var(--border); background: var(--surface); border-radius: 999px;
+  }
+  .lang-switch button {
+    appearance: none; border: 0; background: transparent; cursor: pointer;
+    font: inherit; font-size: .76rem; font-weight: 800; letter-spacing: .04em;
+    color: var(--muted); padding: 6px 10px; border-radius: 999px; line-height: 1.2;
+    transition: color .2s, background .2s;
+  }
+  .lang-switch button:hover { color: var(--text); }
+  .lang-switch button[aria-pressed="true"] { background: var(--grad); color: var(--btn-text); }
+  .theme-btn {
+    appearance: none; width: 38px; height: 38px; border-radius: 50%; cursor: pointer;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    display: grid; place-items: center; transition: border-color .2s, background .2s;
+  }
+  .theme-btn:hover { border-color: var(--border-hover); background: var(--surface-2); }
+  html[data-theme="dark"] .icon-sun { display: block; }
+  html[data-theme="dark"] .icon-moon { display: none; }
+  html[data-theme="light"] .icon-sun { display: none; }
+  html[data-theme="light"] .icon-moon { display: block; }
+  .lang-switch button:focus-visible, .theme-btn:focus-visible, .btn:focus-visible,
+  .nav a:focus-visible, .channel-card:focus-visible, .short-card:focus-visible, .footer-nav a:focus-visible, .brand:focus-visible {
+    outline: 2px solid var(--cyan); outline-offset: 2px;
+  }
+
+  /* ---------- hero ---------- */
+  .hero { padding-top: 84px; padding-bottom: 56px; text-align: center; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 7px 15px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface);
+    font-size: .72rem; font-weight: 800; letter-spacing: .18em; color: var(--muted);
+  }
+  .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 4px rgba(52, 211, 153, .18); animation: pulse 2.4s ease-in-out infinite; }
+  .hero-title {
+    margin: 22px 0 8px;
+    font-size: clamp(3.1rem, 11vw, 6.8rem);
+    font-weight: 800; letter-spacing: -.045em; line-height: 1.02;
+    background: var(--hero-grad);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent; -webkit-text-fill-color: transparent;
+    padding-bottom: .06em;
+  }
+  .hero-tagline {
+    margin: 0 auto 16px; max-width: 860px;
+    font-size: clamp(1.32rem, 3.6vw, 2.12rem);
+    font-weight: 800; letter-spacing: -.025em; line-height: 1.32;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .hero-desc {
+    margin: 0 auto 32px; max-width: 640px;
+    color: var(--muted); font-size: clamp(.97rem, 1.4vw, 1.08rem); line-height: 1.75;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 14px 26px; border-radius: 999px;
+    font-weight: 800; font-size: 1rem; line-height: 1.2; text-decoration: none;
+    border: 1px solid transparent; cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+  }
+  .btn svg { flex: 0 0 auto; }
+  .btn-primary { background: var(--grad); color: var(--btn-text); box-shadow: 0 12px 34px -12px rgba(139, 92, 246, .65); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -12px rgba(34, 211, 238, .55); }
+  .btn-ghost { background: var(--surface); border-color: var(--border); color: var(--text); }
+  .btn-ghost:hover { transform: translateY(-2px); border-color: var(--cyan); background: var(--surface-2); }
+  .hero-chips { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; list-style: none; margin: 32px 0 0; padding: 0; }
+  .hero-chips li {
+    font-size: .8rem; font-weight: 600; color: var(--muted);
+    border: 1px solid var(--border); background: var(--surface);
+    padding: 6px 14px; border-radius: 999px;
+  }
+
+  /* ---------- sections ---------- */
+  .section { padding-top: 52px; padding-bottom: 52px; scroll-margin-top: 76px; }
+  .section-head { margin-bottom: 26px; }
+  .eyebrow {
+    display: inline-block; margin: 0 0 10px;
+    font-size: .72rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase;
+    background: var(--grad); -webkit-background-clip: text; background-clip: text;
+    color: transparent; -webkit-text-fill-color: transparent;
+  }
+  .section-title { margin: 0 0 8px; font-size: clamp(1.65rem, 4vw, 2.25rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.25; }
+  .section-sub { margin: 0; max-width: 62ch; color: var(--muted); font-size: .98rem; line-height: 1.7; word-break: keep-all; overflow-wrap: anywhere; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr; gap: 18px; }
+
+  /* ---------- product cards ---------- */
+  .product-card {
+    position: relative; overflow: hidden;
+    display: flex; flex-direction: column;
+    border-radius: 24px; border: 1px solid var(--border);
+    background: linear-gradient(180deg, var(--surface), transparent 70%);
+    padding: 28px;
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .product-card::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 190px; pointer-events: none;
+    background: radial-gradient(ellipse 70% 100% at 22% 0%, var(--violet-soft), transparent 70%);
+  }
+  .product-card::after {
+    content: ""; position: absolute; top: 0; left: 28px; right: 28px; height: 1px; pointer-events: none;
+    background: linear-gradient(90deg, transparent, var(--violet), var(--cyan), transparent);
+    opacity: .6;
+  }
+  .product-card:hover { transform: translateY(-4px); border-color: var(--border-hover); box-shadow: var(--card-shadow); }
+  .product-top { position: relative; display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 22px; }
+  .product-icon {
+    width: 62px; height: 62px; border-radius: 18px; flex: 0 0 auto;
+    display: grid; place-items: center;
+    background: var(--grad); color: var(--btn-text);
+    box-shadow: 0 14px 32px -12px rgba(139, 92, 246, .7);
+  }
+  .product-num { font-size: 2.4rem; font-weight: 800; letter-spacing: -.04em; line-height: 1; color: var(--text); opacity: .1; }
+  .product-name { position: relative; margin: 0; font-size: 1.55rem; font-weight: 800; letter-spacing: -.025em; line-height: 1.3; overflow-wrap: anywhere; }
+  .product-sub { position: relative; margin: 2px 0 0; font-size: .92rem; font-weight: 600; color: var(--dim); }
+  .product-tagline { position: relative; margin: 14px 0 10px; font-size: 1.06rem; font-weight: 700; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+  .product-desc { position: relative; margin: 0 0 20px; flex: 1 1 auto; color: var(--muted); font-size: .95rem; line-height: 1.72; word-break: keep-all; overflow-wrap: anywhere; }
+  .tags { position: relative; display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0 0 22px; padding: 0; }
+  .tags li {
+    font-size: .77rem; font-weight: 700; color: var(--muted);
+    background: var(--surface-2); border: 1px solid var(--border);
+    padding: 5px 11px; border-radius: 8px;
+  }
+  .product-footer { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 18px; border-top: 1px dashed var(--border); }
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+    font-size: .76rem; font-weight: 800; padding: 6px 12px; border-radius: 999px;
+    background: var(--cyan-soft); color: var(--cyan);
+    border: 1px solid color-mix(in srgb, var(--cyan) 35%, transparent);
+  }
+  .status-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: pulse 2s ease-in-out infinite; }
+  .product-platform { font-size: .78rem; font-weight: 700; color: var(--dim); letter-spacing: .02em; }
+
+  /* ---------- channels ---------- */
+  .channel-card {
+    display: flex; align-items: center; gap: 16px;
+    padding: 22px; border-radius: 20px;
+    border: 1px solid var(--border); background: var(--surface);
+    text-decoration: none; color: var(--text);
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .channel-card:hover { transform: translateY(-3px); border-color: var(--border-hover); box-shadow: var(--card-shadow); }
+  .channel-icon { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; flex: 0 0 auto; }
+  .channel-icon.yt { background: var(--yt-bg); color: var(--yt); }
+  .channel-icon.tg { background: var(--tg-bg); color: var(--tg); }
+  .channel-body { flex: 1 1 auto; min-width: 0; }
+  .channel-name { display: block; margin: 0 0 4px; font-size: 1.02rem; font-weight: 800; letter-spacing: -.01em; overflow-wrap: anywhere; }
+  .channel-desc { display: block; margin: 0; color: var(--muted); font-size: .89rem; line-height: 1.58; word-break: keep-all; overflow-wrap: anywhere; }
+  .channel-arrow { flex: 0 0 auto; color: var(--dim); transition: transform .25s ease, color .25s ease; }
+  .channel-card:hover .channel-arrow { transform: translateX(4px); color: var(--cyan); }
+
+  .shorts-head { display: flex; align-items: center; gap: 10px; margin: 34px 0 14px; font-size: 1.08rem; font-weight: 800; letter-spacing: -.01em; }
+  .shorts-head::before { content: ""; width: 4px; height: 18px; border-radius: 2px; background: var(--grad); }
+  .short-card {
+    display: flex; flex-direction: column; overflow: hidden;
+    border-radius: 20px; border: 1px solid var(--border); background: var(--surface);
+    text-decoration: none; color: var(--text);
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .short-card:hover { transform: translateY(-3px); border-color: var(--border-hover); box-shadow: var(--card-shadow); }
+  .short-thumb {
+    position: relative; aspect-ratio: 16 / 9; display: grid; place-items: center; overflow: hidden;
+    background:
+      radial-gradient(120% 130% at 18% 8%, rgba(139, 92, 246, .62), transparent 55%),
+      radial-gradient(120% 130% at 88% 92%, rgba(34, 211, 238, .50), transparent 55%),
+      #0c0d1c;
+  }
+  .short-thumb::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+    background-size: 28px 28px;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 25%, transparent 80%);
+    mask-image: radial-gradient(ellipse at center, #000 25%, transparent 80%);
+  }
+  .short-play {
+    position: relative; width: 58px; height: 58px; border-radius: 50%;
+    background: rgba(255, 255, 255, .94); color: #0a0616;
+    display: grid; place-items: center;
+    box-shadow: 0 10px 34px rgba(0, 0, 0, .45);
+    transition: transform .25s ease;
+  }
+  .short-play svg { margin-left: 3px; }
+  .short-card:hover .short-play { transform: scale(1.1); }
+  .short-lang {
+    position: absolute; top: 12px; left: 12px;
+    font-size: .68rem; font-weight: 800; letter-spacing: .12em;
+    padding: 4px 9px; border-radius: 6px;
+    background: rgba(0, 0, 0, .55); color: #fff;
+    border: 1px solid rgba(255, 255, 255, .26);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  }
+  .short-body { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 18px; }
+  .short-title { display: block; margin: 0; font-size: .95rem; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
+  .short-cta { display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto; color: var(--cyan); font-size: .8rem; font-weight: 800; white-space: nowrap; }
+
+  /* ---------- notice ---------- */
+  .notice-card { position: relative; overflow: hidden; border-radius: 24px; border: 1px solid var(--border); background: var(--surface); padding: 28px; }
+  .notice-card::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 140px; pointer-events: none;
+    background: radial-gradient(ellipse 60% 100% at 85% 0%, var(--cyan-soft), transparent 70%);
+  }
+  .notice-list { position: relative; margin: 0; padding: 0; list-style: none; display: grid; gap: 13px; }
+  .notice-list li { display: flex; gap: 12px; color: var(--muted); font-size: .94rem; line-height: 1.68; word-break: keep-all; overflow-wrap: anywhere; }
+  .notice-list li::before { content: ""; flex: 0 0 auto; width: 6px; height: 6px; margin-top: .64em; border-radius: 50%; background: var(--grad); }
+  .notice-contact {
+    position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px;
+    margin: 20px 0 0; padding-top: 18px; border-top: 1px dashed var(--border);
+    font-size: .92rem; font-weight: 600;
+  }
+  .notice-contact a { color: var(--cyan); font-weight: 800; text-decoration: none; }
+  .notice-contact a:hover { text-decoration: underline; }
+
+  /* ---------- footer ---------- */
+  .site-footer { border-top: 1px solid var(--border); padding: 34px 20px 46px; }
+  .footer-inner { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+  .footer-brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 800; letter-spacing: -.02em; text-decoration: none; }
+  .footer-brand svg { width: 26px; height: 26px; border-radius: 8px; }
+  .footer-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; list-style: none; margin: 0; padding: 0; font-size: .88rem; font-weight: 600; }
+  .footer-nav a { color: var(--muted); text-decoration: none; transition: color .2s; }
+  .footer-nav a:hover { color: var(--text); }
+  .footer-copy { margin: 0; color: var(--dim); font-size: .8rem; letter-spacing: .01em; }
+
+  /* ---------- reveal ---------- */
+  .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+  .js .reveal.in { opacity: 1; transform: none; }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .55; transform: scale(.86); }
+  }
+
+  @media (min-width: 760px) {
+    .nav { display: inline-flex; }
+    .hero { padding-top: 108px; padding-bottom: 72px; }
+    .section { padding-top: 64px; padding-bottom: 64px; }
+    .grid-2 { gap: 20px; }
+    .product-card { padding: 32px; }
+    .notice-card { padding: 32px; }
+  }
+  @media (min-width: 880px) {
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 420px) {
+    .wrap { padding-left: 16px; padding-right: 16px; }
+    .brand span { font-size: 1rem; }
+    .lang-switch button { padding: 6px 8px; }
+    .btn { width: 100%; }
+    .product-card { padding: 22px; border-radius: 20px; }
+    .channel-card { padding: 18px; gap: 13px; }
+    .channel-icon { width: 46px; height: 46px; }
+    .notice-card { padding: 22px; border-radius: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    .js .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="grid-lines"></div>
+</div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Kevinshim">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <defs>
+          <linearGradient id="g-brand" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#a78bfa"/>
+            <stop offset="1" stop-color="#22d3ee"/>
+          </linearGradient>
+        </defs>
+        <rect width="32" height="32" rx="9" fill="url(#g-brand)"/>
+        <path d="M10.5 8v16M10.5 16.5l7.5-8.5M13.8 15.2L19 24" fill="none" stroke="#0a0616" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Kevinshim</span>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      <a href="#products" data-i18n="nav.products">제품</a>
+      <a href="#channels" data-i18n="nav.channels">채널</a>
+      <a href="#notice" data-i18n="nav.notice">이용 안내</a>
+    </nav>
+
+    <div class="header-tools">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="ko" aria-pressed="true" lang="ko">KO</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+        <button type="button" data-lang="ja" aria-pressed="false" lang="ja">JA</button>
+      </div>
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="테마 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4 1.4"/>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero wrap">
+    <div class="hero-badge">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span>KEVINSHIM · OFFICIAL HUB</span>
+    </div>
+    <h1 class="hero-title">Kevinshim</h1>
+    <p class="hero-tagline" data-i18n="hero.tagline">AI 자동화 도구 &amp; 글로벌 인디 게임을 만듭니다</p>
+    <p class="hero-desc" data-i18n="hero.desc">AI로 반복 업무를 줄이는 도구와, 한국의 이야기를 담은 인디 게임을 만듭니다. 제작 과정과 새 소식은 YouTube와 Telegram으로 전합니다.</p>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="https://www.youtube.com/@kevinshim_ai_factory" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        <span data-i18n="hero.youtube">YouTube 채널</span>
+      </a>
+      <a class="btn btn-ghost" href="https://t.me/kevinshim_ai_factory" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        <span data-i18n="hero.telegram">Telegram 채널</span>
+      </a>
+    </div>
+
+    <ul class="hero-chips">
+      <li data-i18n="chip.1">AI 자동화 도구</li>
+      <li data-i18n="chip.2">인디 게임</li>
+      <li data-i18n="chip.3">KO · EN · JA</li>
+    </ul>
+  </section>
+
+  <!-- ===================== PRODUCTS ===================== -->
+  <section id="products" class="section wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">PRODUCTS</p>
+      <h2 class="section-title" data-i18n="products.title">제품</h2>
+      <p class="section-sub" data-i18n="products.sub">지금 만들고 있는 두 가지 — 모두 Google Play 출시를 준비 중입니다.</p>
+    </div>
+
+    <div class="grid-2">
+      <!-- AI Hub Helper -->
+      <article class="product-card reveal">
+        <div class="product-top">
+          <div class="product-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="2.6"/>
+              <circle cx="5" cy="5" r="1.8"/>
+              <circle cx="19" cy="5" r="1.8"/>
+              <circle cx="5" cy="19" r="1.8"/>
+              <circle cx="19" cy="19" r="1.8"/>
+              <path d="M10.2 10.2 6.3 6.3M13.8 10.2l3.9-3.9M10.2 13.8l-3.9 3.9M13.8 13.8l3.9 3.9"/>
+            </svg>
+          </div>
+          <span class="product-num" aria-hidden="true">01</span>
+        </div>
+        <h3 class="product-name">AI Hub Helper</h3>
+        <p class="product-sub" data-i18n="p1.sub">생산성 도구 · Android</p>
+        <p class="product-tagline" data-i18n="p1.tagline">한 번의 질문, 여러 관점의 AI 답변</p>
+        <p class="product-desc" data-i18n="p1.desc">하나의 질문을 여러 AI 앱에 보내고, 돌아온 답변을 한곳에서 모아 비교·요약하는 생산성 도구입니다. 데이터는 기기 안에서만 처리되고 별도 회원가입이 없습니다.</p>
+        <ul class="tags">
+          <li data-i18n="p1.tag1">생산성</li>
+          <li>multi-AI</li>
+          <li>Android</li>
+        </ul>
+        <div class="product-footer">
+          <span class="status-pill"><span class="dot" aria-hidden="true"></span><span data-i18n="status.soon">Google Play 출시 준비 중</span></span>
+          <span class="product-platform">Google Play</span>
+        </div>
+      </article>
+
+      <!-- 태극영웅전 -->
+      <article class="product-card reveal">
+        <div class="product-top">
+          <div class="product-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3 4.5 6v5.4c0 4.4 3.1 7.6 7.5 9.6 4.4-2 7.5-5.2 7.5-9.6V6L12 3z"/>
+              <path d="m9 12 2.2 2.2L15.2 10"/>
+            </svg>
+          </div>
+          <span class="product-num" aria-hidden="true">02</span>
+        </div>
+        <h3 class="product-name" data-i18n="p2.name">태극영웅전</h3>
+        <p class="product-sub" data-i18n="p2.sub">Taegeuk Heroes</p>
+        <p class="product-tagline" data-i18n="p2.tagline">KO/EN/JA 3개국어 글로벌 역사 인디 게임</p>
+        <p class="product-desc" data-i18n="p2.desc">한국의 역사와 영웅 이야기를 한국어·영어·일본어 3개국어로 담은 글로벌 역사 인디 게임입니다. Google Play 출시를 준비 중입니다.</p>
+        <ul class="tags">
+          <li data-i18n="p2.tag1">역사</li>
+          <li data-i18n="p2.tag2">인디 게임</li>
+          <li>KO · EN · JA</li>
+        </ul>
+        <div class="product-footer">
+          <span class="status-pill"><span class="dot" aria-hidden="true"></span><span data-i18n="status.soon">Google Play 출시 준비 중</span></span>
+          <span class="product-platform">Google Play</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== CHANNELS ===================== -->
+  <section id="channels" class="section wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">OFFICIAL CHANNELS</p>
+      <h2 class="section-title" data-i18n="channels.title">공식 채널</h2>
+      <p class="section-sub" data-i18n="channels.sub">직접 운영하는 공식 채널입니다. 새 영상과 업데이트 소식을 가장 먼저 받아보세요.</p>
+    </div>
+
+    <div class="grid-2">
+      <a class="channel-card reveal" href="https://www.youtube.com/@kevinshim_ai_factory" target="_blank" rel="noopener noreferrer">
+        <span class="channel-icon yt" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="27" height="27" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </span>
+        <span class="channel-body">
+          <span class="channel-name">YouTube · @kevinshim_ai_factory</span>
+          <span class="channel-desc" data-i18n="ch.yt.desc">AI 자동화 실험과 제작 과정, 게임 개발 일지를 영상으로 공유합니다.</span>
+        </span>
+        <span class="channel-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+
+      <a class="channel-card reveal" href="https://t.me/kevinshim_ai_factory" target="_blank" rel="noopener noreferrer">
+        <span class="channel-icon tg" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="27" height="27" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        </span>
+        <span class="channel-body">
+          <span class="channel-name">Telegram · @kevinshim_ai_factory</span>
+          <span class="channel-desc" data-i18n="ch.tg.desc">새 영상·제품 업데이트·출시 소식을 공개 방송 채널로 전합니다.</span>
+        </span>
+        <span class="channel-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+    </div>
+
+    <h3 class="shorts-head reveal" data-i18n="shorts.title">대표 쇼츠</h3>
+    <div class="grid-2">
+      <a class="short-card reveal" href="https://www.youtube.com/shorts/com3u3t1iBw" target="_blank" rel="noopener noreferrer">
+        <span class="short-thumb">
+          <span class="short-lang">KO</span>
+          <span class="short-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M8 5.2v13.6L19 12 8 5.2z"/></svg>
+          </span>
+        </span>
+        <span class="short-body">
+          <span class="short-title" data-i18n="short.ko.title">한국어 1호 쇼츠 · Kevinshim AI Factory</span>
+          <span class="short-cta"><span data-i18n="short.watch">Shorts 보기</span> ↗</span>
+        </span>
+      </a>
+
+      <a class="short-card reveal" href="https://www.youtube.com/shorts/GyJnRZ4bAVI" target="_blank" rel="noopener noreferrer">
+        <span class="short-thumb">
+          <span class="short-lang">EN</span>
+          <span class="short-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M8 5.2v13.6L19 12 8 5.2z"/></svg>
+          </span>
+        </span>
+        <span class="short-body">
+          <span class="short-title" data-i18n="short.en.title">English #1 · Kevinshim AI Factory</span>
+          <span class="short-cta"><span data-i18n="short.watch">Shorts 보기</span> ↗</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===================== NOTICE ===================== -->
+  <section id="notice" class="section wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">NOTICE</p>
+      <h2 class="section-title" data-i18n="notice.title">이용 안내</h2>
+    </div>
+
+    <div class="notice-card reveal">
+      <ul class="notice-list">
+        <li data-i18n="notice.1">이 페이지는 Kevinshim의 공식 소개 허브입니다. 사이트 자체는 회원가입·광고·추적 쿠키 없이 동작하며, 개인정보를 수집하지 않습니다.</li>
+        <li data-i18n="notice.2">YouTube, Telegram, Google Play 등 외부 링크로 이동하면 각 서비스의 약관과 개인정보처리방침이 적용됩니다.</li>
+        <li data-i18n="notice.3">제품명·로고·영상·게임 콘텐츠의 저작권은 Kevinshim에 있으며, 언급된 제3자 서비스의 상표는 각 권리자에게 귀속됩니다.</li>
+        <li data-i18n="notice.4">출시 예정 제품의 명칭·기능·일정은 변경될 수 있습니다. 개인정보 처리 방식은 개인정보처리방침에서 확인하세요.</li>
+      </ul>
+      <p class="notice-contact">
+        <span data-i18n="notice.contact">문의</span>
+        <a href="https://www.youtube.com/@kevinshim_ai_factory" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://t.me/kevinshim_ai_factory" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <a class="footer-brand" href="#top">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <defs>
+          <linearGradient id="g-foot" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#a78bfa"/>
+            <stop offset="1" stop-color="#22d3ee"/>
+          </linearGradient>
+        </defs>
+        <rect width="32" height="32" rx="9" fill="url(#g-foot)"/>
+        <path d="M10.5 8v16M10.5 16.5l7.5-8.5M13.8 15.2L19 24" fill="none" stroke="#0a0616" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Kevinshim</span>
+    </a>
+    <ul class="footer-nav">
+      <li><a href="privacy/index.html" data-privacy-link data-i18n="footer.privacy">개인정보처리방침</a></li>
+      <li><a href="#notice" data-i18n="footer.notice">이용 안내</a></li>
+      <li><a href="https://www.youtube.com/@kevinshim_ai_factory" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+      <li><a href="https://t.me/kevinshim_ai_factory" target="_blank" rel="noopener noreferrer">Telegram</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Kevinshim. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var LANG_KEY = 'kevinshim-lang';
+  var THEME_KEY = 'kevinshim-theme';
+
+  var I18N = {
+    ko: {
+      'meta.title': 'Kevinshim — AI 자동화 도구 & 글로벌 인디 게임',
+      'meta.desc': 'Kevinshim 공식 허브 — AI 자동화 도구(AI Hub Helper)와 글로벌 인디 게임(태극영웅전), YouTube·Telegram 공식 채널을 한 곳에서.',
+      'nav.products': '제품',
+      'nav.channels': '채널',
+      'nav.notice': '이용 안내',
+      'hero.tagline': 'AI 자동화 도구 & 글로벌 인디 게임을 만듭니다',
+      'hero.desc': 'AI로 반복 업무를 줄이는 도구와, 한국의 이야기를 담은 인디 게임을 만듭니다. 제작 과정과 새 소식은 YouTube와 Telegram으로 전합니다.',
+      'hero.youtube': 'YouTube 채널',
+      'hero.telegram': 'Telegram 채널',
+      'chip.1': 'AI 자동화 도구',
+      'chip.2': '인디 게임',
+      'chip.3': 'KO · EN · JA',
+      'products.title': '제품',
+      'products.sub': '지금 만들고 있는 두 가지 — 모두 Google Play 출시를 준비 중입니다.',
+      'p1.sub': '생산성 도구 · Android',
+      'p1.tagline': '한 번의 질문, 여러 관점의 AI 답변',
+      'p1.desc': '하나의 질문을 여러 AI 앱에 보내고, 돌아온 답변을 한곳에서 모아 비교·요약하는 생산성 도구입니다. 데이터는 기기 안에서만 처리되고 별도 회원가입이 없습니다.',
+      'p1.tag1': '생산성',
+      'p2.name': '태극영웅전',
+      'p2.sub': 'Taegeuk Heroes',
+      'p2.tagline': 'KO/EN/JA 3개국어 글로벌 역사 인디 게임',
+      'p2.desc': '한국의 역사와 영웅 이야기를 한국어·영어·일본어 3개국어로 담은 글로벌 역사 인디 게임입니다. Google Play 출시를 준비 중입니다.',
+      'p2.tag1': '역사',
+      'p2.tag2': '인디 게임',
+      'status.soon': 'Google Play 출시 준비 중',
+      'channels.title': '공식 채널',
+      'channels.sub': '직접 운영하는 공식 채널입니다. 새 영상과 업데이트 소식을 가장 먼저 받아보세요.',
+      'ch.yt.desc': 'AI 자동화 실험과 제작 과정, 게임 개발 일지를 영상으로 공유합니다.',
+      'ch.tg.desc': '새 영상·제품 업데이트·출시 소식을 공개 방송 채널로 전합니다.',
+      'shorts.title': '대표 쇼츠',
+      'short.ko.title': '한국어 1호 쇼츠 · Kevinshim AI Factory',
+      'short.en.title': 'English #1 · Kevinshim AI Factory',
+      'short.watch': 'Shorts 보기',
+      'notice.title': '이용 안내',
+      'notice.1': '이 페이지는 Kevinshim의 공식 소개 허브입니다. 사이트 자체는 회원가입·광고·추적 쿠키 없이 동작하며, 개인정보를 수집하지 않습니다.',
+      'notice.2': 'YouTube, Telegram, Google Play 등 외부 링크로 이동하면 각 서비스의 약관과 개인정보처리방침이 적용됩니다.',
+      'notice.3': '제품명·로고·영상·게임 콘텐츠의 저작권은 Kevinshim에 있으며, 언급된 제3자 서비스의 상표는 각 권리자에게 귀속됩니다.',
+      'notice.4': '출시 예정 제품의 명칭·기능·일정은 변경될 수 있습니다. 개인정보 처리 방식은 개인정보처리방침에서 확인하세요.',
+      'notice.contact': '문의',
+      'footer.privacy': '개인정보처리방침',
+      'footer.notice': '이용 안내',
+      'theme.aria': '밝은 테마로 전환',
+      'theme.aria.light': '어두운 테마로 전환'
+    },
+    en: {
+      'meta.title': 'Kevinshim — AI Automation Tools & Global Indie Games',
+      'meta.desc': 'Official hub of Kevinshim — AI automation tools (AI Hub Helper), a global indie game (Taegeuk Heroes), and official YouTube and Telegram channels.',
+      'nav.products': 'Products',
+      'nav.channels': 'Channels',
+      'nav.notice': 'Notice',
+      'hero.tagline': 'Building AI automation tools & global indie games',
+      'hero.desc': 'I build tools that cut repetitive work with AI and an indie game rooted in Korean history. Follow the making-of and updates on YouTube and Telegram.',
+      'hero.youtube': 'YouTube Channel',
+      'hero.telegram': 'Telegram Channel',
+      'chip.1': 'AI Automation',
+      'chip.2': 'Indie Games',
+      'chip.3': 'KO · EN · JA',
+      'products.title': 'Products',
+      'products.sub': 'Two things in the works — both preparing for launch on Google Play.',
+      'p1.sub': 'Productivity tool · Android',
+      'p1.tagline': 'One question, multiple AI perspectives',
+      'p1.desc': 'A productivity tool that sends one question to several AI apps and gathers their answers in one place to compare and summarize. Data is processed only on your device, and no account is required.',
+      'p1.tag1': 'Productivity',
+      'p2.name': 'Taegeuk Heroes',
+      'p2.sub': '태극영웅전',
+      'p2.tagline': 'A global historical indie game in Korean, English & Japanese',
+      'p2.desc': 'A global historical indie game that tells the stories of Korean history and heroes in Korean, English, and Japanese. Preparing for launch on Google Play.',
+      'p2.tag1': 'History',
+      'p2.tag2': 'Indie Game',
+      'status.soon': 'Coming soon to Google Play',
+      'channels.title': 'Official Channels',
+      'channels.sub': 'Official channels run by Kevinshim. Get new videos and update news first.',
+      'ch.yt.desc': 'AI automation experiments, the making-of, and game dev logs — in video.',
+      'ch.tg.desc': 'New videos, product updates, and launch news on the public broadcast channel.',
+      'shorts.title': 'Featured Shorts',
+      'short.ko.title': 'Korean #1 · Kevinshim AI Factory',
+      'short.en.title': 'English #1 · Kevinshim AI Factory',
+      'short.watch': 'Watch Short',
+      'notice.title': 'Notice',
+      'notice.1': 'This page is the official hub of Kevinshim. The site itself runs without sign-ups, ads, or tracking cookies and does not collect personal information.',
+      'notice.2': 'External links such as YouTube, Telegram, and Google Play lead to services governed by their own terms and privacy policies.',
+      'notice.3': 'Copyright in product names, logos, videos, and game content belongs to Kevinshim. Third-party service trademarks belong to their respective owners.',
+      'notice.4': 'Names, features, and schedules of unreleased products may change. See the Privacy Policy for details on how personal information is handled.',
+      'notice.contact': 'Contact',
+      'footer.privacy': 'Privacy Policy',
+      'footer.notice': 'Notice',
+      'theme.aria': 'Switch to light theme',
+      'theme.aria.light': 'Switch to dark theme'
+    },
+    ja: {
+      'meta.title': 'Kevinshim — AI自動化ツール＆グローバルインディーゲーム',
+      'meta.desc': 'Kevinshim 公式ハブ — AI自動化ツール（AI Hub Helper）、グローバル向けインディーゲーム（태극영웅전 / Taegeuk Heroes）、公式YouTube・Telegramチャンネルをまとめたページです。',
+      'nav.products': '製品',
+      'nav.channels': 'チャンネル',
+      'nav.notice': 'ご利用案内',
+      'hero.tagline': 'AI自動化ツールとグローバル向けインディーゲームを開発しています',
+      'hero.desc': 'AIで繰り返し作業を減らすツールと、韓国の歴史を描いたインディーゲームを作っています。制作の過程や最新情報はYouTubeとTelegramで発信します。',
+      'hero.youtube': 'YouTube チャンネル',
+      'hero.telegram': 'Telegram チャンネル',
+      'chip.1': 'AI自動化ツール',
+      'chip.2': 'インディーゲーム',
+      'chip.3': 'KO · EN · JA',
+      'products.title': '製品',
+      'products.sub': '現在制作中の2作品 — どちらもGoogle Playでのリリース準備中です。',
+      'p1.sub': '生産性ツール · Android',
+      'p1.tagline': 'ひとつの質問に、複数のAIから多角的な回答',
+      'p1.desc': 'ひとつの質問を複数のAIアプリに送り、返ってきた回答を一か所に集めて比較・要約する生産性ツールです。データは端末内だけで処理され、会員登録は不要です。',
+      'p1.tag1': '生産性',
+      'p2.name': 'Taegeuk Heroes',
+      'p2.sub': '태극영웅전（太極英雄伝）',
+      'p2.tagline': '韓国語・英語・日本語の3言語対応、歴史インディーゲーム',
+      'p2.desc': '韓国の歴史と英雄たちの物語を韓国語・英語・日本語の3言語で描いた、グローバルな歴史インディーゲームです。Google Playでのリリースを準備中です。',
+      'p2.tag1': '歴史',
+      'p2.tag2': 'インディーゲーム',
+      'status.soon': 'Google Play 配信準備中',
+      'channels.title': '公式チャンネル',
+      'channels.sub': '本人が運営する公式チャンネルです。新しい動画と更新情報をいち早くお届けします。',
+      'ch.yt.desc': 'AI自動化の実験や制作の過程、ゲーム開発日誌を動画で発信しています。',
+      'ch.tg.desc': '新着動画・製品アップデート・リリース情報を公開ブロードキャストチャンネルでお届けします。',
+      'shorts.title': '注目のショート',
+      'short.ko.title': '韓国語 #1 · Kevinshim AI Factory',
+      'short.en.title': 'English #1 · Kevinshim AI Factory',
+      'short.watch': 'ショートを見る',
+      'notice.title': 'ご利用案内',
+      'notice.1': 'このページはKevinshimの公式ハブです。このサイト自体は会員登録・広告・トラッキングCookieを使用しておらず、個人情報を収集しません。',
+      'notice.2': 'YouTube、Telegram、Google Playなどの外部リンク先では、各サービスの利用規約およびプライバシーポリシーが適用されます。',
+      'notice.3': '製品名・ロゴ・動画・ゲームコンテンツの著作権はKevinshimに帰属します。第三者サービスの商標は各権利者に帰属します。',
+      'notice.4': 'リリース予定製品の名称・機能・スケジュールは変更される場合があります。個人情報の取り扱いの詳細はプライバシーポリシーをご確認ください。',
+      'notice.contact': 'お問い合わせ',
+      'footer.privacy': 'プライバシーポリシー',
+      'footer.notice': 'ご利用案内',
+      'theme.aria': 'ライトテーマに切り替え',
+      'theme.aria.light': 'ダークテーマに切り替え'
+    }
+  };
+
+  var lang = 'ko';
+  var theme = 'dark';
+
+  function store(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) { /* ignore */ }
+  }
+  function load(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function isValidLang(v) { return v === 'ko' || v === 'en' || v === 'ja'; }
+
+  function detectLang() {
+    var q = null;
+    try { q = new URLSearchParams(window.location.search).get('lang'); } catch (e) { /* ignore */ }
+    if (isValidLang(q)) return q;
+    var saved = load(LANG_KEY);
+    if (isValidLang(saved)) return saved;
+    var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+    for (var i = 0; i < list.length; i++) {
+      var l = String(list[i] || '').toLowerCase();
+      if (l.indexOf('ko') === 0) return 'ko';
+      if (l.indexOf('ja') === 0) return 'ja';
+      if (l.indexOf('en') === 0) return 'en';
+    }
+    return 'en';
+  }
+
+  function applyTheme() {
+    root.setAttribute('data-theme', theme);
+    var btn = document.getElementById('theme-toggle');
+    var key = theme === 'dark' ? 'theme.aria' : 'theme.aria.light';
+    btn.setAttribute('aria-label', I18N[lang][key]);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#06060d' : '#f6f7fc');
+  }
+
+  function applyLang(next) {
+    lang = next;
+    var dict = I18N[lang];
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var v = dict[el.getAttribute('data-i18n')];
+      if (v !== undefined) el.textContent = v;
+    });
+    root.setAttribute('lang', lang);
+    document.title = dict['meta.title'];
+    var metaDesc = document.getElementById('meta-desc');
+    if (metaDesc) metaDesc.setAttribute('content', dict['meta.desc']);
+    document.querySelectorAll('.lang-switch button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
+    });
+    document.querySelectorAll('a[data-privacy-link]').forEach(function (a) {
+      a.setAttribute('href', 'privacy/index.html?lang=' + lang);
+    });
+    applyTheme();
+  }
+
+  document.querySelectorAll('.lang-switch button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var next = btn.getAttribute('data-lang');
+      store(LANG_KEY, next);
+      applyLang(next);
+    });
+  });
+
+  document.getElementById('theme-toggle').addEventListener('click', function () {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    store(THEME_KEY, theme);
+    applyTheme();
+  });
+
+  // Theme: default deep dark; restore saved choice
+  var savedTheme = load(THEME_KEY);
+  if (savedTheme === 'light' || savedTheme === 'dark') theme = savedTheme;
+
+  applyLang(detectLang());
+
+  // Scroll reveal (progressive enhancement)
+  root.classList.add('js');
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
