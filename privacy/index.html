@@ -2,6 +2,11 @@
 <html lang="ko" data-theme="dark">
 <head>
 <meta charset="utf-8">
+<!-- 규칙 20번 #4/#5: GitHub Pages 는 HTTP 헤더를 못 붙이므로 CSP·Referrer 를 meta 로 강제. 외부 스크립트·이미지·연결 0 (self + inline 만 허용) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; media-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<meta name="author" content="Kevinshim">
+<meta name="kevinshim-build" content="kevinshim-site v2.1 · 2026-12-29">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Kevinshim 개인정보처리방침 (AI Hub Helper, 태극영웅전) / Privacy Policy / プライバシーポリシー">
 <meta name="theme-color" content="#06060d">
