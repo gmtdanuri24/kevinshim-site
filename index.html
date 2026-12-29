@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; media-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="author" content="Kevinshim">
-<meta name="kevinshim-build" content="kevinshim-site v2.1 · 2026-12-29">
+<meta name="kevinshim-build" content="kevinshim-site v2.2 · 2026-12-29">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" id="meta-desc" content="Kevinshim 공식 허브 — AI 자문·워크플로 설계, YouTube·Reddit·Telegram 콘텐츠 자동화, Android 앱(AI Hub Helper) 설계·개발.">
 <meta name="theme-color" content="#06060d">
@@ -329,6 +329,9 @@
     overflow-wrap: anywhere;
   }
   .download-desc { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.62; word-break: keep-all; overflow-wrap: anywhere; }
+  .download-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .download-links .btn { padding: 9px 15px; font-size: .84rem; gap: 6px; box-shadow: none; }
+  .download-links .btn-primary:hover { box-shadow: 0 12px 28px -14px rgba(34, 211, 238, .55); }
   .download-action {
     position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
     margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--border);
@@ -678,7 +681,7 @@
       <div class="download-head">
         <p class="eyebrow">APP DOWNLOAD</p>
         <h3 class="download-title" data-i18n="dl.title">앱 다운로드 안내</h3>
-        <p class="download-sub" data-i18n="dl.sub">AI Hub Helper를 Android 앱과 PC 브라우저 확장으로 준비하고 있습니다. 정식 공개 전까지 현재 준비 상태를 안내합니다.</p>
+        <p class="download-sub" data-i18n="dl.sub">Android 앱 AI Hub Helper는 GitHub에서 무료 APK로 바로 내려받을 수 있고, PC 브라우저 확장은 Chrome 웹 스토어 공개를 준비하고 있습니다.</p>
       </div>
       <div class="download-grid">
         <div class="download-card">
@@ -687,9 +690,13 @@
           </span>
           <div class="download-body">
             <p class="download-platform">Android</p>
-            <p class="download-name" data-i18n="dl.android.name">AI Hub Helper · Google Play</p>
-            <p class="download-status" data-i18n="dl.android.status">Google Play 준비 중 (비공개 테스트)</p>
-            <p class="download-desc" data-i18n="dl.android.desc">현재 Google Play 비공개 테스트 단계입니다. 정식 출시 소식은 이 페이지와 Telegram 채널에서 가장 먼저 안내합니다.</p>
+            <p class="download-name" data-i18n="dl.android.name">AI Hub Helper · Android APK</p>
+            <p class="download-status" data-i18n="dl.android.status">무료 직배포 (GitHub APK)</p>
+            <p class="download-desc" data-i18n="dl.android.desc">GitHub에서 최신 APK를 무료로 내려받아 바로 설치할 수 있습니다. 새 버전과 업데이트 소식은 Telegram 채널에서 가장 먼저 안내합니다.</p>
+            <div class="download-links">
+              <a class="btn btn-primary" href="https://github.com/gmtdanuri24/ai-hub-helper-releases/releases/latest" target="_blank" rel="noopener noreferrer"><span data-i18n="dl.android.apk">GitHub에서 APK 받기</span></a>
+              <a class="btn btn-ghost" href="https://t.me/kevinshim_ai_factory" target="_blank" rel="noopener noreferrer"><span data-i18n="dl.android.tg">Telegram 채널</span></a>
+            </div>
           </div>
         </div>
         <div class="download-card">
@@ -933,10 +940,12 @@
       's3.tag2': '자동화',
       's3.pill': 'Google Play 출시 준비 중',
       'dl.title': '앱 다운로드 안내',
-      'dl.sub': 'AI Hub Helper를 Android 앱과 PC 브라우저 확장으로 준비하고 있습니다. 정식 공개 전까지 현재 준비 상태를 안내합니다.',
-      'dl.android.name': 'AI Hub Helper · Google Play',
-      'dl.android.status': 'Google Play 준비 중 (비공개 테스트)',
-      'dl.android.desc': '현재 Google Play 비공개 테스트 단계입니다. 정식 출시 소식은 이 페이지와 Telegram 채널에서 가장 먼저 안내합니다.',
+      'dl.sub': 'Android 앱 AI Hub Helper는 GitHub에서 무료 APK로 바로 내려받을 수 있고, PC 브라우저 확장은 Chrome 웹 스토어 공개를 준비하고 있습니다.',
+      'dl.android.name': 'AI Hub Helper · Android APK',
+      'dl.android.status': '무료 직배포 (GitHub APK)',
+      'dl.android.desc': 'GitHub에서 최신 APK를 무료로 내려받아 바로 설치할 수 있습니다. 새 버전과 업데이트 소식은 Telegram 채널에서 가장 먼저 안내합니다.',
+      'dl.android.apk': 'GitHub에서 APK 받기',
+      'dl.android.tg': 'Telegram 채널',
       'dl.pc.name': 'AI Hub Helper · Chrome / Edge 확장',
       'dl.pc.status': 'Chrome / Edge 확장 (핵심 4종 무료 · 곧 공개)',
       'dl.pc.desc': 'PC 브라우저용 확장 프로그램으로 곧 공개됩니다. 핵심 4종은 무료로 제공됩니다.',
@@ -1022,10 +1031,12 @@
       's3.tag2': 'Automation',
       's3.pill': 'Coming soon to Google Play',
       'dl.title': 'App Download Guide',
-      'dl.sub': 'AI Hub Helper is being prepared as an Android app and a PC browser extension. Here is the current status until public release.',
-      'dl.android.name': 'AI Hub Helper · Google Play',
-      'dl.android.status': 'Google Play — in preparation (closed testing)',
-      'dl.android.desc': 'Currently in Google Play closed testing. Public release will be announced first on this page and the Telegram channel.',
+      'dl.sub': 'The Android app AI Hub Helper is available as a free APK direct download on GitHub, and the PC browser extension is being prepared for release on the Chrome Web Store.',
+      'dl.android.name': 'AI Hub Helper · Android APK',
+      'dl.android.status': 'Free direct download (GitHub APK)',
+      'dl.android.desc': 'Download the latest APK free from GitHub and install it directly. New versions and updates are announced first on the Telegram channel.',
+      'dl.android.apk': 'Download APK on GitHub',
+      'dl.android.tg': 'Telegram channel',
       'dl.pc.name': 'AI Hub Helper · Chrome / Edge extension',
       'dl.pc.status': 'Chrome / Edge extension (core 4 free · coming soon)',
       'dl.pc.desc': 'Coming soon as an extension for PC browsers. The core 4 apps are free to use.',
@@ -1111,10 +1122,12 @@
       's3.tag2': '自動化',
       's3.pill': 'Google Play 配信準備中',
       'dl.title': 'アプリのダウンロード案内',
-      'dl.sub': 'AI Hub Helper を Android アプリと PC ブラウザ拡張機能として準備しています。正式公開までの現在の状況をご案内します。',
-      'dl.android.name': 'AI Hub Helper · Google Play',
-      'dl.android.status': 'Google Play 準備中（クローズドテスト）',
-      'dl.android.desc': '現在 Google Play のクローズドテスト段階です。正式リリースはこのページと Telegram チャンネルでいち早くお知らせします。',
+      'dl.sub': 'Android アプリ AI Hub Helper は GitHub から無料の APK を直接ダウンロードでき、PC ブラウザ拡張機能は Chrome ウェブストアでの公開を準備しています。',
+      'dl.android.name': 'AI Hub Helper · Android APK',
+      'dl.android.status': '無料直接配布（GitHub APK）',
+      'dl.android.desc': 'GitHub から最新の APK を無料でダウンロードし、そのままインストールできます。新バージョンと更新情報は Telegram チャンネルでいち早くお知らせします。',
+      'dl.android.apk': 'GitHub で APK をダウンロード',
+      'dl.android.tg': 'Telegram チャンネル',
       'dl.pc.name': 'AI Hub Helper · Chrome / Edge 拡張機能',
       'dl.pc.status': 'Chrome / Edge 拡張機能（コア4種 無料・近日公開）',
       'dl.pc.desc': 'PC ブラウザ向けの拡張機能として近日公開予定です。コア4種は無料でご利用いただけます。',
