@@ -979,6 +979,7 @@
 <footer class="site-footer">
   <div class="footer-links">
     <a href="../index.html" id="foot-home">← Kevinshim</a>
+    <a href="../terms/index.html" id="foot-terms">이용약관</a>
     <a href="../index.html#notice" id="foot-notice">이용 안내</a>
   </div>
   <p>© 2026 Kevinshim · <span id="foot-label">개인정보처리방침 / Privacy Policy</span></p>
@@ -997,6 +998,7 @@
   var btnJa = document.getElementById('btn-ja');
   var btnTheme = document.getElementById('btn-theme');
   var footHome = document.getElementById('foot-home');
+  var footTerms = document.getElementById('foot-terms');
   var footNotice = document.getElementById('foot-notice');
   var footLabel = document.getElementById('foot-label');
 
@@ -1004,9 +1006,9 @@
   var theme = 'dark';
 
   var LABELS = {
-    ko: { title: '개인정보처리방침 — Kevinshim', home: '← Kevinshim', notice: '이용 안내', foot: '개인정보처리방침', theme: '밝은 테마로 전환', themeLight: '어두운 테마로 전환' },
-    en: { title: 'Privacy Policy — Kevinshim', home: '← Kevinshim', notice: 'Notice', foot: 'Privacy Policy', theme: 'Switch to light theme', themeLight: 'Switch to dark theme' },
-    ja: { title: 'プライバシーポリシー — Kevinshim', home: '← Kevinshim', notice: 'ご利用案内', foot: 'プライバシーポリシー', theme: 'ライトテーマに切り替え', themeLight: 'ダークテーマに切り替え' }
+    ko: { title: '개인정보처리방침 — Kevinshim', home: '← Kevinshim', terms: '이용약관', notice: '이용 안내', foot: '개인정보처리방침', theme: '밝은 테마로 전환', themeLight: '어두운 테마로 전환' },
+    en: { title: 'Privacy Policy — Kevinshim', home: '← Kevinshim', terms: 'Terms of Service', notice: 'Notice', foot: 'Privacy Policy', theme: 'Switch to light theme', themeLight: 'Switch to dark theme' },
+    ja: { title: 'プライバシーポリシー — Kevinshim', home: '← Kevinshim', terms: '利用規約', notice: 'ご利用案内', foot: 'プライバシーポリシー', theme: 'ライトテーマに切り替え', themeLight: 'ダークテーマに切り替え' }
   };
 
   function store(key, value) {
@@ -1036,6 +1038,8 @@
     document.title = LABELS[lang].title;
     footHome.textContent = LABELS[lang].home;
     footHome.setAttribute('href', '../index.html?lang=' + lang);
+    footTerms.textContent = LABELS[lang].terms;
+    footTerms.setAttribute('href', '../terms/index.html?lang=' + lang);
     footNotice.textContent = LABELS[lang].notice;
     footLabel.textContent = LABELS[lang].foot;
     applyTheme();

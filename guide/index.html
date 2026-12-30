@@ -746,6 +746,7 @@
     <ul class="footer-nav">
       <li><a href="../" data-i18n="g.footer.home">홈</a></li>
       <li><a href="../privacy/index.html" data-privacy-link data-i18n="g.footer.privacy">개인정보처리방침</a></li>
+      <li><a href="../terms/index.html" data-terms-link data-i18n="g.footer.terms">이용약관</a></li>
       <li><a href="https://t.me/kevinshim_ai_factory" target="_blank" rel="noopener noreferrer">Telegram</a></li>
       <li><a href="https://www.youtube.com/@kevinshim_ai_factory" target="_blank" rel="noopener noreferrer">YouTube</a></li>
     </ul>
@@ -847,6 +848,7 @@
       'g.end.privacy': '개인정보처리방침',
       'g.footer.home': '홈',
       'g.footer.privacy': '개인정보처리방침',
+      'g.footer.terms': '이용약관',
       'g.footer.note': '공개판 v3.2.0 · 문서 갱신 2026-12-30 UTC',
       'g.theme.aria': '테마 전환',
       'g.theme.aria.light': '밝은 테마로 전환'
@@ -933,6 +935,7 @@
       'g.end.privacy': 'Privacy Policy',
       'g.footer.home': 'Home',
       'g.footer.privacy': 'Privacy Policy',
+      'g.footer.terms': 'Terms of Service',
       'g.footer.note': 'Public edition v3.2.0 · Doc updated 2026-12-30 UTC',
       'g.theme.aria': 'Toggle theme',
       'g.theme.aria.light': 'Switch to light theme'
@@ -989,6 +992,9 @@
     });
     document.querySelectorAll('a[data-privacy-link]').forEach(function (a) {
       a.setAttribute('href', '../privacy/index.html?lang=' + lang);
+    });
+    document.querySelectorAll('a[data-terms-link]').forEach(function (a) {
+      a.setAttribute('href', '../terms/index.html?lang=' + lang);
     });
     applyTheme();
   }

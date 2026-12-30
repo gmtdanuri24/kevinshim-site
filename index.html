@@ -875,6 +875,7 @@
     <ul class="footer-nav">
       <li><a href="./guide/index.html" data-guide-link data-i18n="footer.guide">사용설명서</a></li>
       <li><a href="./privacy/index.html" data-privacy-link data-i18n="footer.privacy">개인정보처리방침</a></li>
+      <li><a href="./terms/index.html" data-terms-link data-i18n="footer.terms">이용약관</a></li>
       <li><a href="#notice" data-i18n="footer.notice">이용 안내</a></li>
       <li><a href="https://www.youtube.com/@kevinshim_ai_factory" target="_blank" rel="noopener noreferrer">YouTube</a></li>
       <li><a href="https://t.me/kevinshim_ai_factory" target="_blank" rel="noopener noreferrer">Telegram</a></li>
@@ -982,6 +983,7 @@
       'notice.contact': '문의',
       'footer.guide': '사용설명서',
       'footer.privacy': '개인정보처리방침',
+      'footer.terms': '이용약관',
       'footer.notice': '이용 안내',
       'theme.aria': '밝은 테마로 전환',
       'theme.aria.light': '어두운 테마로 전환'
@@ -1075,6 +1077,7 @@
       'notice.contact': 'Contact',
       'footer.guide': 'User Guide',
       'footer.privacy': 'Privacy Policy',
+      'footer.terms': 'Terms of Service',
       'footer.notice': 'Notice',
       'theme.aria': 'Switch to light theme',
       'theme.aria.light': 'Switch to dark theme'
@@ -1168,6 +1171,7 @@
       'notice.contact': 'お問い合わせ',
       'footer.guide': '使い方ガイド',
       'footer.privacy': 'プライバシーポリシー',
+      'footer.terms': '利用規約',
       'footer.notice': 'ご利用案内',
       'theme.aria': 'ライトテーマに切り替え',
       'theme.aria.light': 'ダークテーマに切り替え'
@@ -1231,6 +1235,9 @@
     });
     document.querySelectorAll('a[data-guide-link]').forEach(function (a) {
       a.setAttribute('href', './guide/index.html?lang=' + lang);
+    });
+    document.querySelectorAll('a[data-terms-link]').forEach(function (a) {
+      a.setAttribute('href', './terms/index.html?lang=' + lang);
     });
     applyTheme();
   }
