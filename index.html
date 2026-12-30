@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; media-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="author" content="Kevinshim">
-<meta name="kevinshim-build" content="kevinshim-site v2.2 · 2026-12-29">
+<meta name="kevinshim-build" content="kevinshim-site v2.3 · 2026-12-30">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" id="meta-desc" content="Kevinshim 공식 허브 — AI 자문·워크플로 설계, YouTube·Reddit·Telegram 콘텐츠 자동화, Android 앱(AI Hub Helper) 설계·개발.">
 <meta name="theme-color" content="#06060d">
@@ -695,6 +695,7 @@
             <p class="download-desc" data-i18n="dl.android.desc">GitHub에서 최신 APK를 무료로 내려받아 바로 설치할 수 있습니다. 새 버전과 업데이트 소식은 Telegram 채널에서 가장 먼저 안내합니다.</p>
             <div class="download-links">
               <a class="btn btn-primary" href="https://github.com/gmtdanuri24/ai-hub-helper-releases/releases/latest" target="_blank" rel="noopener noreferrer"><span data-i18n="dl.android.apk">GitHub에서 APK 받기</span></a>
+              <a class="btn btn-ghost" href="./guide/index.html" data-guide-link><span aria-hidden="true">📖</span><span data-i18n="dl.android.guide">사용설명서 보기</span></a>
               <a class="btn btn-ghost" href="https://t.me/kevinshim_ai_factory" target="_blank" rel="noopener noreferrer"><span data-i18n="dl.android.tg">Telegram 채널</span></a>
             </div>
           </div>
@@ -872,6 +873,7 @@
       <span>Kevinshim</span>
     </a>
     <ul class="footer-nav">
+      <li><a href="./guide/index.html" data-guide-link data-i18n="footer.guide">사용설명서</a></li>
       <li><a href="./privacy/index.html" data-privacy-link data-i18n="footer.privacy">개인정보처리방침</a></li>
       <li><a href="#notice" data-i18n="footer.notice">이용 안내</a></li>
       <li><a href="https://www.youtube.com/@kevinshim_ai_factory" target="_blank" rel="noopener noreferrer">YouTube</a></li>
@@ -945,6 +947,7 @@
       'dl.android.status': '무료 직배포 (GitHub APK)',
       'dl.android.desc': 'GitHub에서 최신 APK를 무료로 내려받아 바로 설치할 수 있습니다. 새 버전과 업데이트 소식은 Telegram 채널에서 가장 먼저 안내합니다.',
       'dl.android.apk': 'GitHub에서 APK 받기',
+      'dl.android.guide': '사용설명서 보기',
       'dl.android.tg': 'Telegram 채널',
       'dl.pc.name': 'AI Hub Helper · Chrome / Edge 확장',
       'dl.pc.status': 'Chrome / Edge 확장 (핵심 4종 무료 · 곧 공개)',
@@ -977,6 +980,7 @@
       'notice.4': '자문·협업 문의는 공식 채널(Telegram·Reddit) 메시지로 받습니다. 안내하는 내용은 일반적인 정보이며 법률·세무 등 전문 자문이 아닙니다.',
       'notice.5': '출시 예정 제품의 명칭·기능·일정은 변경될 수 있습니다. 개인정보 처리 방식은 개인정보처리방침에서 확인하세요.',
       'notice.contact': '문의',
+      'footer.guide': '사용설명서',
       'footer.privacy': '개인정보처리방침',
       'footer.notice': '이용 안내',
       'theme.aria': '밝은 테마로 전환',
@@ -1036,6 +1040,7 @@
       'dl.android.status': 'Free direct download (GitHub APK)',
       'dl.android.desc': 'Download the latest APK free from GitHub and install it directly. New versions and updates are announced first on the Telegram channel.',
       'dl.android.apk': 'Download APK on GitHub',
+      'dl.android.guide': 'User guide',
       'dl.android.tg': 'Telegram channel',
       'dl.pc.name': 'AI Hub Helper · Chrome / Edge extension',
       'dl.pc.status': 'Chrome / Edge extension (core 4 free · coming soon)',
@@ -1068,6 +1073,7 @@
       'notice.4': 'For advisory or collaboration enquiries, message me on the official channels (Telegram or Reddit). Everything shared is general information, not legal, tax, or other professional advice.',
       'notice.5': 'Names, features, and schedules of unreleased products may change. See the Privacy Policy for details on how personal information is handled.',
       'notice.contact': 'Contact',
+      'footer.guide': 'User Guide',
       'footer.privacy': 'Privacy Policy',
       'footer.notice': 'Notice',
       'theme.aria': 'Switch to light theme',
@@ -1127,6 +1133,7 @@
       'dl.android.status': '無料直接配布（GitHub APK）',
       'dl.android.desc': 'GitHub から最新の APK を無料でダウンロードし、そのままインストールできます。新バージョンと更新情報は Telegram チャンネルでいち早くお知らせします。',
       'dl.android.apk': 'GitHub で APK をダウンロード',
+      'dl.android.guide': '使い方ガイド',
       'dl.android.tg': 'Telegram チャンネル',
       'dl.pc.name': 'AI Hub Helper · Chrome / Edge 拡張機能',
       'dl.pc.status': 'Chrome / Edge 拡張機能（コア4種 無料・近日公開）',
@@ -1159,6 +1166,7 @@
       'notice.4': 'アドバイザリー・コラボレーションのご相談は公式チャンネル（Telegram・Reddit）のメッセージで受け付けています。掲載内容は一般的な情報であり、法律・税務などの専門的な助言ではありません。',
       'notice.5': 'リリース予定製品の名称・機能・スケジュールは変更される場合があります。個人情報の取り扱いの詳細はプライバシーポリシーをご確認ください。',
       'notice.contact': 'お問い合わせ',
+      'footer.guide': '使い方ガイド',
       'footer.privacy': 'プライバシーポリシー',
       'footer.notice': 'ご利用案内',
       'theme.aria': 'ライトテーマに切り替え',
@@ -1220,6 +1228,9 @@
     });
     document.querySelectorAll('a[data-privacy-link]').forEach(function (a) {
       a.setAttribute('href', './privacy/index.html?lang=' + lang);
+    });
+    document.querySelectorAll('a[data-guide-link]').forEach(function (a) {
+      a.setAttribute('href', './guide/index.html?lang=' + lang);
     });
     applyTheme();
   }
