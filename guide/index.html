@@ -37,7 +37,7 @@
     --hero-grad: linear-gradient(115deg, #ffffff 8%, #c4b5fd 52%, #67e8f9 96%);
     --btn-text: #0a0616;
     --card-shadow: 0 24px 60px -24px rgba(0, 0, 0, .75);
-    --header-bg: rgba(6, 6, 13, .72);
+    --header-bg: rgba(6, 6, 13, .94);
     --orb-1: rgba(124, 58, 237, .42);
     --orb-2: rgba(6, 182, 212, .26);
     --orb-3: rgba(79, 70, 229, .20);
@@ -65,7 +65,7 @@
     --hero-grad: linear-gradient(115deg, #17193a 8%, #6d28d9 58%, #0891b2 100%);
     --btn-text: #ffffff;
     --card-shadow: 0 20px 50px -24px rgba(40, 30, 110, .30);
-    --header-bg: rgba(246, 247, 252, .80);
+    --header-bg: rgba(246, 247, 252, .96);
     --orb-1: rgba(139, 92, 246, .20);
     --orb-2: rgba(34, 211, 238, .18);
     --orb-3: rgba(99, 102, 241, .10);
@@ -93,11 +93,11 @@
   code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
 
   /* ---------- decorative background ---------- */
-  .bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-  .orb { position: absolute; border-radius: 50%; filter: blur(90px); }
-  .orb-1 { width: 620px; height: 620px; top: -240px; left: -160px; background: var(--orb-1); }
-  .orb-2 { width: 540px; height: 540px; top: 6%; right: -220px; background: var(--orb-2); }
-  .orb-3 { width: 520px; height: 520px; bottom: -260px; left: 30%; background: var(--orb-3); }
+  .bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; transform: translateZ(0); }
+  .orb { position: absolute; border-radius: 50%; }
+  .orb-1 { width: 800px; height: 800px; top: -330px; left: -250px; background: radial-gradient(closest-side, var(--orb-1) 0%, var(--orb-1) 40%, transparent 100%); }
+  .orb-2 { width: 700px; height: 700px; top: 4%; right: -300px; background: radial-gradient(closest-side, var(--orb-2) 0%, var(--orb-2) 40%, transparent 100%); }
+  .orb-3 { width: 680px; height: 680px; bottom: -340px; left: calc(30% - 80px); background: radial-gradient(closest-side, var(--orb-3) 0%, var(--orb-3) 40%, transparent 100%); }
   .grid-lines {
     position: absolute; inset: 0;
     background-image:
@@ -115,8 +115,6 @@
   .site-header {
     position: sticky; top: 0; z-index: 50;
     background: var(--header-bg);
-    -webkit-backdrop-filter: saturate(170%) blur(16px);
-    backdrop-filter: saturate(170%) blur(16px);
     border-bottom: 1px solid var(--border);
   }
   .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 64px; }
@@ -419,7 +417,28 @@
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   }
+  /* ---------- scroll render optimization: below-the-fold sections skip offscreen layout/paint ---------- */
+  main > section.section { content-visibility: auto; contain-intrinsic-size: auto 400px; }
+  #download { contain-intrinsic-size: auto 1420px; }
+  #install { contain-intrinsic-size: auto 1350px; }
+  #run { contain-intrinsic-size: auto 2130px; }
+  #faq { contain-intrinsic-size: auto 530px; }
+  main > section.section:not([id]) { contain-intrinsic-size: auto 325px; }
+  @media (min-width: 760px) {
+    #download { contain-intrinsic-size: auto 920px; }
+    #install { contain-intrinsic-size: auto 695px; }
+    #run { contain-intrinsic-size: auto 1160px; }
+    #faq { contain-intrinsic-size: auto 470px; }
+    main > section.section:not([id]) { contain-intrinsic-size: auto 275px; }
+  }
+  @media (min-width: 760px) and (max-width: 879px) {
+    #download { contain-intrinsic-size: auto 935px; }
+    #install { contain-intrinsic-size: auto 820px; }
+    #run { contain-intrinsic-size: auto 1360px; }
+    #faq { contain-intrinsic-size: auto 465px; }
+  }
 </style>
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/kevinshim-site/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
 

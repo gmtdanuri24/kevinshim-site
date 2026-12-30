@@ -33,7 +33,7 @@
     --warn-text: #fcd34d;
     --shadow: none;
     --radius: 14px;
-    --header-bg: rgba(6, 6, 13, .72);
+    --header-bg: rgba(6, 6, 13, .94);
     --code-bg: rgba(255, 255, 255, .07);
     color-scheme: dark;
   }
@@ -54,7 +54,7 @@
     --warn-text: #5c3b00;
     --shadow: 0 1px 2px rgba(20, 20, 60, .05), 0 2px 10px rgba(20, 20, 60, .05);
     --radius: 14px;
-    --header-bg: rgba(246, 247, 252, .80);
+    --header-bg: rgba(246, 247, 252, .96);
     --code-bg: #f1f3fb;
     color-scheme: light;
   }
@@ -76,8 +76,6 @@
   .topbar {
     position: sticky; top: 0; z-index: 20;
     background: var(--header-bg);
-    -webkit-backdrop-filter: saturate(170%) blur(16px);
-    backdrop-filter: saturate(170%) blur(16px);
     border-bottom: 1px solid var(--border);
   }
   .topbar-inner {
@@ -207,12 +205,16 @@
   }
 
   @media print {
-    .topbar { position: static; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .topbar { position: static; }
     .controls, .tabs { display: none !important; }
     .section { box-shadow: none; break-inside: avoid; }
     body { font-size: 11pt; background: #fff; color: #000; }
   }
+  /* ---------- scroll render optimization: below-the-fold sections skip offscreen layout/paint ---------- */
+  .lang > section.section { content-visibility: auto; contain-intrinsic-size: auto 310px; }
+  @media (min-width: 760px) { .lang > section.section { contain-intrinsic-size: auto 215px; } }
 </style>
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/kevinshim-site/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
 <header class="topbar">
