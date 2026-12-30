@@ -1,5 +1,5 @@
 # Kevinshim security contact (RFC 9116)
-Contact: https://t.me/kevinshim_ai_factory
+Contact: https://t.me/+9uzPZyR6TO9iY2E1
 Expires: 2027-12-31T23:59:59.000Z
 Preferred-Languages: ko, en, ja, zh, es
 Canonical: https://gmtdanuri24.github.io/kevinshim-site/.well-known/security.txt
