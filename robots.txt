@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gmtdanuri24.github.io/kevinshim-site/sitemap.xml

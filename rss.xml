@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Kevinshim — AI 자문 · 홍보 자동화 · 앱 설계</title>
+    <link>https://gmtdanuri24.github.io/kevinshim-site/</link>
+    <atom:link href="https://gmtdanuri24.github.io/kevinshim-site/rss.xml" rel="self" type="application/rss+xml"/>
+    <description>Kevinshim 공식 허브 — AI 자문·워크플로 설계, 글로벌 멀티채널 콘텐츠 자동화, Android 앱(AI Hub Helper) 설계·개발. 사용설명서·이용약관·개인정보처리방침.</description>
+    <language>ko</language>
+    <lastBuildDate>Thu, 31 Dec 2026 04:30:00 GMT</lastBuildDate>
+    <item>
+      <title>AI Hub Helper 사용설명서 — 다운로드 · 설치 · 실행법 | Kevinshim</title>
+      <link>https://gmtdanuri24.github.io/kevinshim-site/guide/</link>
+      <guid isPermaLink="true">https://gmtdanuri24.github.io/kevinshim-site/guide/</guid>
+      <pubDate>Wed, 30 Dec 2026 02:02:00 GMT</pubDate>
+      <description>AI Hub Helper 공개판 v3.2.0 사용설명서 — Android APK 다운로드, SHA-256 무결성 확인, 설치 4단계, 실행법 6단계, 자주 묻는 질문 (KO · EN).</description>
+    </item>
+    <item>
+      <title>이용약관 — Kevinshim</title>
+      <link>https://gmtdanuri24.github.io/kevinshim-site/terms/</link>
+      <guid isPermaLink="true">https://gmtdanuri24.github.io/kevinshim-site/terms/</guid>
+      <pubDate>Wed, 30 Dec 2026 06:21:00 GMT</pubDate>
+      <description>Kevinshim 서비스 이용약관 — 무료 AI·시장 정보, AI Hub Helper 공개 유틸리티 안내, 텔레그램 Stars 유료 정보 채널의 이용 조건, 투자 자문 아님 면책, 지식재산권 및 책임 제한 (KO · EN).</description>
+    </item>
+    <item>
+      <title>Kevinshim — AI 자문 · 홍보 자동화 · 앱 설계</title>
+      <link>https://gmtdanuri24.github.io/kevinshim-site/</link>
+      <guid isPermaLink="true">https://gmtdanuri24.github.io/kevinshim-site/</guid>
+      <pubDate>Wed, 30 Dec 2026 23:27:00 GMT</pubDate>
+      <description>Kevinshim 공식 허브 — AI 자문·워크플로 설계, YouTube·Reddit·Telegram 콘텐츠 자동화, Android 앱(AI Hub Helper) 설계·개발.</description>
+    </item>
+    <item>
+      <title>개인정보처리방침 — Kevinshim</title>
+      <link>https://gmtdanuri24.github.io/kevinshim-site/privacy/</link>
+      <guid isPermaLink="true">https://gmtdanuri24.github.io/kevinshim-site/privacy/</guid>
+      <pubDate>Wed, 30 Dec 2026 23:27:00 GMT</pubDate>
+      <description>Kevinshim 개인정보처리방침 (AI Hub Helper, 태극영웅전) / Privacy Policy / プライバシーポリシー</description>
+    </item>
+  </channel>
+</rss>
