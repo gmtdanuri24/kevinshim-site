@@ -502,6 +502,11 @@
     #channels { contain-intrinsic-size: auto 1490px; }
     #notice { contain-intrinsic-size: auto 530px; }
   }
+  /* 760~900px: 5번째 내비 링크(시장 일지)가 들어가도 가로 넘침이 없도록 간격만 조절 */
+  @media (min-width: 760px) and (max-width: 900px) {
+    .nav { gap: 2px; }
+    .nav a { padding: 7px 8px; font-size: .86rem; }
+  }
 </style>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/kevinshim-site/*"},"eagerness":"moderate"}]}</script>
 </head>
@@ -535,6 +540,7 @@
       <a href="#principles" data-i18n="nav.principles">원칙</a>
       <a href="#channels" data-i18n="nav.channels">채널</a>
       <a href="#notice" data-i18n="nav.notice">이용 안내</a>
+      <a href="./briefings/index.html" data-i18n="nav.briefings">시장 일지</a>
     </nav>
 
     <div class="header-tools">
@@ -940,6 +946,7 @@
       'nav.principles': '원칙',
       'nav.channels': '채널',
       'nav.notice': '이용 안내',
+      'nav.briefings': '시장 일지',
       'hero.tagline': 'AI 자문 · 홍보 자동화 · 앱 설계를 합니다',
       'hero.desc': '실무형 멀티 AI 워크플로 설계부터 글로벌 채널 운영 자동화, Android 생산성 앱 개발까지 — 검증과 보안 원칙을 지키며 직접 만들고 운영합니다.',
       'hero.youtube': 'YouTube 채널',
@@ -1034,6 +1041,7 @@
       'nav.principles': 'Principles',
       'nav.channels': 'Channels',
       'nav.notice': 'Notice',
+      'nav.briefings': 'Market Journal',
       'hero.tagline': 'AI advisory, content automation & app engineering',
       'hero.desc': 'From hands-on multi-AI workflow design and automated global channel operations to Android productivity apps — I build and run them myself, with verification and security first.',
       'hero.youtube': 'YouTube Channel',
@@ -1128,6 +1136,7 @@
       'nav.principles': '原則',
       'nav.channels': 'チャンネル',
       'nav.notice': 'ご利用案内',
+      'nav.briefings': '市場ジャーナル',
       'hero.tagline': 'AIアドバイザリー・コンテンツ自動化・アプリ設計を行います',
       'hero.desc': '実務的なマルチAIワークフローの設計から、グローバルチャンネル運営の自動化、Android向け生産性アプリの開発まで。検証とセキュリティの原則を守り、自ら作って運営します。',
       'hero.youtube': 'YouTube チャンネル',
