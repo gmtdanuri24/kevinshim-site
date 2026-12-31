@@ -948,7 +948,9 @@ def main() -> int:
           f"S&P500 {d['spx']} · NDX {d['ndx']}")
 
     if args.ping_only:
-        urls = [issue_url, index_url] + args.extra_url
+        existing = collect_issues(briefings_dir)
+        latest_url = f"{SITE}/briefings/{existing[0]['date']}/" if existing else issue_url
+        urls = list(dict.fromkeys([latest_url, index_url] + args.extra_url))
         return indexnow_ping(key, urls, dry_run=not args.write)
 
     exists = os.path.exists(issue_path)
