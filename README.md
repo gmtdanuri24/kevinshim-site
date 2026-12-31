@@ -1,5 +1,7 @@
 # Kevinshim — 공식 사이트 (`kevinshim-site`)
 
+[繁體中文](README.zh-TW.md) | [简体中文](README.zh-CN.md)
+
 [![Sponsor Kevinshim](https://img.shields.io/badge/Sponsor-Kevinshim-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/gmtdanuri24)
 
 **Kevinshim**의 공개 허브입니다. AI Hub Helper 사용설명서, 이용약관, 개인정보 처리방침을 담은 가볍고 빠른 정적 사이트(GitHub Pages)로, 누구나 무료로 볼 수 있습니다.

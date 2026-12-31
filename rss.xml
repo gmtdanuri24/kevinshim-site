@@ -6,7 +6,21 @@
     <atom:link href="https://gmtdanuri24.github.io/kevinshim-site/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Kevinshim 공식 허브 — AI 자문·워크플로 설계, 글로벌 멀티채널 콘텐츠 자동화, Android 앱(AI Hub Helper) 설계·개발. 사용설명서·이용약관·개인정보처리방침.</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 08:28:15 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 08:49:24 GMT</lastBuildDate>
+    <item>
+      <title>Kevinshim 公開市場數據摘要（繁體中文）— BTC・ETH 資金流・韓國溢價・OI・資金費率 (UTC)</title>
+      <link>https://gmtdanuri24.github.io/kevinshim-site/zh-hant/</link>
+      <guid isPermaLink="true">https://gmtdanuri24.github.io/kevinshim-site/zh-hant/</guid>
+      <pubDate>Thu, 31 Dec 2026 08:49:24 GMT</pubDate>
+      <description>2026-12-31 08:28 UTC 公開快照：BTC $51,197.09 (+5.07%) · ETH $1,642.09 (+4.10%) · 韓國溢價 +0.76% · 未平倉合約 OI $1.82B · 資金費率 +0.0018% · 美國 10 年期公債殖利率 5.056% · DXY 107.22 · VIX 16.82 · S&amp;P 500 7,331.44 · 納斯達克 24,729.82. 公開數據摘要 · 非投資建議 · UTC 基準.</description>
+    </item>
+    <item>
+      <title>Kevinshim 公开市场数据摘要（简体中文）— BTC・ETH 资金流・韩国溢价・OI・资金费率 (UTC)</title>
+      <link>https://gmtdanuri24.github.io/kevinshim-site/zh-hans/</link>
+      <guid isPermaLink="true">https://gmtdanuri24.github.io/kevinshim-site/zh-hans/</guid>
+      <pubDate>Thu, 31 Dec 2026 08:49:24 GMT</pubDate>
+      <description>2026-12-31 08:28 UTC 公开快照：BTC $51,197.09 (+5.07%) · ETH $1,642.09 (+4.10%) · 韩国溢价 +0.76% · 未平仓合约 OI $1.82B · 资金费率 +0.0018% · 美国 10 年期公债收益率 5.056% · DXY 107.22 · VIX 16.82 · S&amp;P 500 7,331.44 · 纳斯达克 24,729.82. 公开数据摘要 · 非投资建议 · UTC 基准.</description>
+    </item>
     <item>
       <title>2026-12-31 BTC·ETH 자금흐름 데이터 일지 (UTC) — BTC $51,197.09 · ETH $1,642.09 · 김프 +0.76% | Kevinshim</title>
       <link>https://gmtdanuri24.github.io/kevinshim-site/briefings/2026-12-31/</link>

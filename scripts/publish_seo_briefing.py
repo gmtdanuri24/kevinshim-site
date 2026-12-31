@@ -223,10 +223,13 @@ def oi_b(v):
 
 
 # --------------------------------------------------------------------------- HTML
-def page_head(*, title, desc, canonical, css_href, icon_href, og_type, jsonld_list, issue_date=None):
+def page_head(*, title, desc, canonical, css_href, icon_href, og_type, jsonld_list, issue_date=None, alternates=None):
     ld_blocks = "\n".join(
         f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False, separators=(",", ":"))}</script>'
         for x in jsonld_list
+    )
+    alt_links = "".join(
+        f'<link rel="alternate" hreflang="{hl}" href="{href}">\n' for hl, href in (alternates or [])
     )
     return f"""<!DOCTYPE html>
 <html lang="ko" data-theme="dark">
@@ -253,7 +256,7 @@ def page_head(*, title, desc, canonical, css_href, icon_href, og_type, jsonld_li
 <meta name="twitter:card" content="summary">
 <title>{html.escape(title)}</title>
 <link rel="canonical" href="{canonical}">
-<link rel="icon" type="image/svg+xml" href="{icon_href}">
+{alt_links}<link rel="icon" type="image/svg+xml" href="{icon_href}">
 <link rel="alternate" type="application/rss+xml" title="Kevinshim RSS" href="{SITE}/rss.xml">
 <link rel="stylesheet" href="{css_href}">
 <script type="speculationrules">{SPECULATION}</script>
@@ -629,6 +632,12 @@ def render_index(issues: list[dict]) -> str:
     head = page_head(
         title=title, desc=desc, canonical=canonical, css_href="./briefings.css",
         icon_href="../favicon.svg", og_type="website", jsonld_list=[bc, coll],
+        alternates=[
+            ("zh-Hant", f"{SITE}/zh-hant/"),
+            ("zh-Hans", f"{SITE}/zh-hans/"),
+            ("ko", f"{SITE}/briefings/"),
+            ("x-default", f"{SITE}/briefings/"),
+        ],
     )
     if issues:
         cards = []
@@ -713,6 +722,7 @@ def render_index(issues: list[dict]) -> str:
       <p class="section-sub">같은 공개 수치를 영어·번체 중국어(홍콩·마카오·대만)·간체 중국어(싱가포르·말레이시아·해외 화교)로 짧게 요약했습니다.</p>
     </div>
     {lang_blocks_html()}
+    <p class="table-note" style="margin-top:14px">전체 언어 허브 — <a href="../zh-hant/">繁體中文（香港・澳門・台灣）</a> · <a href="../zh-hans/">简体中文（新加坡・马来西亚・海外华人）</a></p>
   </section>
 
   <section id="notice" class="section wrap">
