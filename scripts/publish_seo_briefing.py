@@ -8,7 +8,7 @@
 
 공개 범위(자본시장법 안전선)
   - 1·2·3번: 공개 API·공개 스냅샷의 단순 사실 수치만 게시.
-  - 4·5번: 핵심 해석·판단, 유료 채널 전용 차트(PNG) 원문은 게시하지 않고 `🔒 채널 전용`으로 마스킹.
+  - 4·5번: 지표 요약(통계), 유료 채널 전용 차트(PNG) 원문은 게시하지 않고 `🔒 채널 전용`으로 마스킹.
   - 시간 기준은 UTC만 사용.
 
 사용 예
@@ -457,7 +457,7 @@ def render_issue(d: dict) -> str:
     <span class="hero-badge"><span class="live-dot" aria-hidden="true"></span><span>UTC DATA LOG · {date}</span></span>
     <h1 class="b-title">{date} 시장 데이터 일지 — BTC·ETH 자금흐름 (UTC)</h1>
     <p class="b-tagline">김치프리미엄·OI·펀딩비·미국 국채·VIX·DXY 공개 수치 일일 기록</p>
-    <p class="b-desc">공개 거래소·공개 API 스냅샷에서 확인한 1~3번 단순 수치만 그대로 정리했습니다. 4~5번 핵심 해석·판단과 유료 채널 전용 차트 원문은 공개하지 않으며, 모든 시각은 UTC 기준입니다.</p>
+    <p class="b-desc">공개 거래소·공개 API 스냅샷에서 확인한 1~3번 단순 수치만 그대로 정리했습니다. 4~5번 지표 요약(통계)과 유료 채널 전용 차트 원문은 공개하지 않으며, 모든 시각은 UTC 기준입니다.</p>
     <ul class="hero-chips">
       <li>기준 스냅샷 {d["snapshot_utc"]}</li>
       <li>공개 수치 1~3번만 수록</li>
@@ -535,8 +535,8 @@ def render_issue(d: dict) -> str:
     <div class="cta-grid">
       <div class="lock-card">
         <span class="lock-badge">🔒 채널 전용</span>
-        <h3 class="lock-title">4. 핵심 해석·판단</h3>
-        <p class="lock-desc">시장 해석, 큰손·업종 자금 흐름, 종합 의견 등 4번 항목의 본문은 공개 페이지에 수록하지 않습니다.</p>
+        <h3 class="lock-title">4. 지표 요약 (통계)</h3>
+        <p class="lock-desc">지표 요약 (통계), 큰손·업종 자금 흐름 등 4번 항목의 본문은 공개 페이지에 수록하지 않습니다.</p>
         <ul class="lock-lines" aria-hidden="true"><li></li><li></li><li></li><li></li></ul>
       </div>
       <div class="lock-card">
@@ -573,14 +573,14 @@ def render_issue(d: dict) -> str:
     </div>
     <div class="panel">
       <ul class="notice-list">
-        <li><strong>공개 범위</strong> — 1·2·3번 단순 사실·공개 수치만 수록합니다. 4번 핵심 해석·판단과 5번 유료 채널 전용 차트·요약 원문은 <strong>🔒 채널 전용</strong>으로 공개하지 않습니다.</li>
+        <li><strong>공개 범위</strong> — 1·2·3번 단순 사실·공개 수치만 수록합니다. 4번 지표 요약(통계)과 5번 유료 채널 전용 차트·요약 원문은 <strong>🔒 채널 전용</strong>으로 공개하지 않습니다.</li>
         <li><strong>시간 기준</strong> — 모든 날짜·시각은 UTC입니다.</li>
         <li><strong>출처</strong> — Binance·Coinbase·Upbit·OKX 공개 API와 Yahoo 공개 시세(지수·환율·VIX·DXY)에서 5분 간격으로 수집한 스냅샷입니다.</li>
         <li><strong>비투자자문</strong> — 본 페이지는 공개 데이터를 그대로 정리한 기록이며 투자 자문·권유가 아닙니다.</li>
         <li><strong>자동 생성</strong> — 이 일지는 공개 스냅샷 기록에서 자동 생성되며, 값은 기준 스냅샷 시점의 수치입니다.</li>
       </ul>
     </div>
-    <p class="disclaimer" style="margin-top:14px">본 페이지는 공개 데이터 기록이며 투자 자문·권유가 아닙니다. · All times are UTC. This page is a public data record, not investment advice.</p>
+    <p class="disclaimer" style="margin-top:14px">※ 본 채널은 공개 시장 데이터를 자동 집계·시각화한 통계 정보 서비스이며, 개별 종목 추천·투자 자문·매매 권유가 아닙니다. 모든 투자 판단과 책임은 이용자 본인에게 있습니다. · All times are UTC. This page is a public data record, not investment advice.</p>
   </section>
 
   <section class="section wrap" aria-label="일지 목록">
@@ -684,7 +684,7 @@ def render_index(issues: list[dict]) -> str:
     <span class="hero-badge"><span class="live-dot" aria-hidden="true"></span><span>UTC DAILY DATA LOG</span></span>
     <h1 class="b-title">Kevinshim 시장 데이터 일지</h1>
     <p class="b-tagline">BTC·ETH 자금흐름 데이터 · 김치프리미엄·OI·펀딩비 일일 브리핑 · 미국 국채·VIX·DXY 지표 요약 (UTC)</p>
-    <p class="b-desc">매일 UTC 스냅샷 기준으로 공개하는 시장 데이터 일지입니다. 공개 거래소·공개 API에서 확인한 1~3번 단순 수치만 수록하고, 4~5번 핵심 해석·판단과 유료 채널 전용 차트 원문은 공개하지 않습니다.</p>
+    <p class="b-desc">매일 UTC 스냅샷 기준으로 공개하는 시장 데이터 일지입니다. 공개 거래소·공개 API에서 확인한 1~3번 단순 수치만 수록하고, 4~5번 지표 요약(통계)과 유료 채널 전용 차트 원문은 공개하지 않습니다.</p>
     <ul class="hero-chips">
       <li>UTC 기준</li>
       <li>공개 수치 1~3번만 수록</li>
@@ -732,14 +732,14 @@ def render_index(issues: list[dict]) -> str:
     </div>
     <div class="panel">
       <ul class="notice-list">
-        <li><strong>공개 범위</strong> — 1·2·3번 단순 사실·공개 수치만 수록합니다. 4번 핵심 해석·판단과 5번 유료 채널 전용 차트·요약 원문은 <strong>🔒 채널 전용</strong>으로 공개하지 않습니다.</li>
+        <li><strong>공개 범위</strong> — 1·2·3번 단순 사실·공개 수치만 수록합니다. 4번 지표 요약(통계)과 5번 유료 채널 전용 차트·요약 원문은 <strong>🔒 채널 전용</strong>으로 공개하지 않습니다.</li>
         <li><strong>시간 기준</strong> — 모든 날짜·시각은 UTC입니다.</li>
         <li><strong>출처</strong> — Binance·Coinbase·Upbit·OKX 공개 API와 Yahoo 공개 시세(지수·환율·VIX·DXY)에서 5분 간격으로 수집한 스냅샷입니다.</li>
         <li><strong>비투자자문</strong> — 본 페이지는 공개 데이터를 그대로 정리한 기록이며 투자 자문·권유가 아닙니다.</li>
         <li><strong>자동 발행</strong> — 일지는 UTC 날짜마다 1장 자동 생성됩니다.</li>
       </ul>
     </div>
-    <p class="disclaimer" style="margin-top:14px">본 페이지는 공개 데이터 기록이며 투자 자문·권유가 아닙니다. · All times are UTC. This page is a public data record, not investment advice.</p>
+    <p class="disclaimer" style="margin-top:14px">※ 본 채널은 공개 시장 데이터를 자동 집계·시각화한 통계 정보 서비스이며, 개별 종목 추천·투자 자문·매매 권유가 아닙니다. 모든 투자 판단과 책임은 이용자 본인에게 있습니다. · All times are UTC. This page is a public data record, not investment advice.</p>
   </section>
 
 </main>
