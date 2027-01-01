@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; media-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="author" content="Kevinshim">
-<meta name="kevinshim-build" content="kevinshim-site v2.5 · 2027-01-01 · i18n 13langs">
+<meta name="kevinshim-build" content="kevinshim-site v2.6 · 2027-01-01 · i18n 13langs · pro-pack">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" id="meta-desc" content="Kevinshim 공식 허브 — AI 자문·워크플로 설계, YouTube·Reddit·Telegram 콘텐츠 자동화, Android 앱(AI Hub Helper) 설계·개발.">
 <meta name="theme-color" content="#06060d">
@@ -580,6 +580,12 @@
   .trial-wm { flex: 0 0 auto; font-size: .68rem; font-weight: 800; letter-spacing: .16em; color: var(--dim); opacity: .85; }
   .trial-disclaimer { margin: 18px 0 0; color: var(--dim); font-size: .8rem; line-height: 1.6; text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
   .guide-banner--inline { margin-top: 6px; justify-content: flex-start; border-radius: 16px; background: var(--surface); }
+  /* ---------- pro pack: n8n Workflow Pack — Pro ($19 one-time, Polar checkout) ---------- */
+  #pro-pack { scroll-margin-top: 76px; }
+  #pro-pack .section-head { text-align: center; }
+  #pro-pack .section-sub { margin-left: auto; margin-right: auto; }
+  .pro-card { max-width: 620px; margin: 0 auto; }
+  .pro-card .trial-visual-name { font-size: clamp(1.45rem, 5.2vw, 1.72rem); }
   @media (min-width: 760px) { .trial-grid { gap: 20px; } }
   @media (min-width: 880px) { .trial-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 420px) {
@@ -802,6 +808,41 @@
     </div>
 
     <p class="trial-disclaimer reveal" data-i18n="ft.disclaimer">※ 시장 통계 카드는 공개 수치를 정리한 참고 자료이며 투자 자문·권유가 아닙니다.</p>
+  </section>
+
+  <!-- ===================== PRO PACK · n8n Workflow Pack (Polar $19 checkout) ===================== -->
+  <section id="pro-pack" class="section wrap" aria-labelledby="pp-title">
+    <div class="section-head reveal">
+      <p class="eyebrow" data-i18n="pp.eyebrow">PRO PACK</p>
+      <h2 class="section-title" id="pp-title" data-i18n="pp.title">n8n 워크플로 팩 — Pro</h2>
+      <p class="section-sub" data-i18n="pp.sub">무료 체험과 별개인 일회 구매 디지털 상품입니다. n8n용 Pro 워크플로 JSON 3종과 설치 안내를 ZIP으로 바로 받습니다.</p>
+    </div>
+
+    <article class="trial-card pro-card reveal">
+      <div class="trial-visual">
+        <span class="trial-badge" data-i18n="pp.badge">PRO PACK · $19</span>
+        <span class="trial-visual-name">n8n Workflow Pack</span>
+        <span class="trial-visual-sub" data-i18n="pp.vis">Pro 워크플로 3종 · ZIP 다운로드</span>
+      </div>
+      <div class="trial-body">
+        <h3 class="trial-name">Kevinshim n8n Workflow Pack — Pro</h3>
+        <p class="trial-desc" data-i18n="pp.desc">공개 피드와 공개 API를 정리해 Telegram 다이제스트로 보내는 n8n 워크플로 3종(AI 뉴스 레이더, 공개 통계 다이제스트, 체인지로그 감시)과 README·설치 안내를 ZIP 한 파일로 담았습니다. 커뮤니티 노드 없이 n8n 1.x에서 동작하고, 모든 시간은 UTC 기준입니다.</p>
+        <ul class="trial-tags">
+          <li>AI News Radar</li>
+          <li>Public Stats Digest</li>
+          <li>Changelog Watcher</li>
+          <li data-i18n="pp.t4">n8n 1.x · 커뮤니티 노드 불필요</li>
+        </ul>
+        <div class="trial-foot">
+          <a class="trial-cta" href="https://buy.polar.sh/polar_cl_geBSkchJn0wnZJjCkzNpylFYRMgfBKnJ5Kzne1iQQHd" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="pp.cta">Pro 팩 구매 — $19</span><span class="trial-arrow" aria-hidden="true">→</span>
+          </a>
+          <span class="trial-wm" aria-hidden="true">Kevinshim</span>
+        </div>
+      </div>
+    </article>
+
+    <p class="trial-disclaimer reveal" data-i18n="pp.disclaimer">※ 일회 구매 디지털 상품입니다. 결제·영수증·환불은 Polar가 처리하며, 패키지는 JSON 검증과 Code 노드 시뮬레이션까지 마쳤고 실제 n8n 가져오기 후 1회 실행 확인을 권장합니다. n8n과 제휴·후원 관계가 없습니다.</p>
   </section>
 
   <!-- ===================== SERVICES ===================== -->
@@ -1269,7 +1310,16 @@
       'ft.c3.t2': '공개 수치만',
       'ft.c3.t3': '매일 갱신',
       'ft.c3.cta': '공개 데이터 브리핑 보기',
-      'theme.aria.light': '어두운 테마로 전환'
+      'theme.aria.light': '어두운 테마로 전환',
+      'pp.eyebrow': 'PRO PACK',
+      'pp.title': 'n8n 워크플로 팩 — Pro',
+      'pp.sub': '무료 체험과 별개인 일회 구매 디지털 상품입니다. n8n용 Pro 워크플로 JSON 3종과 설치 안내를 ZIP으로 바로 받습니다.',
+      'pp.badge': 'PRO PACK · $19',
+      'pp.vis': 'Pro 워크플로 3종 · ZIP 다운로드',
+      'pp.desc': '공개 피드와 공개 API를 정리해 Telegram 다이제스트로 보내는 n8n 워크플로 3종(AI 뉴스 레이더, 공개 통계 다이제스트, 체인지로그 감시)과 README·설치 안내를 ZIP 한 파일로 담았습니다. 커뮤니티 노드 없이 n8n 1.x에서 동작하고, 모든 시간은 UTC 기준입니다.',
+      'pp.t4': 'n8n 1.x · 커뮤니티 노드 불필요',
+      'pp.cta': 'Pro 팩 구매 — $19',
+      'pp.disclaimer': '※ 일회 구매 디지털 상품입니다. 결제·영수증·환불은 Polar가 처리하며, 패키지는 JSON 검증과 Code 노드 시뮬레이션까지 마쳤고 실제 n8n 가져오기 후 1회 실행 확인을 권장합니다. n8n과 제휴·후원 관계가 없습니다.'
     },
     en: {
       'meta.title': 'Kevinshim — AI Advisory, Content Automation & App Engineering',
@@ -1397,7 +1447,16 @@
       'ft.c3.t2': 'Public numbers only',
       'ft.c3.t3': 'Updated daily',
       'ft.c3.cta': 'View the public data briefing',
-      'theme.aria.light': 'Switch to dark theme'
+      'theme.aria.light': 'Switch to dark theme',
+      'pp.eyebrow': 'PRO PACK',
+      'pp.title': 'n8n Workflow Pack — Pro',
+      'pp.sub': 'A one-time digital product, separate from the free trial. Get three Pro n8n workflow JSON files and a setup guide as an instant ZIP download.',
+      'pp.badge': 'PRO PACK · $19',
+      'pp.vis': '3 Pro workflows · ZIP download',
+      'pp.desc': 'Three n8n workflows that turn public feeds and public APIs into one clean Telegram digest — AI News Radar, Public Stats Digest and Changelog Watcher — plus a README and setup notes in one ZIP. Runs on n8n 1.x with no community nodes, and every time is UTC.',
+      'pp.t4': 'n8n 1.x · no community nodes',
+      'pp.cta': 'Buy Pro Pack — $19',
+      'pp.disclaimer': '※ One-time digital product. Payment, receipts and refunds are handled by Polar. The pack is validated JSON with Code nodes simulated; run each workflow once after import to confirm. Not affiliated with or endorsed by n8n.'
     },
     ja: {
       'meta.title': 'Kevinshim — AIアドバイザリー・コンテンツ自動化・アプリ設計',
@@ -1525,7 +1584,16 @@
       'ft.c3.t2': '公開数値のみ',
       'ft.c3.t3': '毎日更新',
       'ft.c3.cta': '公開データブリーフィングを見る',
-      'theme.aria.light': 'ダークテーマに切り替え'
+      'theme.aria.light': 'ダークテーマに切り替え',
+      'pp.eyebrow': 'PRO PACK',
+      'pp.title': 'n8n ワークフローパック — Pro',
+      'pp.sub': '無料体験とは別の買い切りデジタル商品です。n8n 用 Pro ワークフロー JSON 3 種とセットアップ案内を ZIP で今すぐ受け取れます。',
+      'pp.badge': 'PRO PACK · $19',
+      'pp.vis': 'Pro ワークフロー 3 種 · ZIP ダウンロード',
+      'pp.desc': '公開フィードと公開 API を整理して Telegram ダイジェストにまとめる n8n ワークフロー 3 種（AI ニュースレーダー、公開統計ダイジェスト、変更履歴ウォッチャー）と README・導入手順を 1 つの ZIP にまとめました。コミュニティノード不要で n8n 1.x で動作し、時刻はすべて UTC 基準です。',
+      'pp.t4': 'n8n 1.x · コミュニティノード不要',
+      'pp.cta': 'Pro パックを購入 — $19',
+      'pp.disclaimer': '※ 買い切りのデジタル商品です。決済・領収書・返金は Polar が処理します。パッケージは JSON 検証と Code ノードのシミュレーションまで実施済みで、実際の n8n への取り込み後に 1 回実行して確認することをおすすめします。n8n とは提携・後援関係はありません。'
     },
     'zh-hant': {
       'meta.title': 'Kevinshim — AI 顧問 · 內容自動化 · 應用設計',
@@ -1653,7 +1721,16 @@
       'ft.c3.t2': '僅公開數值',
       'ft.c3.t3': '每日更新',
       'ft.c3.cta': '查看公開數據簡報',
-      'theme.aria.light': '切換至深色主題'
+      'theme.aria.light': '切換至深色主題',
+      'pp.eyebrow': 'PRO PACK',
+      'pp.title': 'n8n 工作流程包 — Pro',
+      'pp.sub': '此為與免費體驗分開的單次購買數位商品。內含 3 個 n8n Pro 工作流程 JSON 與安裝說明，購買後即可下載 ZIP。',
+      'pp.badge': 'PRO PACK · $19',
+      'pp.vis': '3 個 Pro 工作流程 · ZIP 下載',
+      'pp.desc': '3 個 n8n 工作流程，把公開資訊來源與公開 API 整理成一份乾淨的 Telegram 摘要：AI 新聞雷達、公開統計摘要、變更紀錄監測，另附 README 與安裝說明，全部放在同一個 ZIP。無需社群節點，可在 n8n 1.x 執行，所有時間皆為 UTC。',
+      'pp.t4': 'n8n 1.x · 無需社群節點',
+      'pp.cta': '購買 Pro Pack — $19',
+      'pp.disclaimer': '※ 單次購買的數位商品。付款、收據與退款由 Polar 處理。本包已通過 JSON 驗證與 Code 節點模擬，建議匯入實際 n8n 後先執行一次確認。與 n8n 無合作或背書關係。'
     },
     'zh-hans': {
       'meta.title': 'Kevinshim — AI 顾问 · 内容自动化 · 应用设计',
@@ -1781,7 +1858,16 @@
       'ft.c3.t2': '仅公开数值',
       'ft.c3.t3': '每日更新',
       'ft.c3.cta': '查看公开数据简报',
-      'theme.aria.light': '切换到深色主题'
+      'theme.aria.light': '切换到深色主题',
+      'pp.eyebrow': 'PRO PACK',
+      'pp.title': 'n8n 工作流包 — Pro',
+      'pp.sub': '这是与免费体验分开的单次购买数字商品。内含 3 个 n8n Pro 工作流 JSON 与安装说明，购买后即可下载 ZIP。',
+      'pp.badge': 'PRO PACK · $19',
+      'pp.vis': '3 个 Pro 工作流 · ZIP 下载',
+      'pp.desc': '3 个 n8n 工作流，把公开信息源与公开 API 整理成一份干净的 Telegram 摘要：AI 新闻雷达、公开统计摘要、变更记录监测，另附 README 与安装说明，全部放在同一个 ZIP。无需社区节点，可在 n8n 1.x 运行，所有时间均为 UTC。',
+      'pp.t4': 'n8n 1.x · 无需社区节点',
+      'pp.cta': '购买 Pro Pack — $19',
+      'pp.disclaimer': '※ 单次购买的数字商品。付款、收据与退款由 Polar 处理。本包已通过 JSON 验证与 Code 节点模拟，建议导入实际 n8n 后先运行一次确认。与 n8n 无合作或背书关系。'
     },
     'es': {
       'meta.title': 'Kevinshim — Consultoría de IA · Automatización de contenidos · Diseño de apps',
@@ -1909,7 +1995,16 @@
       'ft.c3.t2': 'Solo cifras públicas',
       'ft.c3.t3': 'Actualización diaria',
       'ft.c3.cta': 'Ver el informe de datos públicos',
-      'theme.aria.light': 'Cambiar a tema oscuro'
+      'theme.aria.light': 'Cambiar a tema oscuro',
+      'pp.eyebrow': 'PACK PRO',
+      'pp.title': 'n8n Workflow Pack — Pro',
+      'pp.sub': 'Producto digital de pago único, independiente de la prueba gratuita. Incluye tres flujos Pro de n8n en JSON y una guía de instalación en un ZIP de descarga inmediata.',
+      'pp.badge': 'PACK PRO · $19',
+      'pp.vis': '3 flujos Pro · descarga ZIP',
+      'pp.desc': 'Tres flujos de n8n que convierten fuentes públicas y API públicas en un resumen de Telegram —Radar de noticias de IA, Resumen de estadísticas públicas y Vigilante de registros de cambios—, más un README y notas de instalación en un solo ZIP. Funciona en n8n 1.x sin nodos de la comunidad y todas las horas están en UTC.',
+      'pp.t4': 'n8n 1.x · sin nodos de la comunidad',
+      'pp.cta': 'Comprar Pro Pack — $19',
+      'pp.disclaimer': '※ Producto digital de pago único. El pago, los recibos y los reembolsos los gestiona Polar. El paquete tiene JSON validado y nodos Code simulados; conviene ejecutar cada flujo una vez tras importarlo. Sin afiliación ni respaldo de n8n.'
     },
     'pt': {
       'meta.title': 'Kevinshim — Consultoria de IA · Automação de conteúdo · Design de apps',
@@ -2037,7 +2132,16 @@
       'ft.c3.t2': 'Só números públicos',
       'ft.c3.t3': 'Atualizado diariamente',
       'ft.c3.cta': 'Ver o boletim de dados públicos',
-      'theme.aria.light': 'Mudar para tema escuro'
+      'theme.aria.light': 'Mudar para tema escuro',
+      'pp.eyebrow': 'PACK PRO',
+      'pp.title': 'n8n Workflow Pack — Pro',
+      'pp.sub': 'Produto digital de pagamento único, separado do teste gratuito. Inclui três fluxos Pro de n8n em JSON e um guia de instalação num ZIP de download imediato.',
+      'pp.badge': 'PACK PRO · $19',
+      'pp.vis': '3 fluxos Pro · download ZIP',
+      'pp.desc': 'Três fluxos de n8n que transformam feeds e APIs públicas num resumo limpo no Telegram — Radar de notícias de IA, Resumo de estatísticas públicas e Monitor de changelog —, além de README e notas de instalação num único ZIP. Funciona no n8n 1.x sem nós da comunidade e todos os horários estão em UTC.',
+      'pp.t4': 'n8n 1.x · sem nós da comunidade',
+      'pp.cta': 'Comprar Pro Pack — $19',
+      'pp.disclaimer': '※ Produto digital de pagamento único. Pagamento, recibos e reembolsos são processados pela Polar. O pacote tem JSON validado e nós Code simulados; execute cada fluxo uma vez após importar. Sem afiliação ou endosso do n8n.'
     },
     'id': {
       'meta.title': 'Kevinshim — Konsultan AI · Otomasi Konten · Desain Aplikasi',
@@ -2165,7 +2269,16 @@
       'ft.c3.t2': 'Hanya angka publik',
       'ft.c3.t3': 'Diperbarui harian',
       'ft.c3.cta': 'Lihat laporan data publik',
-      'theme.aria.light': 'Beralih ke tema gelap'
+      'theme.aria.light': 'Beralih ke tema gelap',
+      'pp.eyebrow': 'PRO PACK',
+      'pp.title': 'n8n Workflow Pack — Pro',
+      'pp.sub': 'Produk digital sekali bayar, terpisah dari uji coba gratis. Dapatkan tiga workflow Pro n8n (JSON) dan panduan pemasangan dalam satu ZIP yang langsung diunduh.',
+      'pp.badge': 'PRO PACK · $19',
+      'pp.vis': '3 workflow Pro · unduh ZIP',
+      'pp.desc': 'Tiga workflow n8n yang mengubah feed publik dan API publik menjadi satu ringkasan Telegram — AI News Radar, Public Stats Digest, dan Changelog Watcher — plus README dan catatan pemasangan dalam satu ZIP. Berjalan di n8n 1.x tanpa node komunitas, dan semua waktu memakai UTC.',
+      'pp.t4': 'n8n 1.x · tanpa node komunitas',
+      'pp.cta': 'Beli Pro Pack — $19',
+      'pp.disclaimer': '※ Produk digital sekali bayar. Pembayaran, kuitansi, dan pengembalian dana ditangani Polar. Paket sudah divalidasi JSON dan node Code disimulasikan; jalankan sekali tiap workflow setelah impor. Tidak berafiliasi dengan n8n.'
     },
     'vi': {
       'meta.title': 'Kevinshim — Tư vấn AI · Tự động hóa nội dung · Thiết kế ứng dụng',
@@ -2293,7 +2406,16 @@
       'ft.c3.t2': 'Chỉ số liệu công khai',
       'ft.c3.t3': 'Cập nhật hằng ngày',
       'ft.c3.cta': 'Xem bản tin dữ liệu công khai',
-      'theme.aria.light': 'Chuyển sang giao diện tối'
+      'theme.aria.light': 'Chuyển sang giao diện tối',
+      'pp.eyebrow': 'PRO PACK',
+      'pp.title': 'n8n Workflow Pack — Pro',
+      'pp.sub': 'Sản phẩm số trả một lần, tách riêng khỏi bản dùng thử miễn phí. Nhận 3 quy trình Pro cho n8n (JSON) và hướng dẫn cài đặt trong một tệp ZIP tải ngay.',
+      'pp.badge': 'PRO PACK · $19',
+      'pp.vis': '3 quy trình Pro · tải ZIP',
+      'pp.desc': 'Ba quy trình n8n biến nguồn tin công khai và API công khai thành một bản tóm tắt Telegram gọn gàng — AI News Radar, Public Stats Digest và Changelog Watcher — kèm README và hướng dẫn cài đặt trong một ZIP. Chạy trên n8n 1.x không cần node cộng đồng, mọi mốc thời gian theo UTC.',
+      'pp.t4': 'n8n 1.x · không cần node cộng đồng',
+      'pp.cta': 'Mua Pro Pack — $19',
+      'pp.disclaimer': '※ Sản phẩm số trả một lần. Thanh toán, biên nhận và hoàn tiền do Polar xử lý. Gói đã được kiểm tra JSON và mô phỏng node Code; hãy chạy thử mỗi quy trình một lần sau khi nhập. Không liên kết hay được n8n bảo trợ.'
     },
     'th': {
       'meta.title': 'Kevinshim — ที่ปรึกษา AI · ระบบอัตโนมัติคอนเทนต์ · ออกแบบแอป',
@@ -2421,7 +2543,16 @@
       'ft.c3.t2': 'เฉพาะตัวเลขสาธารณะ',
       'ft.c3.t3': 'อัปเดตทุกวัน',
       'ft.c3.cta': 'ดูรายงานข้อมูลสาธารณะ',
-      'theme.aria.light': 'เปลี่ยนเป็นธีมมืด'
+      'theme.aria.light': 'เปลี่ยนเป็นธีมมืด',
+      'pp.eyebrow': 'PRO PACK',
+      'pp.title': 'n8n Workflow Pack — Pro',
+      'pp.sub': 'สินค้าดิจิทัลจ่ายครั้งเดียว แยกจากทดลองใช้ฟรี รับเวิร์กโฟลว์ Pro ของ n8n 3 ชุด (JSON) พร้อมคู่มือติดตั้งในไฟล์ ZIP ดาวน์โหลดทันที',
+      'pp.badge': 'PRO PACK · $19',
+      'pp.vis': 'เวิร์กโฟลว์ Pro 3 ชุด · ดาวน์โหลด ZIP',
+      'pp.desc': 'เวิร์กโฟลว์ n8n 3 ชุดที่แปลงฟีดสาธารณะและ API สาธารณะเป็นสรุป Telegram เดียว — AI News Radar, Public Stats Digest และ Changelog Watcher — พร้อม README และคู่มือติดตั้งใน ZIP เดียว ทำงานบน n8n 1.x โดยไม่ต้องใช้ community node และทุกเวลาอ้างอิง UTC',
+      'pp.t4': 'n8n 1.x · ไม่ต้องใช้ community node',
+      'pp.cta': 'ซื้อ Pro Pack — $19',
+      'pp.disclaimer': '※ สินค้าดิจิทัลจ่ายครั้งเดียว การชำระเงิน ใบเสร็จ และการคืนเงินดำเนินการโดย Polar แพ็กผ่านการตรวจ JSON และจำลอง Code node แล้ว แนะนำให้รันเวิร์กโฟลว์ละหนึ่งครั้งหลังนำเข้า ไม่มีความเกี่ยวข้องหรือการรับรองจาก n8n'
     },
     'fr': {
       'meta.title': 'Kevinshim — Conseil IA · Automatisation de contenu · Conception d’applications',
@@ -2549,7 +2680,16 @@
       'ft.c3.t2': 'Chiffres publics uniquement',
       'ft.c3.t3': 'Mis à jour chaque jour',
       'ft.c3.cta': 'Voir le briefing en données publiques',
-      'theme.aria.light': 'Passer au thème sombre'
+      'theme.aria.light': 'Passer au thème sombre',
+      'pp.eyebrow': 'PACK PRO',
+      'pp.title': 'n8n Workflow Pack — Pro',
+      'pp.sub': 'Produit numérique à achat unique, distinct de l\'essai gratuit. Recevez trois workflows Pro n8n (JSON) et un guide d\'installation dans un ZIP téléchargeable immédiatement.',
+      'pp.badge': 'PACK PRO · $19',
+      'pp.vis': '3 workflows Pro · téléchargement ZIP',
+      'pp.desc': 'Trois workflows n8n qui transforment des flux et API publics en un résumé Telegram propre — AI News Radar, Public Stats Digest et Changelog Watcher —, avec un README et des notes d\'installation dans un seul ZIP. Fonctionne sur n8n 1.x sans nœuds communautaires, et toutes les heures sont en UTC.',
+      'pp.t4': 'n8n 1.x · sans nœuds communautaires',
+      'pp.cta': 'Acheter le Pro Pack — $19',
+      'pp.disclaimer': '※ Produit numérique à achat unique. Le paiement, les reçus et les remboursements sont gérés par Polar. Le pack a des JSON validés et des nœuds Code simulés ; exécutez chaque workflow une fois après l\'import. Sans affiliation ni approbation de n8n.'
     },
     'de': {
       'meta.title': 'Kevinshim — KI-Beratung · Content-Automatisierung · App-Entwicklung',
@@ -2677,7 +2817,16 @@
       'ft.c3.t2': 'Nur öffentliche Zahlen',
       'ft.c3.t3': 'Täglich aktualisiert',
       'ft.c3.cta': 'Öffentliches Daten-Briefing ansehen',
-      'theme.aria.light': 'Zum dunklen Design wechseln'
+      'theme.aria.light': 'Zum dunklen Design wechseln',
+      'pp.eyebrow': 'PRO PACK',
+      'pp.title': 'n8n Workflow Pack — Pro',
+      'pp.sub': 'Digitales Einmalkauf-Produkt, getrennt vom kostenlosen Test. Erhalten Sie drei Pro-n8n-Workflows (JSON) und eine Installationsanleitung als sofortigen ZIP-Download.',
+      'pp.badge': 'PRO PACK · $19',
+      'pp.vis': '3 Pro-Workflows · ZIP-Download',
+      'pp.desc': 'Drei n8n-Workflows, die öffentliche Feeds und APIs in einen sauberen Telegram-Digest verwandeln — AI News Radar, Public Stats Digest und Changelog Watcher —, dazu README und Installationshinweise in einem ZIP. Läuft auf n8n 1.x ohne Community-Nodes; alle Zeiten sind in UTC.',
+      'pp.t4': 'n8n 1.x · keine Community-Nodes',
+      'pp.cta': 'Pro Pack kaufen — $19',
+      'pp.disclaimer': '※ Digitales Produkt zum Einmalkauf. Zahlung, Belege und Erstattungen werden von Polar abgewickelt. Das Paket ist JSON-validiert und die Code-Nodes sind simuliert; bitte jeden Workflow nach dem Import einmal ausführen. Keine Verbindung zu n8n, keine Unterstützung durch n8n.'
     },
     'ru': {
       'meta.title': 'Kevinshim — ИИ-консалтинг · Автоматизация контента · Разработка приложений',
@@ -2805,7 +2954,16 @@
       'ft.c3.t2': 'Только открытые цифры',
       'ft.c3.t3': 'Обновляется ежедневно',
       'ft.c3.cta': 'Смотреть обзор открытых данных',
-      'theme.aria.light': 'Переключить на тёмную тему'
+      'theme.aria.light': 'Переключить на тёмную тему',
+      'pp.eyebrow': 'PRO PACK',
+      'pp.title': 'n8n Workflow Pack — Pro',
+      'pp.sub': 'Цифровой продукт с разовой оплатой, отдельно от бесплатного теста. Три Pro-воркфлоу для n8n (JSON) и руководство по установке в одном ZIP-архиве — сразу после покупки.',
+      'pp.badge': 'PRO PACK · $19',
+      'pp.vis': '3 Pro-воркфлоу · загрузка ZIP',
+      'pp.desc': 'Три воркфлоу n8n, которые превращают открытые ленты и публичные API в один аккуратный дайджест в Telegram — AI News Radar, Public Stats Digest и Changelog Watcher —, а также README и инструкция по установке в одном ZIP. Работает на n8n 1.x без community-нод; всё время указано в UTC.',
+      'pp.t4': 'n8n 1.x · без community-нод',
+      'pp.cta': 'Купить Pro Pack — $19',
+      'pp.disclaimer': '※ Цифровой продукт с разовой оплатой. Платёж, чеки и возврат средств обрабатывает Polar. Пакет проверен валидацией JSON и симуляцией Code-нод; после импорта запустите каждый воркфлоу один раз. Не связано с n8n и не одобрено n8n.'
     }
   };
 
