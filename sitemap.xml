@@ -1,8 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://gmtdanuri24.github.io/kevinshim-site/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://gmtdanuri24.github.io/kevinshim-site/?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gmtdanuri24.github.io/kevinshim-site/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gmtdanuri24.github.io/kevinshim-site/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://gmtdanuri24.github.io/kevinshim-site/?lang=zh-hant"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://gmtdanuri24.github.io/kevinshim-site/?lang=zh-hans"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gmtdanuri24.github.io/kevinshim-site/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://gmtdanuri24.github.io/kevinshim-site/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://gmtdanuri24.github.io/kevinshim-site/?lang=id"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://gmtdanuri24.github.io/kevinshim-site/?lang=vi"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://gmtdanuri24.github.io/kevinshim-site/?lang=th"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gmtdanuri24.github.io/kevinshim-site/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gmtdanuri24.github.io/kevinshim-site/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gmtdanuri24.github.io/kevinshim-site/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gmtdanuri24.github.io/kevinshim-site/"/>
   </url>
   <url>
     <loc>https://gmtdanuri24.github.io/kevinshim-site/guide/</loc>
