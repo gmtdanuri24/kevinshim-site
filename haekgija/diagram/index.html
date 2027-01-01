@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#06060d">
+<title>핵기자 | 기능사 클린 도면 연습 6장 — 배관·밸브·계기·열교환기·안전밸브·냉동 사이클 무료 퀴즈</title>
+<meta name="description" content="가스기능사·에너지관리기능사·공조냉동기계기능사 공통 기초. 100% 자체 제작 인라인 SVG 도면 6장으로 P&ID 배관·밸브·계기·열교환기·안전밸브·정압기·냉동 사이클 기호를 읽고, 객관식 18문항으로 즉시 채점·한 줄 해설까지 무료로 연습하세요.">
+<meta name="author" content="Kevinshim · 핵기자">
+<meta name="robots" content="index,follow">
+<style>
+  :root{
+    --bg:#06060d; --bg-soft:#0b0c19; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.08);
+    --border:rgba(255,255,255,.11); --border-strong:rgba(255,255,255,.22);
+    --text:#f4f5fb; --muted:#a6acc6; --dim:#7e84a0;
+    --violet:#a78bfa; --cyan:#22d3ee; --amber:#f59e0b; --ok:#34d399; --bad:#fb7185;
+    --grad:linear-gradient(120deg,#a78bfa 0%,#22d3ee 100%);
+    --radius:18px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.65;overflow-x:hidden;
+  }
+  ::selection{background:rgba(139,92,246,.35)}
+  a{color:var(--cyan)}
+  img,svg{display:block;max-width:100%}
+  .wrap{width:100%;max-width:1100px;margin:0 auto;padding:0 18px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  /* ---------- fixed page watermark ---------- */
+  .wm-layer{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999;opacity:.055}
+
+  /* ---------- background orbs ---------- */
+  .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+  .orb{position:absolute;border-radius:50%;filter:blur(70px)}
+  .orb-1{width:520px;height:520px;left:-180px;top:-200px;background:rgba(124,58,237,.35)}
+  .orb-2{width:460px;height:460px;right:-160px;top:120px;background:rgba(6,182,212,.22)}
+  .orb-3{width:380px;height:380px;left:30%;bottom:-220px;background:rgba(79,70,229,.18)}
+
+  /* ---------- header ---------- */
+  .site-header{position:sticky;top:0;z-index:50;background:rgba(6,6,13,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  .header-inner{display:flex;align-items:center;gap:12px;min-height:58px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+  .brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--text);font-weight:800;letter-spacing:-.01em}
+  .brand svg{width:30px;height:30px}
+  .brand small{font-weight:500;color:var(--dim);font-size:12px;margin-left:2px}
+  .header-progress{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .bar{width:120px;height:7px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+  .bar > i{display:block;height:100%;width:0%;background:var(--grad);transition:width .25s ease}
+  .header-link{font-size:13px;text-decoration:none;border:1px solid var(--border);border-radius:99px;padding:5px 12px;color:var(--text);white-space:nowrap}
+  .header-link:hover{border-color:var(--border-strong)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:44px 0 20px}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#0a0616;background:var(--grad);border-radius:99px;padding:5px 12px;margin:0 0 14px}
+  .hero h1{font-size:clamp(26px,5vw,46px);line-height:1.18;letter-spacing:-.02em;margin:0 0 12px;
+    background:linear-gradient(115deg,#ffffff 10%,#c4b5fd 55%,#67e8f9 96%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{margin:0 0 18px;color:var(--muted);font-size:clamp(15px,2.1vw,18px);max-width:820px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+  .chips li{font-size:13px;color:var(--muted);border:1px solid var(--border);background:var(--surface);border-radius:99px;padding:5px 11px}
+  .chips li b{color:var(--text)}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;font-size:14.5px;border-radius:12px;padding:11px 16px;border:1px solid transparent;cursor:pointer;line-height:1.2}
+  .btn-primary{background:var(--grad);color:#0a0616}
+  .btn-ghost{border-color:var(--border);color:var(--text);background:var(--surface)}
+  .btn-ghost:hover{border-color:var(--border-strong)}
+  .btn-sm{padding:8px 13px;font-size:13.5px;border-radius:10px}
+
+  .toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:0;padding:0;list-style:none}
+  .toc a{display:flex;gap:9px;align-items:center;text-decoration:none;color:var(--text);font-size:13.5px;border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:9px 11px;min-height:46px}
+  .toc a:hover{border-color:var(--border-strong);background:var(--surface-2)}
+  .toc a b{display:inline-flex;align-items:center;justify-content:center;flex:0 0 24px;height:24px;border-radius:8px;background:rgba(167,139,250,.2);color:var(--violet);font-size:12.5px}
+
+  /* ---------- main / cards ---------- */
+  main{padding:12px 0 30px}
+  .section-head{margin:30px 0 14px}
+  .eyebrow{font-size:12px;letter-spacing:.14em;font-weight:800;color:var(--cyan);margin:0 0 4px;text-transform:uppercase}
+  .card{
+    background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));
+    border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin:0 0 22px;scroll-margin-top:74px;
+    box-shadow:0 22px 60px -34px rgba(0,0,0,.8);
+  }
+  .card-head{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px;margin-bottom:12px}
+  .card-head h2{margin:0;font-size:clamp(19px,2.8vw,25px);letter-spacing:-.01em;line-height:1.3}
+  .subjects{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+  .subject{font-size:11.5px;font-weight:700;color:var(--muted);border:1px solid var(--border);border-radius:99px;padding:3px 9px;white-space:nowrap}
+  .subject.cy{color:#67e8f9;border-color:rgba(34,211,238,.35)}
+  .subject.vi{color:#c4b5fd;border-color:rgba(167,139,250,.4)}
+  .subject.am{color:#fcd34d;border-color:rgba(245,158,11,.4)}
+
+  .diagram{margin:0 0 12px;border:1px solid var(--border);border-radius:14px;background:radial-gradient(1200px 400px at 10% -10%,rgba(124,58,237,.18),transparent 60%),#080914;overflow:hidden}
+  .diagram svg{width:100%;height:auto}
+  .diagram figcaption{font-size:12.5px;color:var(--dim);padding:8px 12px 10px;border-top:1px solid var(--border);line-height:1.5}
+
+  /* SVG shared */
+  .line{stroke:#e8eaff;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .sym{stroke:#e8eaff;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .thin{stroke:#e8eaff;stroke-width:3.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .dash{stroke:#22d3ee;stroke-width:3;stroke-dasharray:8 7;fill:none}
+  .lbl{font-size:18px;font-weight:700;fill:#f4f5fb;text-anchor:middle}
+  .sub{font-size:14.5px;fill:#9aa1c4;text-anchor:middle}
+  .wg{fill:#11132a}
+  .wm{font-size:14px;fill:#8b90ad;text-anchor:end}
+  .tag-txt{font-size:22px;font-weight:800;fill:#f4f5fb;text-anchor:middle}
+
+  /* legend */
+  .legend{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:6px 16px}
+  .legend li{font-size:13.5px;color:var(--muted);line-height:1.5;padding-left:4px}
+  .legend li b{color:var(--text)}
+  .legend li .k{display:inline-block;min-width:1.7em;font-weight:800;color:var(--cyan)}
+  .legend-note{font-size:12.5px;color:var(--dim);margin:0 0 14px}
+  .legend-note b{color:var(--muted)}
+
+  /* quiz */
+  .quiz{border-top:1px dashed var(--border);padding-top:14px}
+  .quiz-title{font-size:13px;letter-spacing:.08em;font-weight:800;color:var(--violet);margin:0 0 10px}
+  .q{border:1px solid var(--border);border-radius:13px;padding:12px 13px;margin:0 0 10px;background:rgba(0,0,0,.18)}
+  .q.is-correct{border-color:rgba(52,211,153,.45)}
+  .q.is-wrong{border-color:rgba(251,113,133,.45)}
+  .q-text{margin:0 0 9px;font-size:15px;font-weight:700;line-height:1.5}
+  .q-text .qnum{color:var(--cyan);margin-right:6px}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:7px}
+  .opt{
+    display:flex;gap:9px;align-items:flex-start;width:100%;text-align:left;font:inherit;font-size:14px;line-height:1.45;
+    color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:9px 11px;cursor:pointer;min-height:44px;
+  }
+  .opt:hover:not(:disabled){border-color:var(--border-strong);background:var(--surface-2)}
+  .opt:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+  .opt .mark{flex:0 0 22px;height:22px;border-radius:50%;border:1px solid var(--border-strong);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--muted);margin-top:1px}
+  .opt:disabled{cursor:default;opacity:.92}
+  .opt.correct{border-color:var(--ok);background:rgba(52,211,153,.13)}
+  .opt.correct .mark{background:var(--ok);border-color:var(--ok);color:#04150f}
+  .opt.wrong{border-color:var(--bad);background:rgba(251,113,133,.12)}
+  .opt.wrong .mark{background:var(--bad);border-color:var(--bad);color:#2a0710}
+  .fb{display:none;margin:9px 0 0;font-size:13.5px;line-height:1.55;border-radius:9px;padding:8px 10px}
+  .fb.show{display:block}
+  .fb.ok{background:rgba(52,211,153,.10);color:#a7f3d0;border:1px solid rgba(52,211,153,.3)}
+  .fb.bad{background:rgba(251,113,133,.10);color:#fecdd3;border:1px solid rgba(251,113,133,.3)}
+  .fb b{color:#fff}
+
+  /* result */
+  .result{display:none;border:1px solid rgba(34,211,238,.35);background:linear-gradient(120deg,rgba(167,139,250,.12),rgba(34,211,238,.1));border-radius:16px;padding:18px;margin:8px 0 24px}
+  .result.show{display:block}
+  .result h2{margin:0 0 6px;font-size:clamp(19px,2.6vw,24px)}
+  .result p{margin:0 0 12px;color:var(--muted);font-size:14.5px}
+  .result .score-big{font-size:clamp(28px,5vw,40px);font-weight:800;letter-spacing:-.02em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* cta */
+  .cta{border:1px solid rgba(167,139,250,.35);border-radius:20px;padding:20px;margin:8px 0 26px;background:radial-gradient(700px 240px at 15% 0%,rgba(124,58,237,.22),transparent 65%),rgba(255,255,255,.035)}
+  .cta h2{margin:0 0 6px;font-size:clamp(20px,3vw,27px);letter-spacing:-.01em}
+  .cta p{color:var(--muted);margin:0 0 14px;font-size:14.5px}
+  .cta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:0 0 14px}
+  .cta-step{border:1px solid var(--border);border-radius:14px;padding:13px;background:rgba(0,0,0,.18)}
+  .cta-step .n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:var(--grad);color:#0a0616;font-weight:800;font-size:13px;margin-bottom:6px}
+  .cta-step h3{margin:0 0 5px;font-size:15.5px}
+  .cta-step p{margin:0 0 8px;font-size:13px;color:var(--muted)}
+  .status-pill{display:inline-block;font-size:11.5px;font-weight:800;border-radius:99px;padding:2px 8px;border:1px solid rgba(245,158,11,.45);color:#fcd34d;margin-left:4px}
+  .status-pill.live{border-color:rgba(52,211,153,.45);color:#6ee7b7}
+  .cta-actions{display:flex;flex-wrap:wrap;gap:9px}
+  .honest{font-size:12.5px;color:var(--dim);margin:10px 0 0}
+
+  /* footer */
+  .site-footer{border-top:1px solid var(--border);padding:22px 0 34px;color:var(--dim);font-size:12.5px}
+  .site-footer .foot-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 12px;padding:0;list-style:none}
+  .site-footer .foot-links a{color:var(--muted);text-decoration:none}
+  .site-footer .foot-links a:hover{color:var(--text)}
+  .site-footer ul.disclaimer{margin:0 0 12px;padding-left:16px}
+  .site-footer ul.disclaimer li{margin:0 0 4px;line-height:1.55}
+  .site-footer .copy{margin:0;color:var(--muted)}
+
+  @media (max-width:560px){
+    .wrap{padding:0 12px}
+    .card{padding:13px;border-radius:15px}
+    .header-progress .bar{width:70px}
+    .header-link{display:none}
+    .q{padding:11px 10px}
+    .opts{grid-template-columns:1fr}
+    .hero{padding:30px 0 12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .bar > i{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- shared arrow markers -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#e8eaff"/></marker>
+    <marker id="ar-vi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a78bfa"/></marker>
+    <marker id="ar-cy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#22d3ee"/></marker>
+    <marker id="ar-am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#f59e0b"/></marker>
+  </defs>
+</svg>
+
+<!-- fixed watermark layer -->
+<svg class="wm-layer" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="wm-pat" width="430" height="240" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <text x="0" y="120" font-size="26" font-weight="800" fill="#ffffff" font-family="-apple-system,'Noto Sans KR',sans-serif">Kevinshim · 핵기자</text>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#wm-pat)"/>
+</svg>
+
+<div class="bg" aria-hidden="true"><span class="orb orb-1"></span><span class="orb orb-2"></span><span class="orb orb-3"></span></div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="핵기자 도면 연습 홈">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="g-brand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#g-brand)"/><path d="M10.5 8v16M10.5 16.5l7.5-8.5M13.8 15.2L19 24" fill="none" stroke="#0a0616" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>핵기자</span><small>도면 연습</small>
+    </a>
+    <div class="header-progress" aria-live="polite">
+      <span id="progress-text">정답 0/18 · 0%</span>
+      <span class="bar" aria-hidden="true"><i id="progress-bar"></i></span>
+    </div>
+    <a class="header-link" href="https://t.me/haekgija" target="_blank" rel="noopener noreferrer">Telegram @haekgija</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <span class="badge">무료 연습 · 로그인 없음 · 개인정보 수집 0</span>
+    <h1>기능사 클린 도면 연습 6장</h1>
+    <p class="lead">가스기능사 · 에너지관리기능사 · 공조냉동기계기능사 공통 기초. <b>100% 자체 제작 인라인 SVG 도면 6장</b>으로 P&amp;ID 배관·밸브·계기·열교환기·안전밸브·정압기·냉동 사이클 기호를 읽고, 객관식 4지선다 18문항으로 <b>즉시 채점 + 한 줄 해설</b>까지 확인하세요.</p>
+    <ul class="chips">
+      <li><b>도면 6장</b> · 인라인 SVG 벡터</li>
+      <li><b>18문항</b> · 4지선다 · 즉시 채점</li>
+      <li>기출·교재 이미지 복사 <b>0건</b></li>
+      <li>실명·연락처 등 <b>개인정보 0건</b></li>
+      <li>워터마크 <b>Kevinshim · 핵기자</b></li>
+    </ul>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#d1">도면 1부터 연습 시작</a>
+      <a class="btn btn-ghost" href="#cta">핵기자 채널·입문판 안내</a>
+    </div>
+    <nav aria-label="도면 목차">
+      <ol class="toc">
+        <li><a href="#d1"><b>1</b><span>배관·접속 기호</span></a></li>
+        <li><a href="#d2"><b>2</b><span>밸브 기호 6종</span></a></li>
+        <li><a href="#d3"><b>3</b><span>계기 기호·계장 문자</span></a></li>
+        <li><a href="#d4"><b>4</b><span>열교환기·기기 기호</span></a></li>
+        <li><a href="#d5"><b>5</b><span>안전밸브·정압기 계통</span></a></li>
+        <li><a href="#d6"><b>6</b><span>냉동 사이클 계통도</span></a></li>
+      </ol>
+    </nav>
+  </section>
+
+  <div class="wrap" id="quiz-root">
+
+    <!-- ================= DIAGRAM 1 ================= -->
+    <article class="card" id="d1">
+      <header class="card-head">
+        <div>
+          <p class="eyebrow">도면 01 · P&amp;ID 배관 기초</p>
+          <h2>배관과 접속 기호 기초</h2>
+        </div>
+        <div class="subjects"><span class="subject cy">가스</span><span class="subject vi">에너지관리</span><span class="subject am">공조냉동</span></div>
+      </header>
+      <figure class="diagram">
+        <svg viewBox="0 0 760 380" role="img" aria-labelledby="t-d1 dd-d1">
+          <title id="t-d1">도면 1: 배관과 접속 기호</title>
+          <desc id="dd-d1">배관 위에 흐름 방향 화살표 A, 플랜지 B, 리듀서 C, 티 D, 90도 엘보 E, 캡 F가 표시된 간단 배관 도면</desc>
+          <path class="line" d="M30 150H640V70"/>
+          <path class="line" d="M520 150V280"/>
+          <line x1="88" y1="150" x2="146" y2="150" stroke="#a78bfa" stroke-width="5" marker-end="url(#ar-vi)"/>
+          <line class="sym" x1="246" y1="120" x2="246" y2="180"/>
+          <line class="sym" x1="256" y1="120" x2="256" y2="180"/>
+          <polygon class="sym" points="350,126 430,140 430,160 350,174"/>
+          <line class="sym" x1="494" y1="280" x2="546" y2="280"/>
+          <text class="sub" x="390" y="208">100A → 50A</text>
+          <text class="sub" x="676" y="178">90°</text>
+          <g>
+            <circle cx="118" cy="102" r="15" fill="#22d3ee"/><text x="118" y="108" text-anchor="middle" font-size="17" font-weight="800" fill="#06121a">A</text>
+            <circle cx="251" cy="94" r="15" fill="#22d3ee"/><text x="251" y="100" text-anchor="middle" font-size="17" font-weight="800" fill="#06121a">B</text>
+            <circle cx="390" cy="96" r="15" fill="#22d3ee"/><text x="390" y="102" text-anchor="middle" font-size="17" font-weight="800" fill="#06121a">C</text>
+            <circle cx="556" cy="232" r="15" fill="#22d3ee"/><text x="556" y="238" text-anchor="middle" font-size="17" font-weight="800" fill="#06121a">D</text>
+            <circle cx="672" cy="122" r="15" fill="#22d3ee"/><text x="672" y="128" text-anchor="middle" font-size="17" font-weight="800" fill="#06121a">E</text>
+            <circle cx="520" cy="318" r="15" fill="#22d3ee"/><text x="520" y="324" text-anchor="middle" font-size="17" font-weight="800" fill="#06121a">F</text>
+          </g>
+          <text class="wm" x="748" y="368">Kevinshim · 핵기자</text>
+        </svg>
+        <figcaption>도면 1 — 공정 배관의 흐름과 접속 부속(플랜지·리듀서·티·엘보·캡)을 표시한 개념도.</figcaption>
+      </figure>
+      <ul class="legend">
+        <li><span class="k">A</span><b>유체의 흐름 방향</b> — 공정 배관에 화살표로 표시</li>
+        <li><span class="k">B</span><b>플랜지</b> — 볼트로 체결하는 접속부(분리·조립 가능)</li>
+        <li><span class="k">C</span><b>리듀서(축소관)</b> — 큰 구경에서 작은 구경으로</li>
+        <li><span class="k">D</span><b>티(Tee)</b> — 배관 분기</li>
+        <li><span class="k">E</span><b>엘보(90°)</b> — 배관 방향 전환</li>
+        <li><span class="k">F</span><b>캡(Cap)</b> — 배관 끝 막음(맹끝)</li>
+      </ul>
+      <p class="legend-note">도면 기호는 적용 표준(KS·ISA·ISO 등)과 발주처 범례에 따라 세부 모양이 다를 수 있습니다. 시험·실무 도면은 <b>도면 첫 장의 범례(Legend)</b>를 우선 확인하세요.</p>
+      <div class="quiz" data-quiz="d1"></div>
+    </article>
+
+    <!-- ================= DIAGRAM 2 ================= -->
+    <article class="card" id="d2">
+      <header class="card-head">
+        <div>
+          <p class="eyebrow">도면 02 · 밸브</p>
+          <h2>밸브 기호 6종 — 나비형 기본에 표시를 더한다</h2>
+        </div>
+        <div class="subjects"><span class="subject cy">가스</span><span class="subject vi">에너지관리</span><span class="subject am">공조냉동</span></div>
+      </header>
+      <figure class="diagram">
+        <svg viewBox="0 0 760 420" role="img" aria-labelledby="t-d2 dd-d2">
+          <title id="t-d2">도면 2: 밸브 기호 6종</title>
+          <desc id="dd-d2">게이트밸브, 글로브밸브, 볼밸브, 체크밸브, 솔레노이드밸브, 다이어프램 제어밸브의 도시 기호</desc>
+          <!-- row 1: gate / globe / ball -->
+          <g>
+            <line class="line" x1="50" y1="130" x2="85" y2="130"/><line class="line" x1="195" y1="130" x2="230" y2="130"/>
+            <polygon class="sym" points="85,100 85,160 140,130"/><polygon class="sym" points="195,100 195,160 140,130"/>
+            <line class="thin" x1="140" y1="130" x2="140" y2="82"/><line class="sym" x1="116" y1="82" x2="164" y2="82"/>
+            <text class="lbl" x="140" y="198">① 게이트밸브</text>
+          </g>
+          <g>
+            <line class="line" x1="290" y1="130" x2="325" y2="130"/><line class="line" x1="435" y1="130" x2="470" y2="130"/>
+            <polygon class="sym" points="325,100 325,160 380,130"/><polygon class="sym" points="435,100 435,160 380,130"/>
+            <circle cx="380" cy="130" r="8" fill="#e8eaff"/>
+            <line class="thin" x1="380" y1="122" x2="380" y2="82"/><line class="sym" x1="356" y1="82" x2="404" y2="82"/>
+            <text class="lbl" x="380" y="198">② 글로브밸브</text>
+          </g>
+          <g>
+            <line class="line" x1="530" y1="130" x2="565" y2="130"/><line class="line" x1="675" y1="130" x2="710" y2="130"/>
+            <polygon class="sym" points="565,100 565,160 620,130"/><polygon class="sym" points="675,100 675,160 620,130"/>
+            <circle class="sym" cx="620" cy="130" r="15"/>
+            <line class="thin" x1="620" y1="115" x2="620" y2="82"/><line class="sym" x1="596" y1="82" x2="644" y2="82"/>
+            <text class="lbl" x="620" y="198">③ 볼밸브</text>
+          </g>
+          <!-- row 2: check / solenoid / control -->
+          <g>
+            <line class="line" x1="50" y1="300" x2="85" y2="300"/><line class="line" x1="195" y1="300" x2="230" y2="300"/>
+            <polygon class="sym" points="85,270 85,330 132,300"/>
+            <line class="sym" x1="140" y1="270" x2="140" y2="330"/>
+            <polygon points="195,270 195,330 148,300" fill="#a78bfa" stroke="#a78bfa" stroke-width="4" stroke-linejoin="round"/>
+            <line x1="95" y1="248" x2="182" y2="248" stroke="#a78bfa" stroke-width="4" marker-end="url(#ar-vi)"/>
+            <text class="lbl" x="140" y="372">④ 체크밸브</text>
+          </g>
+          <g>
+            <line class="line" x1="290" y1="300" x2="325" y2="300"/><line class="line" x1="435" y1="300" x2="470" y2="300"/>
+            <polygon class="sym" points="325,270 325,330 380,300"/><polygon class="sym" points="435,270 435,330 380,300"/>
+            <line class="thin" x1="380" y1="300" x2="380" y2="252"/>
+            <rect class="sym" x="354" y="220" width="52" height="32" rx="5"/>
+            <text x="380" y="243" text-anchor="middle" font-size="20" font-weight="800" fill="#22d3ee">S</text>
+            <text class="lbl" x="380" y="372">⑤ 솔레노이드밸브</text>
+          </g>
+          <g>
+            <line class="line" x1="530" y1="300" x2="565" y2="300"/><line class="line" x1="675" y1="300" x2="710" y2="300"/>
+            <polygon class="sym" points="565,270 565,330 620,300"/><polygon class="sym" points="675,270 675,330 620,300"/>
+            <line class="thin" x1="620" y1="300" x2="620" y2="260"/>
+            <path class="sym" d="M590 260A30 30 0 0 1 650 260Z"/>
+            <text class="lbl" x="620" y="372" style="font-size:18px">⑥ 제어밸브(다이어프램)</text>
+          </g>
+          <text class="wm" x="748" y="410">Kevinshim · 핵기자</text>
+        </svg>
+        <figcaption>도면 2 — 모든 밸브는 “나비형(▷◁)” 기본형에 가운데 표시·상부 구동부를 더해 구분합니다.</figcaption>
+      </figure>
+      <ul class="legend">
+        <li><span class="k">①</span><b>게이트밸브</b> — 완전 개폐용(차단), 압력 손실 작음 · 유량 조절엔 부적합</li>
+        <li><span class="k">②</span><b>글로브밸브</b> — 가운데 채운 점(●), 유량 조절(스로틀)용 · 압력 손실 큼</li>
+        <li><span class="k">③</span><b>볼밸브</b> — 가운데 빈 원(○), 90° 회전으로 신속 개폐</li>
+        <li><span class="k">④</span><b>체크밸브</b> — 한쪽 삼각형 채움 + 방향 화살표, 역류 방지</li>
+        <li><span class="k">⑤</span><b>솔레노이드밸브</b> — 상부 구동부 <b>S</b>, 전기 신호로 개폐</li>
+        <li><span class="k">⑥</span><b>제어밸브(다이어프램)</b> — 상부 돔, 공압 신호로 개도 조절</li>
+      </ul>
+      <p class="legend-note">범례에 따라 볼밸브를 마름모로, 체크밸브를 화살표만으로 표기하기도 합니다. <b>도면의 범례가 최우선</b>입니다.</p>
+      <div class="quiz" data-quiz="d2"></div>
+    </article>
+
+    <!-- ================= DIAGRAM 3 ================= -->
+    <article class="card" id="d3">
+      <header class="card-head">
+        <div>
+          <p class="eyebrow">도면 03 · 계기·계장</p>
+          <h2>계기 기호와 계장 문자 — 원(버블)과 가로선 읽기</h2>
+        </div>
+        <div class="subjects"><span class="subject cy">가스</span><span class="subject vi">에너지관리</span><span class="subject am">공조냉동</span></div>
+      </header>
+      <figure class="diagram">
+        <svg viewBox="0 0 760 400" role="img" aria-labelledby="t-d3 dd-d3">
+          <title id="t-d3">도면 3: 계기 기호와 계장 문자</title>
+          <desc id="dd-d3">탱크와 배관에 설치된 액위계 LG, 현장 압력계 PG, 패널 압력지시계 PI, 온도 전송기 TT 버블</desc>
+          <rect class="sym" x="40" y="80" width="160" height="200" rx="16" fill="#11132a"/>
+          <rect x="42" y="196" width="156" height="82" rx="10" fill="#22d3ee" fill-opacity=".13"/>
+          <line x1="42" y1="196" x2="198" y2="196" stroke="#22d3ee" stroke-width="3"/>
+          <text class="sub" x="120" y="252" style="font-size:17px">탱크(용기)</text>
+          <path class="line" d="M200 250H700"/>
+          <line x1="280" y1="250" x2="340" y2="250" stroke="#a78bfa" stroke-width="5" marker-end="url(#ar-vi)"/>
+          <!-- LG -->
+          <line class="thin" x1="200" y1="120" x2="228" y2="120"/>
+          <circle class="sym" cx="270" cy="120" r="42" fill="#11132a"/>
+          <text class="tag-txt" x="270" y="128">LG</text>
+          <!-- PG (field, no line) -->
+          <line class="thin" x1="410" y1="182" x2="410" y2="250"/>
+          <circle class="sym" cx="410" cy="140" r="42" fill="#11132a"/>
+          <text class="tag-txt" x="410" y="148">PG</text>
+          <!-- PI (panel, single horizontal line) -->
+          <line class="thin" x1="540" y1="182" x2="540" y2="250"/>
+          <circle class="sym" cx="540" cy="140" r="42" fill="#11132a"/>
+          <line class="thin" x1="498" y1="140" x2="582" y2="140"/>
+          <text class="tag-txt" x="540" y="148">PI</text>
+          <!-- TT + signal -->
+          <line class="thin" x1="670" y1="182" x2="670" y2="250"/>
+          <circle class="sym" cx="670" cy="140" r="42" fill="#11132a"/>
+          <text class="tag-txt" x="670" y="148">TT</text>
+          <path class="dash" d="M670 98V70H740" marker-end="url(#ar-cy)"/>
+          <text x="712" y="56" text-anchor="middle" font-size="13" fill="#22d3ee">신호</text>
+          <!-- number badges -->
+          <g>
+            <circle cx="234" cy="84" r="14" fill="#22d3ee"/><text x="234" y="90" text-anchor="middle" font-size="15" font-weight="800" fill="#06121a">1</text>
+            <circle cx="374" cy="104" r="14" fill="#22d3ee"/><text x="374" y="110" text-anchor="middle" font-size="15" font-weight="800" fill="#06121a">2</text>
+            <circle cx="504" cy="104" r="14" fill="#22d3ee"/><text x="504" y="110" text-anchor="middle" font-size="15" font-weight="800" fill="#06121a">3</text>
+            <circle cx="634" cy="104" r="14" fill="#22d3ee"/><text x="634" y="110" text-anchor="middle" font-size="15" font-weight="800" fill="#06121a">4</text>
+          </g>
+          <text class="sub" x="380" y="356" style="font-size:15px">○ 가로선 없음 = 현장 설치　━ 가로선 1개 = 주 계기판(패널) 설치　┄ 점선 = 신호선</text>
+          <text class="wm" x="748" y="388">Kevinshim · 핵기자</text>
+        </svg>
+        <figcaption>도면 3 — 계기는 원(버블) 안의 문자로 무엇을·어디서 측정하는지 나타냅니다.</figcaption>
+      </figure>
+      <ul class="legend">
+        <li><span class="k">①</span><b>LG — 액위계</b>(Level Gauge): 용기 액위를 현장에서 직접 표시</li>
+        <li><span class="k">②</span><b>PG — 압력계</b>(Pressure Gauge): 원 안 가로선 없음 → <b>현장 설치</b></li>
+        <li><span class="k">③</span><b>PI — 압력 지시계</b>(Pressure Indicator): 가로선 1개 → <b>주 계기판(패널) 설치</b></li>
+        <li><span class="k">④</span><b>TT — 온도 전송기</b>(Temperature Transmitter): 측정값을 신호(점선)로 제어계통에 전송</li>
+      </ul>
+      <p class="legend-note"><b>계장 문자 읽기</b> — 첫 글자 = 측정 변수(<b>P</b> 압력 · <b>T</b> 온도 · <b>F</b> 유량 · <b>L</b> 액위), 뒤 글자 = 기능(<b>I</b> 지시 · <b>T</b> 전송 · <b>C</b> 제어 · <b>E</b> 검출부 · <b>G</b> 게이지). 예: FT=유량 전송기, TIC=온도 지시 제어기.</p>
+      <div class="quiz" data-quiz="d3"></div>
+    </article>
+
+    <!-- ================= DIAGRAM 4 ================= -->
+    <article class="card" id="d4">
+      <header class="card-head">
+        <div>
+          <p class="eyebrow">도면 04 · 열교환기·기기</p>
+          <h2>열교환기와 주요 기기 기호</h2>
+        </div>
+        <div class="subjects"><span class="subject vi">에너지관리</span><span class="subject am">공조냉동</span><span class="subject cy">가스</span></div>
+      </header>
+      <figure class="diagram">
+        <svg viewBox="0 0 760 420" role="img" aria-labelledby="t-d4 dd-d4">
+          <title id="t-d4">도면 4: 열교환기와 주요 기기 기호</title>
+          <desc id="dd-d4">지그재그 선이 든 열교환기 기호와 대향류 흐름, 원심펌프, 압축기, 송풍기 기호</desc>
+          <circle class="sym" cx="200" cy="210" r="82" fill="#11132a"/>
+          <polyline points="126,210 150,172 175,248 200,172 225,248 250,172 274,210" fill="none" stroke="#22d3ee" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+          <line x1="110" y1="106" x2="288" y2="106" stroke="#f59e0b" stroke-width="4" marker-end="url(#ar-am)"/>
+          <text x="200" y="86" text-anchor="middle" font-size="16" fill="#f59e0b">A 유체(관내)</text>
+          <line x1="290" y1="322" x2="112" y2="322" stroke="#22d3ee" stroke-width="4" marker-end="url(#ar-cy)"/>
+          <text x="200" y="350" text-anchor="middle" font-size="16" fill="#22d3ee">B 유체(셸 측)</text>
+          <text class="lbl" x="200" y="396" style="font-size:19px">① 열교환기(일반)</text>
+          <line x1="430" y1="46" x2="430" y2="398" stroke="#ffffff" stroke-opacity=".08" stroke-width="2"/>
+          <!-- pump -->
+          <circle class="sym" cx="560" cy="84" r="32" fill="#11132a"/>
+          <polygon class="sym" points="538,84 582,64 582,104" style="stroke-width:3"/>
+          <line x1="588" y1="68" x2="644" y2="68" stroke="#a78bfa" stroke-width="5" marker-end="url(#ar-vi)"/>
+          <text class="lbl" x="560" y="140" style="font-size:19px">② 원심펌프</text>
+          <!-- compressor -->
+          <polygon class="sym" points="520,190 618,198 618,222 520,230" fill="#11132a"/>
+          <line x1="470" y1="210" x2="516" y2="210" stroke="#a78bfa" stroke-width="4" marker-end="url(#ar-vi)"/>
+          <line x1="620" y1="210" x2="662" y2="210" stroke="#a78bfa" stroke-width="4" marker-end="url(#ar-vi)"/>
+          <text class="lbl" x="560" y="258" style="font-size:19px">③ 압축기</text>
+          <!-- fan -->
+          <circle class="sym" cx="560" cy="324" r="30" fill="#11132a"/>
+          <path class="sym" d="M560 324V298M560 324L584 338M560 324L536 338" style="stroke-width:4"/>
+          <circle cx="560" cy="324" r="5" fill="#e8eaff"/>
+          <text class="lbl" x="560" y="380" style="font-size:19px">④ 송풍기(팬)</text>
+          <text class="wm" x="748" y="412">Kevinshim · 핵기자</text>
+        </svg>
+        <figcaption>도면 4 — 원 안 지그재그는 관군(튜브), 위아래 반대 방향 화살표는 대향류(역류) 흐름.</figcaption>
+      </figure>
+      <ul class="legend">
+        <li><span class="k">①</span><b>열교환기(일반)</b> — 원(셸) 안 지그재그 = 관군(튜브). 두 유체는 <b>섞이지 않고 열만 교환</b></li>
+        <li><span class="k">②</span><b>원심펌프</b> — 회전 임펠러로 유체를 토출측으로 보냄</li>
+        <li><span class="k">③</span><b>압축기</b> — 기체를 압축해 토출 압력을 높임(입구 넓고 출구 좁은 사다리꼴)</li>
+        <li><span class="k">④</span><b>송풍기(팬)</b> — 낮은 압력으로 공기·기체를 이동</li>
+      </ul>
+      <p class="legend-note"><b>다관식(셸 앤 튜브) 열교환기</b> — 한 유체는 튜브 안(관내), 다른 유체는 셸(관외)을 흐르며 튜브 벽을 통해 열만 이동. <b>대향류</b>는 전 구간에서 온도차를 크게 유지해 같은 면적에서 열교환량이 많습니다.</p>
+      <div class="quiz" data-quiz="d4"></div>
+    </article>
+
+    <!-- ================= DIAGRAM 5 ================= -->
+    <article class="card" id="d5">
+      <header class="card-head">
+        <div>
+          <p class="eyebrow">도면 05 · 안전밸브·정압기</p>
+          <h2>안전밸브와 도시가스 정압기 계통</h2>
+        </div>
+        <div class="subjects"><span class="subject cy">가스</span><span class="subject vi">에너지관리</span><span class="subject am">공조냉동</span></div>
+      </header>
+      <figure class="diagram">
+        <svg viewBox="0 0 760 440" role="img" aria-labelledby="t-d5 dd-d5">
+          <title id="t-d5">도면 5: 안전밸브와 도시가스 정압기 계통</title>
+          <desc id="dd-d5">압력용기 위 스프링식 안전밸브와 대기 방출관, 1차 차단밸브·필터·정압기·2차 차단밸브·압력계로 된 정압기 계통 개념도</desc>
+          <!-- left: vessel + safety valve -->
+          <text x="26" y="38" font-size="19" font-weight="700" fill="#f4f5fb">① 안전밸브(스프링식)</text>
+          <rect class="sym" x="50" y="210" width="250" height="150" rx="18" fill="#11132a"/>
+          <text x="175" y="286" text-anchor="middle" font-size="20" font-weight="700" fill="#f4f5fb">압력용기</text>
+          <text x="175" y="314" text-anchor="middle" font-size="15" fill="#9aa1c4">보일러 · 탱크</text>
+          <line class="line" x1="170" y1="210" x2="170" y2="160"/>
+          <polygon class="sym" points="130,120 130,160 170,140"/>
+          <polygon class="sym" points="210,120 210,160 170,140"/>
+          <line class="thin" x1="170" y1="120" x2="170" y2="108"/>
+          <polyline points="152,108 188,100 152,92 188,84 152,76 188,68 170,60" fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+          <line class="sym" x1="152" y1="60" x2="188" y2="60"/>
+          <path d="M210 140H292V76" fill="none" stroke="#e8eaff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ar-am)"/>
+          <text x="298" y="52" text-anchor="middle" font-size="16" fill="#f59e0b">대기 방출</text>
+          <circle class="sym" cx="82" cy="180" r="24" fill="#11132a"/>
+          <text x="82" y="186" text-anchor="middle" font-size="15" font-weight="800" fill="#f4f5fb">PG</text>
+          <line class="thin" x1="82" y1="204" x2="82" y2="210"/>
+          <text class="sub" x="175" y="398" style="font-size:15.5px">설정압력 도달 → 자동 분출 · 압력↓ → 재밀착</text>
+          <line x1="360" y1="54" x2="360" y2="410" stroke="#ffffff" stroke-opacity=".08" stroke-width="2"/>
+          <!-- right: regulator station -->
+          <text x="556" y="38" text-anchor="middle" font-size="19" font-weight="700" fill="#f4f5fb">② 도시가스 정압기 계통(개념도)</text>
+          <path class="line" d="M380 250H738"/>
+          <line x1="390" y1="290" x2="728" y2="290" stroke="#a78bfa" stroke-width="4" marker-end="url(#ar-vi)"/>
+          <!-- valve 1 -->
+          <polygon class="sym" points="388,226 388,274 410,250"/><polygon class="sym" points="432,226 432,274 410,250"/>
+          <line class="thin" x1="410" y1="250" x2="410" y2="214"/><line class="sym" x1="392" y1="214" x2="428" y2="214"/>
+          <!-- gauge 1 -->
+          <circle class="sym" cx="455" cy="166" r="27" fill="#11132a"/>
+          <text x="455" y="173" text-anchor="middle" font-size="15" font-weight="800" fill="#f4f5fb">PG</text>
+          <line class="thin" x1="455" y1="193" x2="455" y2="250"/>
+          <text x="455" y="128" text-anchor="middle" font-size="15" fill="#22d3ee">1차</text>
+          <!-- filter -->
+          <polygon class="sym" points="505,222 533,250 505,278 477,250" fill="#11132a"/>
+          <line x1="490" y1="235" x2="520" y2="265" stroke="#22d3ee" stroke-width="3"/>
+          <!-- regulator -->
+          <polygon class="sym" points="556,222 556,278 585,250"/><polygon class="sym" points="614,222 614,278 585,250"/>
+          <line class="thin" x1="585" y1="250" x2="585" y2="208"/>
+          <path class="sym" d="M555 208A30 30 0 0 1 615 208Z"/>
+          <polyline points="572,176 598,168 572,160 598,152 572,144 598,136 585,128" fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+          <!-- gauge 2 -->
+          <circle class="sym" cx="648" cy="166" r="27" fill="#11132a"/>
+          <text x="648" y="173" text-anchor="middle" font-size="15" font-weight="800" fill="#f4f5fb">PG</text>
+          <line class="thin" x1="648" y1="193" x2="648" y2="250"/>
+          <text x="648" y="128" text-anchor="middle" font-size="15" fill="#22d3ee">2차</text>
+          <!-- valve 2 -->
+          <polygon class="sym" points="676,226 676,274 696,250"/><polygon class="sym" points="716,226 716,274 696,250"/>
+          <line class="thin" x1="696" y1="250" x2="696" y2="214"/><line class="sym" x1="678" y1="214" x2="714" y2="214"/>
+          <!-- labels -->
+          <g font-size="14.5" fill="#c9cde8" text-anchor="middle">
+            <text x="410" y="342">① 1차 차단밸브</text>
+            <text x="505" y="342">② 필터</text>
+            <text x="585" y="342">③ 정압기</text>
+            <text x="696" y="342">④ 2차 차단밸브</text>
+          </g>
+          <text class="sub" x="556" y="398" style="font-size:15.5px">정압기 = 감압 · 2차 압력 유지 · 무유동 시 폐쇄</text>
+          <text class="wm" x="748" y="430">Kevinshim · 핵기자</text>
+        </svg>
+        <figcaption>도면 5 — 왼쪽: 압력용기 안전밸브 / 오른쪽: 가스 정압기 계통(1차 차단 → 필터 → 정압기 → 2차 차단).</figcaption>
+      </figure>
+      <ul class="legend">
+        <li><span class="k">①</span><b>안전밸브(스프링식)</b> — 설정(분출)압력에 도달하면 자동으로 열려 과압을 대기로 방출, 압력이 내려가면 재밀착</li>
+        <li><span class="k">②</span><b>도시가스 정압기 계통</b> — ① 1차 차단밸브 → ② 필터(스트레이너, 이물질 제거) → ③ 정압기 → ④ 2차 차단밸브 · 1차/2차 압력계(PG)</li>
+        <li><b>정압기 3기능</b> — 감압 · 2차 측 압력 유지 · 가스 흐름이 없을 때 완전 폐쇄</li>
+        <li><b>정압기 안전장치</b> — 긴급차단장치(SSV, 2차 압력 이상 상승 시 입구 가스 자동 차단) · 안전밸브(과압 방출) · 방출관(방출구는 지면에서 5m 이상, 전기시설물 접촉 우려 시 3m 이상)</li>
+      </ul>
+      <p class="legend-note">안전밸브는 <b>과압을 내보내는</b> 장치, 긴급차단장치는 <b>가스 공급을 끊는</b> 장치입니다. 둘을 구분해 두면 시험에서 헷갈리지 않습니다.</p>
+      <div class="quiz" data-quiz="d5"></div>
+    </article>
+
+    <!-- ================= DIAGRAM 6 ================= -->
+    <article class="card" id="d6">
+      <header class="card-head">
+        <div>
+          <p class="eyebrow">도면 06 · 냉동 사이클</p>
+          <h2>냉동 사이클 간단 계통도</h2>
+        </div>
+        <div class="subjects"><span class="subject am">공조냉동</span><span class="subject vi">에너지관리</span></div>
+      </header>
+      <figure class="diagram">
+        <svg viewBox="0 0 760 420" role="img" aria-labelledby="t-d6 dd-d6">
+          <title id="t-d6">도면 6: 냉동 사이클 간단 계통도</title>
+          <desc id="dd-d6">압축기에서 응축기, 팽창밸브, 증발기를 거쳐 다시 압축기로 돌아오는 냉동 사이클. 고압측은 앰버, 저압측은 시안.</desc>
+          <!-- high pressure pipes (amber) -->
+          <path d="M190 180V110H320" fill="none" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M460 110H590V182" fill="none" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- low pressure pipes (cyan) -->
+          <path d="M590 238V310H460" fill="none" stroke="#22d3ee" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M320 310H190V240" fill="none" stroke="#22d3ee" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- flow arrows -->
+          <line x1="190" y1="156" x2="190" y2="122" stroke="#f59e0b" stroke-width="4" marker-end="url(#ar-am)"/>
+          <line x1="506" y1="110" x2="552" y2="110" stroke="#f59e0b" stroke-width="4" marker-end="url(#ar-am)"/>
+          <line x1="590" y1="270" x2="590" y2="296" stroke="#22d3ee" stroke-width="4" marker-end="url(#ar-cy)"/>
+          <line x1="272" y1="310" x2="224" y2="310" stroke="#22d3ee" stroke-width="4" marker-end="url(#ar-cy)"/>
+          <!-- compressor -->
+          <polygon class="sym" points="160,240 220,240 205,180 175,180" fill="#11132a"/>
+          <text x="148" y="216" text-anchor="end" font-size="18" font-weight="700" fill="#f4f5fb">압축기</text>
+          <!-- condenser -->
+          <rect class="sym" x="320" y="76" width="140" height="68" rx="10" fill="#11132a"/>
+          <polyline points="336,110 356,88 376,132 396,88 416,132 436,88 454,110" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+          <text x="390" y="58" text-anchor="middle" font-size="19" font-weight="700" fill="#f4f5fb">응축기</text>
+          <line x1="296" y1="102" x2="296" y2="68" stroke="#f59e0b" stroke-width="4" marker-end="url(#ar-am)"/>
+          <text x="296" y="54" text-anchor="middle" font-size="15" fill="#f59e0b">열 방출</text>
+          <!-- expansion valve -->
+          <polygon class="sym" points="560,182 560,238 590,210" fill="#11132a"/>
+          <polygon class="sym" points="620,182 620,238 590,210" fill="#11132a"/>
+          <text x="636" y="204" text-anchor="start" font-size="18" font-weight="700" fill="#f4f5fb">팽창밸브</text>
+          <text x="636" y="228" text-anchor="start" font-size="14" fill="#9aa1c4">교축 팽창</text>
+          <!-- evaporator -->
+          <rect class="sym" x="320" y="278" width="140" height="68" rx="10" fill="#11132a"/>
+          <polyline points="336,312 356,290 376,334 396,290 416,334 436,290 454,312" fill="none" stroke="#22d3ee" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+          <text x="390" y="374" text-anchor="middle" font-size="19" font-weight="700" fill="#f4f5fb">증발기</text>
+          <line x1="506" y1="332" x2="474" y2="332" stroke="#22d3ee" stroke-width="4" marker-end="url(#ar-cy)"/>
+          <text x="514" y="338" text-anchor="start" font-size="15" fill="#22d3ee">열 흡수</text>
+          <!-- state labels -->
+          <text x="252" y="134" text-anchor="middle" font-size="14.5" fill="#c9cde8">고온·고압 기체</text>
+          <text x="520" y="134" text-anchor="middle" font-size="14.5" fill="#c9cde8">고압 액체</text>
+          <text x="520" y="286" text-anchor="middle" font-size="14.5" fill="#c9cde8">저온·저압 기액</text>
+          <text x="260" y="286" text-anchor="middle" font-size="14.5" fill="#c9cde8">저압 기체</text>
+          <text class="wm" x="748" y="410">Kevinshim · 핵기자</text>
+        </svg>
+        <figcaption>도면 6 — 압축기 → 응축기 → 팽창밸브 → 증발기 → 압축기(시계 방향). 고압 측(앰버)과 저압 측(시안)을 색으로 구분.</figcaption>
+      </figure>
+      <ul class="legend">
+        <li><b>압축기</b> — 증발기에서 나온 저압 증기를 흡입해 고온·고압 증기로 압축(토출)</li>
+        <li><b>응축기</b> — 냉매가 외부로 열을 방출하며 고압 액체로 응축</li>
+        <li><b>팽창밸브(교축장치)</b> — 압력↓·온도↓, 저온·저압의 기액 혼합 냉매로 팽창</li>
+        <li><b>증발기</b> — 냉매가 주위에서 열을 흡수(냉동 효과)하며 저압 증기로 증발</li>
+        <li><b>고압 측(앰버)</b> = 압축기 토출 ~ 팽창밸브 입구 / <b>저압 측(시안)</b> = 팽창밸브 출구 ~ 압축기 흡입</li>
+      </ul>
+      <p class="legend-note">냉동 사이클은 “저압 기체 → 압축 → 고압 기체 → 응축(방열) → 고압 액체 → 교축 → 저압 기액 → 증발(흡열) → 저압 기체”의 반복입니다.</p>
+      <div class="quiz" data-quiz="d6"></div>
+    </article>
+
+    <!-- ================= RESULT ================= -->
+    <section class="result" id="result" aria-live="polite">
+      <h2 id="result-title">전체 문항 완료!</h2>
+      <p id="result-line">수고하셨습니다.</p>
+      <p class="score-big" id="result-score">0 / 18</p>
+      <p id="result-msg"></p>
+      <button type="button" class="btn btn-ghost btn-sm" id="reset-btn">전체 다시 풀기</button>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="cta" id="cta">
+      <h2>핵기자 — 기능사 필기 핵심요약</h2>
+      <p>이 페이지는 <b>무료 도면 연습판</b>입니다. 오디오북·PDF 본편과 저가 입문판은 텔레그램 <b>@haekgija</b> 채널에서 안내합니다.</p>
+      <div class="cta-grid">
+        <div class="cta-step">
+          <span class="n">1</span>
+          <h3>무료 도면 연습 <span class="status-pill live">지금 이용</span></h3>
+          <p>도면 6장·18문항으로 배관·밸브·계기·열교환기·안전밸브·냉동 사이클 기초를 반복 연습합니다.</p>
+          <a class="btn btn-ghost btn-sm" href="#d1">도면 1부터 다시 보기</a>
+        </div>
+        <div class="cta-step">
+          <span class="n">2</span>
+          <h3>150 Stars 입문판 <span class="status-pill">제작·검수 중</span></h3>
+          <p><b>당일치기 벼락치기판</b>(20~30분 오디오 + 6~8쪽 핵심 치트시트 PDF)을 준비하고 있습니다. 출시되면 텔레그램 채널에서 가장 먼저 안내합니다.</p>
+          <a class="btn btn-ghost btn-sm" href="https://t.me/haekgija" target="_blank" rel="noopener noreferrer">Telegram 채널 @haekgija</a>
+        </div>
+        <div class="cta-step">
+          <span class="n">3</span>
+          <h3>90분 핵심 완결판 <span class="status-pill live">판매 중</span></h3>
+          <p>가스기능사 · 에너지관리기능사 · 공조냉동기계기능사 필기 각 <b>350 Stars</b>(MP3 5챕터 약 90분 + 24쪽 PDF).</p>
+          <a class="btn btn-primary btn-sm" href="https://t.me/haekgija_stars_bot" target="_blank" rel="noopener noreferrer">@haekgija_stars_bot 열기</a>
+        </div>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-ghost btn-sm" href="https://t.me/haekgija" target="_blank" rel="noopener noreferrer">Telegram @haekgija</a>
+        <a class="btn btn-ghost btn-sm" href="https://www.youtube.com/@haekgija" target="_blank" rel="noopener noreferrer">YouTube @haekgija</a>
+      </div>
+      <p class="honest">※ 150 Stars 입문판은 출시 전이며, 출시 전에는 결제 버튼을 두지 않습니다. 가격·구성은 출시 시점에 달라질 수 있습니다.</p>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul class="foot-links">
+      <li><a href="https://t.me/haekgija" target="_blank" rel="noopener noreferrer">Telegram @haekgija</a></li>
+      <li><a href="https://www.youtube.com/@haekgija" target="_blank" rel="noopener noreferrer">YouTube @haekgija</a></li>
+      <li><a href="#top">맨 위로</a></li>
+    </ul>
+    <ul class="disclaimer">
+      <li><b>학습 참고용 무료 연습 페이지</b>이며 합격을 보장하지 않습니다. 시험 전에는 큐넷(Q-Net) 출제기준과 국가법령정보센터의 최신 법령·시행일을 반드시 다시 확인하세요.</li>
+      <li>도면 기호는 KS·ISA·ISO 계열의 <b>대표 약식 표기</b>이며, 적용 표준·발주처·도면 범례에 따라 세부 모양이 다를 수 있습니다.</li>
+      <li>도면 6장은 <b>100% 자체 제작 인라인 SVG</b>입니다(기출·교재·타사 이미지 복사 0건). 무단 복제·재배포·상업적 이용을 금지합니다.</li>
+      <li><b>개인정보 수집·전송 0건 · 로그인 없음.</b> 퀴즈 채점은 브라우저 안에서만 계산되며 어디에도 저장·전송되지 않습니다.</li>
+    </ul>
+    <p class="copy">© 2027 Kevinshim · 핵기자 — 무단 복제·재배포 금지 · 워터마크: Kevinshim · 핵기자</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var QUIZ = {
+    d1: [
+      { q: "도면 1에서 Ⓐ(배관 위 화살표)가 나타내는 것은?", opts: ["배관의 호칭 지름", "유체의 흐름 방향", "밸브의 개도(%)", "배관 내 압력"], a: 1, ex: "P&ID의 화살표는 유체가 흐르는 방향을 나타냅니다." },
+      { q: "Ⓑ 플랜지(두 줄 평행선) 기호의 주 역할은?", opts: ["배관 구경을 줄인다", "배관의 흐름을 막아 둔다", "배관과 배관·기기를 분리·조립할 수 있게 연결한다", "유체의 방향을 90° 바꾼다"], a: 2, ex: "플랜지는 볼트로 체결하는 접속부로, 정비·교체 때 배관을 분리할 수 있게 합니다." },
+      { q: "Ⓒ 리듀서(축소관) 기호가 뜻하는 것은?", opts: ["배관 구경을 큰 쪽에서 작은 쪽으로 바꾼다", "배관 내 압력을 높인다", "유체의 흐름을 반대로 바꾼다", "배관 끝을 막는다"], a: 0, ex: "리듀서는 큰 구경과 작은 구경을 잇는 이경관으로, 유속·압력 조건이 달라질 때 씁니다." }
+    ],
+    d2: [
+      { q: "① 게이트밸브(기본 나비형)의 주 용도는?", opts: ["유량을 세밀하게 조절", "과압을 자동 방출", "완전 개폐(차단) — 열었을 때 압력 손실이 작음", "역류 방지"], a: 2, ex: "게이트밸브는 완전 열림·완전 닫힘용으로 압력 손실이 작습니다. 반만 열어 유량 조절을 하면 진동·침식이 생기기 쉽습니다." },
+      { q: "② 가운데에 채운 점(●)이 있는 글로브밸브의 주 용도는?", opts: ["유량 조절(스로틀)", "완전 개폐만", "역류 방지", "90° 회전 신속 개폐"], a: 0, ex: "글로브밸브는 개도에 따라 유량이 비교적 비례해 변해 유량 조절에 적합합니다(압력 손실은 큼)." },
+      { q: "④ 한쪽 삼각형이 채워지고 흐름 방향 화살표가 붙은 체크밸브의 기능은?", opts: ["압력을 높여 증기로 보낸다", "여러 갈래로 유량을 나눈다", "과압을 대기로 방출한다", "유체의 역류를 막는다"], a: 3, ex: "체크밸브(역지밸브)는 정해진 한 방향으로만 흐르게 해 역류를 막습니다." }
+    ],
+    d3: [
+      { q: "도면 3에서 ② PG 원(가로선 없음)이 나타내는 설치는?", opts: ["중앙 계기판(패널) 설치", "현장 설치(계기 자체에서 직접 지시)", "뒤판넬(접근 어려운 곳) 설치", "공유 디스플레이(DCS) 표시"], a: 1, ex: "ISA 계장 표시법에서 원 안에 가로선이 없으면 현장 설치, 가로선 1개면 주 계기판(패널) 설치를 뜻합니다." },
+      { q: "③ PI 원(가로선 1개)과 ‘PI’ 문자의 의미는?", opts: ["패널 설치 압력 지시계", "현장 설치 온도계", "뒤판넬 설치 유량 전송기", "현장 설치 액위 제어기"], a: 0, ex: "P=압력(Pressure), I=지시(Indicator). 원 안 가로선 1개는 주 계기판 설치 기기를 나타냅니다." },
+      { q: "④ ‘TT’에서 두 글자 T가 각각 뜻하는 것은?", opts: ["시간(Time) 기록계", "유량(Flow) 전송기", "온도(Temperature) 전송기(Transmitter)", "토크(Torque) 표시계"], a: 2, ex: "계장 문자에서 첫 글자는 측정 변수(T=온도), 다음 글자는 기능(T=전송기)입니다. FT=유량 전송기, TT=온도 전송기." }
+    ],
+    d4: [
+      { q: "도면 4 ① 원 안에 지그재그 선이 들어간 기호가 나타내는 기기는?", opts: ["원심펌프", "열교환기(일반)", "압축기", "여과기"], a: 1, ex: "원(셸) 안 지그재그 선은 관군(튜브)을 상징하는 열교환기 일반 기호입니다." },
+      { q: "다관식(셸 앤 튜브) 열교환기에 대한 설명으로 맞는 것은?", opts: ["두 유체가 셸 안에서 섞여 직접 접촉한다", "열을 전기로 바꾸는 장치다", "한 유체는 관내, 다른 유체는 셸(관외)을 흐르며 튜브 벽을 통해 열만 교환한다", "유체의 압력만 높이는 장치다"], a: 2, ex: "관내와 셸 측 유체는 섞이지 않고, 고온 유체의 열이 튜브 벽을 지나 저온 유체로 이동합니다." },
+      { q: "대향류(역류) 열교환기가 평행류보다 유리한 까닭은?", opts: ["두 유체가 섞여 빨리 식기 때문에", "펌프가 필요 없기 때문에", "유량 조절이 자동으로 되기 때문에", "전 구간에서 온도차를 크게 유지해 같은 면적에서 열교환량이 많기 때문에"], a: 3, ex: "대향류는 열교환기 전 구간에서 두 유체의 온도차가 커서 같은 전열 면적으로 더 많은 열을 옮깁니다." }
+    ],
+    d5: [
+      { q: "스프링식 안전밸브가 열리는 조건은?", opts: ["펌프가 정지했을 때", "용기 압력이 설정(분출)압력에 도달했을 때", "유체 온도가 상온보다 낮아졌을 때", "밸브를 손으로 열었을 때"], a: 1, ex: "안전밸브는 설정압력에서 자동으로 열려 과압을 대기로 방출하고, 압력이 내려가면 다시 닫힙니다(재밀착)." },
+      { q: "도시가스 정압기의 기능이 아닌 것은?", opts: ["감압 기능", "2차 측 압력을 허용 범위로 유지하는 정압 기능", "가스 흐름이 없을 때 밸브를 닫는 기능", "가스의 발열량을 높이는 기능"], a: 3, ex: "정압기는 감압·정압·폐쇄 기능을 합니다. 가스 발열량은 가스 조성으로 정해지며 정압기가 높이지 않습니다." },
+      { q: "정압기 2차 측 압력이 비정상적으로 상승할 때 입구 가스를 자동으로 차단하는 장치는?", opts: ["필터(스트레이너)", "긴급차단장치(SSV)", "압력기록계", "예비 정압기"], a: 1, ex: "2차 압력 이상 상승 시 긴급차단장치(SSV)가 입구 가스를 차단합니다. 안전밸브는 과압을 대기로 방출하는 장치입니다." }
+    ],
+    d6: [
+      { q: "냉동 사이클에서 냉매가 외부로 열을 방출하는 곳은?", opts: ["증발기", "팽창밸브", "압축기", "응축기"], a: 3, ex: "고온·고압 냉매가 응축기를 지나며 외부로 열을 방출하고 고압 액체로 변합니다." },
+      { q: "팽창밸브(교축장치)를 통과한 뒤 냉매의 상태로 가장 알맞은 것은?", opts: ["고온·고압의 과열 증기", "고압의 액체", "저온·저압의 기액 혼합 냉매", "상온·고압의 고체"], a: 2, ex: "팽창밸브는 냉매의 압력과 온도를 동시에 낮추어 저온·저압의 기액 혼합 상태로 만듭니다." },
+      { q: "냉동 사이클의 압축기 흡입 측과 토출 측 압력은?", opts: ["흡입 측 저압, 토출 측 고압", "흡입 측 고압, 토출 측 저압", "흡입·토출 모두 저압", "흡입·토출 모두 고압"], a: 0, ex: "압축기는 증발기에서 나온 저압 증기를 흡입해 고압·고온 증기로 압축해 토출합니다(토출=고압측, 흡입=저압측)." }
+    ]
+  };
+
+  var KEYS = ["d1", "d2", "d3", "d4", "d5", "d6"];
+  var LETTERS = ["1", "2", "3", "4"];
+  var TOTAL = 0;
+  KEYS.forEach(function (k) { TOTAL += QUIZ[k].length; });
+
+  var answered = 0;
+  var correct = 0;
+  var globalNo = 0;
+
+  var progressText = document.getElementById("progress-text");
+  var progressBar = document.getElementById("progress-bar");
+  var resultBox = document.getElementById("result");
+  var resultTitle = document.getElementById("result-title");
+  var resultLine = document.getElementById("result-line");
+  var resultScore = document.getElementById("result-score");
+  var resultMsg = document.getElementById("result-msg");
+  var resetBtn = document.getElementById("reset-btn");
+
+  function updateProgress() {
+    var pct = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+    var done = Math.round((answered / TOTAL) * 100);
+    progressText.textContent = "정답 " + correct + "/" + TOTAL + " · " + pct + "%";
+    progressBar.style.width = done + "%";
+  }
+
+  function showResult() {
+    if (answered < TOTAL) { return; }
+    var pct = Math.round((correct / TOTAL) * 100);
+    resultBox.classList.add("show");
+    resultScore.textContent = correct + " / " + TOTAL + " (" + pct + "%)";
+    if (correct >= 16) {
+      resultTitle.textContent = "기초 도면 완성!";
+      resultLine.textContent = "18문항 중 " + correct + "문항 정답입니다.";
+      resultMsg.textContent = "배관·밸브·계기·열교환기·안전밸브·냉동 사이클 기호를 거의 다 읽고 있습니다. 틀린 문항의 해설만 다시 확인하면 충분합니다.";
+    } else if (correct >= 12) {
+      resultTitle.textContent = "좋습니다 — 복습 한 번이면 충분!";
+      resultLine.textContent = "18문항 중 " + correct + "문항 정답입니다.";
+      resultMsg.textContent = "기본기는 잡혔습니다. 틀린 문항의 도면으로 돌아가 기호와 해설을 다시 확인해 보세요.";
+    } else if (correct >= 8) {
+      resultTitle.textContent = "절반 넘게 맞혔습니다";
+      resultLine.textContent = "18문항 중 " + correct + "문항 정답입니다.";
+      resultMsg.textContent = "도면 2(밸브)와 도면 3(계기)처럼 기호 구분이 필요한 부분을 먼저 복습해 보세요.";
+    } else {
+      resultTitle.textContent = "도면을 먼저 다시 읽어 보세요";
+      resultLine.textContent = "18문항 중 " + correct + "문항 정답입니다.";
+      resultMsg.textContent = "각 도면의 범례를 한 번 더 읽고, 전체 다시 풀기로 재도전해 보세요.";
+    }
+  }
+
+  function buildQuestion(key, qi, item) {
+    globalNo += 1;
+    var q = document.createElement("div");
+    q.className = "q";
+    q.dataset.key = key;
+    q.dataset.qi = String(qi);
+
+    var title = document.createElement("p");
+    title.className = "q-text";
+    var num = document.createElement("span");
+    num.className = "qnum";
+    num.textContent = "Q" + globalNo + ".";
+    title.appendChild(num);
+    title.appendChild(document.createTextNode(item.q));
+    q.appendChild(title);
+
+    var opts = document.createElement("div");
+    opts.className = "opts";
+    opts.setAttribute("role", "group");
+    opts.setAttribute("aria-label", "Q" + globalNo + " 보기");
+
+    item.opts.forEach(function (optText, oi) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt";
+      btn.dataset.oi = String(oi);
+      var mark = document.createElement("span");
+      mark.className = "mark";
+      mark.setAttribute("aria-hidden", "true");
+      mark.textContent = LETTERS[oi];
+      var txt = document.createElement("span");
+      txt.textContent = optText;
+      btn.appendChild(mark);
+      btn.appendChild(txt);
+      btn.addEventListener("click", function () { answer(q, item, oi); });
+      opts.appendChild(btn);
+    });
+    q.appendChild(opts);
+
+    var fb = document.createElement("p");
+    fb.className = "fb";
+    fb.setAttribute("role", "status");
+    q.appendChild(fb);
+
+    q._item = item;
+    q._fb = fb;
+    q._locked = false;
+    return q;
+  }
+
+  function answer(q, item, oi) {
+    if (q._locked) { return; }
+    q._locked = true;
+    var buttons = q.querySelectorAll(".opt");
+    buttons.forEach(function (b) { b.disabled = true; });
+
+    var chosen = q.querySelector('.opt[data-oi="' + oi + '"]');
+    var right = q.querySelector('.opt[data-oi="' + item.a + '"]');
+    var fb = q._fb;
+
+    answered += 1;
+    if (oi === item.a) {
+      correct += 1;
+      chosen.classList.add("correct");
+      q.classList.add("is-correct");
+      fb.className = "fb ok show";
+      fb.textContent = "정답입니다. " + item.ex;
+    } else {
+      chosen.classList.add("wrong");
+      right.classList.add("correct");
+      q.classList.add("is-wrong");
+      fb.className = "fb bad show";
+      fb.textContent = "아쉽지만 오답입니다. 정답은 " + LETTERS[item.a] + "번 — " + item.ex;
+    }
+    updateProgress();
+    showResult();
+  }
+
+  function render() {
+    globalNo = 0;
+    KEYS.forEach(function (key) {
+      var host = document.querySelector('.quiz[data-quiz="' + key + '"]');
+      if (!host) { return; }
+      host.innerHTML = "";
+      var head = document.createElement("p");
+      head.className = "quiz-title";
+      head.textContent = "확인 문제 · " + QUIZ[key].length + "문항 (보기를 누르면 즉시 채점)";
+      host.appendChild(head);
+      QUIZ[key].forEach(function (item, qi) {
+        host.appendChild(buildQuestion(key, qi, item));
+      });
+    });
+  }
+
+  function resetAll() {
+    answered = 0;
+    correct = 0;
+    resultBox.classList.remove("show");
+    render();
+    updateProgress();
+    var first = document.querySelector(".card");
+    if (first) { first.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  }
+
+  resetBtn.addEventListener("click", resetAll);
+
+  render();
+  updateProgress();
+})();
+</script>
+</body>
+</html>
