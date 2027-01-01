@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; media-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="author" content="Kevinshim">
-<meta name="kevinshim-build" content="kevinshim-site v2.3 · 2026-12-30">
+<meta name="kevinshim-build" content="kevinshim-site v2.4 · 2027-01-01">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" id="meta-desc" content="Kevinshim 공식 허브 — AI 자문·워크플로 설계, YouTube·Reddit·Telegram 콘텐츠 자동화, Android 앱(AI Hub Helper) 설계·개발.">
 <meta name="theme-color" content="#06060d">
@@ -484,6 +484,92 @@
     *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     .js .reveal { opacity: 1; transform: none; }
   }
+
+  /* ---------- free trial funnel: 3 free-trial cards → 1 main CTA ---------- */
+  .hero-scroll {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 12px 6px; color: var(--cyan); font-weight: 800; font-size: .95rem; text-decoration: none;
+    border-radius: 999px; transition: color .2s ease;
+  }
+  .hero-scroll:hover { color: var(--text); text-decoration: underline; }
+  .hero-scroll:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  .hero-note { margin: 14px 0 0; color: var(--dim); font-size: .84rem; font-weight: 600; word-break: keep-all; overflow-wrap: anywhere; }
+  .hero-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 18px; list-style: none; margin: 18px 0 0; padding: 0; font-size: .88rem; font-weight: 700; }
+  .hero-links a { color: var(--muted); text-decoration: none; border-bottom: 1px dashed var(--border-hover); padding-bottom: 1px; transition: color .2s ease, border-color .2s ease; }
+  .hero-links a:hover { color: var(--cyan); border-color: var(--cyan); }
+  .hero-links a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+  #free-trial { scroll-margin-top: 76px; }
+  .trial-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  .trial-card {
+    position: relative; overflow: hidden; display: flex; flex-direction: column;
+    border-radius: 24px; border: 1px solid var(--border);
+    background: linear-gradient(180deg, var(--surface), transparent 72%);
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .trial-card:hover { transform: translateY(-4px); border-color: var(--border-hover); box-shadow: var(--card-shadow); }
+  .trial-visual {
+    position: relative; overflow: hidden; min-height: 132px;
+    display: flex; flex-direction: column; justify-content: flex-end; gap: 2px;
+    padding: 20px 24px; border-bottom: 1px solid var(--border);
+    background:
+      radial-gradient(120% 140% at 12% 0%, var(--violet-soft), transparent 62%),
+      radial-gradient(120% 140% at 92% 100%, var(--cyan-soft), transparent 62%);
+  }
+  /* Kevinshim watermark — repeating diagonal mark, own text only (no third-party asset) */
+  .trial-visual::before {
+    content: "KEVINSHIM · KEVINSHIM · KEVINSHIM · KEVINSHIM · KEVINSHIM · KEVINSHIM · KEVINSHIM · KEVINSHIM · KEVINSHIM · KEVINSHIM · KEVINSHIM · KEVINSHIM · KEVINSHIM · KEVINSHIM · KEVINSHIM · KEVINSHIM";
+    position: absolute; inset: -45%; display: flex; align-items: center; justify-content: center;
+    transform: rotate(-20deg); pointer-events: none; user-select: none;
+    font-size: .68rem; font-weight: 800; letter-spacing: .26em; line-height: 2.5; word-spacing: 1.4em;
+    color: var(--text); opacity: .07; text-align: center; overflow: hidden;
+  }
+  .trial-badge, .trial-visual-name, .trial-visual-sub { position: relative; z-index: 1; }
+  .trial-badge {
+    align-self: flex-start; display: inline-flex; align-items: center;
+    font-size: .7rem; font-weight: 800; letter-spacing: .08em; padding: 4px 10px; border-radius: 999px;
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--cyan);
+  }
+  .trial-visual-name { padding-top: 10px; font-size: 1.72rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; overflow-wrap: anywhere; }
+  .trial-visual-sub { font-size: .84rem; font-weight: 700; color: var(--muted); }
+  .trial-body { display: flex; flex-direction: column; flex: 1 1 auto; padding: 22px 24px 24px; }
+  .trial-flow {
+    list-style: none; margin: 0 0 16px; padding: 12px 14px; display: grid; gap: 8px;
+    border: 1px solid var(--border); border-radius: 14px; background: var(--surface-2);
+  }
+  .trial-flow li { display: flex; align-items: flex-start; gap: 10px; font-size: .86rem; font-weight: 700; line-height: 1.45; color: var(--text); word-break: keep-all; overflow-wrap: anywhere; }
+  .trial-step-b {
+    flex: 0 0 auto; margin-top: 1px; font-size: .68rem; font-weight: 800; letter-spacing: .04em; color: var(--cyan);
+    border: 1px solid color-mix(in srgb, var(--cyan) 35%, transparent); border-radius: 6px; padding: 2px 6px; line-height: 1.3;
+  }
+  .trial-name { margin: 0 0 8px; font-size: 1.22rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.35; overflow-wrap: anywhere; }
+  .trial-desc { margin: 0 0 16px; color: var(--muted); font-size: .92rem; line-height: 1.7; word-break: keep-all; overflow-wrap: anywhere; }
+  .trial-tags { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; margin: 0 0 20px; padding: 0; }
+  .trial-tags li { font-size: .74rem; font-weight: 700; color: var(--muted); background: var(--surface-2); border: 1px solid var(--border); padding: 4px 10px; border-radius: 8px; }
+  .trial-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 16px; border-top: 1px dashed var(--border); }
+  .trial-cta {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 18px; border-radius: 999px;
+    background: transparent; border: 1px solid color-mix(in srgb, var(--cyan) 45%, transparent);
+    color: var(--cyan); font-weight: 800; font-size: .9rem; line-height: 1.2; text-decoration: none; white-space: nowrap;
+    transition: background .2s ease, transform .2s ease, border-color .2s ease;
+  }
+  .trial-cta:hover { background: var(--cyan-soft); transform: translateY(-1px); border-color: var(--cyan); }
+  .trial-cta:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  .trial-arrow { transition: transform .2s ease; }
+  .trial-cta:hover .trial-arrow { transform: translateX(3px); }
+  .trial-wm { flex: 0 0 auto; font-size: .68rem; font-weight: 800; letter-spacing: .16em; color: var(--dim); opacity: .85; }
+  .trial-disclaimer { margin: 18px 0 0; color: var(--dim); font-size: .8rem; line-height: 1.6; text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
+  .guide-banner--inline { margin-top: 6px; justify-content: flex-start; border-radius: 16px; background: var(--surface); }
+  @media (min-width: 760px) { .trial-grid { gap: 20px; } }
+  @media (min-width: 880px) { .trial-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 420px) {
+    .trial-body { padding: 18px; }
+    .trial-visual { padding: 18px; }
+    .trial-foot { flex-direction: column; align-items: stretch; gap: 10px; }
+    .trial-wm { text-align: right; }
+  }
+
   /* ---------- scroll render optimization: below-the-fold sections skip offscreen layout/paint ---------- */
   #services, #principles, #channels, #notice { content-visibility: auto; }
   #services { contain-intrinsic-size: auto 2710px; }
@@ -564,15 +650,6 @@
 
 <main id="top">
 
-  <!-- ===================== LATEST GUIDE BANNER ===================== -->
-  <div class="wrap">
-    <a class="guide-banner" href="https://www.youtube.com/watch?v=3I00kRGbshU" target="_blank" rel="noopener noreferrer">
-      <span class="guide-badge"><span class="guide-dot" aria-hidden="true"></span><span data-i18n="guide.tag">최신 가이드</span></span>
-      <span class="guide-text" data-i18n="guide.text">AI 23개를 복붙 없이, 명령 한 번으로 지휘하는 1인 AI 공장 설계 — 새 영상 보기</span>
-      <span class="guide-cta" data-i18n="guide.cta">YouTube 영상 보기 ▶</span>
-    </a>
-  </div>
-
   <!-- ===================== HERO ===================== -->
   <section class="hero wrap">
     <div class="hero-badge">
@@ -584,19 +661,18 @@
     <p class="hero-desc" data-i18n="hero.desc">실무형 멀티 AI 워크플로 설계부터 글로벌 채널 운영 자동화, Android 생산성 앱 개발까지 — 검증과 보안 원칙을 지키며 직접 만들고 운영합니다.</p>
 
     <div class="hero-actions">
-      <a class="btn btn-primary" href="https://www.youtube.com/@kevinshim_ai_factory" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-        <span data-i18n="hero.youtube">YouTube 채널</span>
+      <a class="btn btn-primary" href="./guide/index.html?src=home_cta_main" data-funnel data-base-href="./guide/index.html" data-src="home_cta_main" data-lang-pass="1">
+        <span data-i18n="ft.maincta">무료 체험 시작하기 — AI Hub Helper</span>
+        <span aria-hidden="true">→</span>
       </a>
-      <a class="btn btn-ghost" href="https://t.me/+9uzPZyR6TO9iY2E1" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-        <span data-i18n="hero.telegram">Telegram 채널</span>
-      </a>
-      <a class="btn btn-ghost" href="https://www.reddit.com/user/kevinshim_ai_factory/" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.688-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/></svg>
-        <span data-i18n="hero.reddit">Reddit</span>
-      </a>
+      <a class="hero-scroll" href="#free-trial"><span data-i18n="hero.scroll">무료 체험 3가지 먼저 보기</span> <span aria-hidden="true">↓</span></a>
     </div>
+    <p class="hero-note" data-i18n="ft.mainnote">안드로이드 무료 APK · 회원가입·광고·추적 없음</p>
+    <ul class="hero-links" aria-label="Channels">
+      <li><a href="https://www.youtube.com/@kevinshim_ai_factory" target="_blank" rel="noopener noreferrer"><span data-i18n="hero.youtube">YouTube 채널</span></a></li>
+      <li><a href="https://t.me/+9uzPZyR6TO9iY2E1" target="_blank" rel="noopener noreferrer"><span data-i18n="hero.telegram">Telegram 채널</span></a></li>
+      <li><a href="https://www.reddit.com/user/kevinshim_ai_factory/" target="_blank" rel="noopener noreferrer"><span data-i18n="hero.reddit">Reddit</span></a></li>
+    </ul>
 
     <ul class="hero-chips">
       <li data-i18n="chip.1">AI 자문 · 워크플로</li>
@@ -604,6 +680,96 @@
       <li data-i18n="chip.3">앱 설계 · Android</li>
       <li data-i18n="chip.4">KO · EN · JA</li>
     </ul>
+  </section>
+
+  <!-- ===================== FREE TRIAL (3 cards → 1 main CTA) ===================== -->
+  <section id="free-trial" class="section wrap" aria-labelledby="ft-title">
+    <div class="section-head reveal">
+      <p class="eyebrow" data-i18n="ft.eyebrow">FREE TRIAL</p>
+      <h2 class="section-title" id="ft-title" data-i18n="ft.title">먼저 무료로 써 보고 판단하세요</h2>
+      <p class="section-sub" data-i18n="ft.sub">설치·회원가입 없이 바로 확인할 수 있는 무료 체험 3가지입니다. 마음에 드는 것부터 열어 보세요.</p>
+    </div>
+
+    <div class="trial-grid">
+      <!-- Card 1 · AI Hub Helper v3.7.0 -->
+      <article class="trial-card reveal" data-trial="home_card1">
+        <div class="trial-visual">
+          <span class="trial-badge" data-i18n="ft.c1.badge">무료 앱 · v3.7.0</span>
+          <span class="trial-visual-name">AI Hub Helper</span>
+          <span class="trial-visual-sub" data-i18n="ft.c1.vis">30~45초 사용 흐름</span>
+        </div>
+        <div class="trial-body">
+          <ol class="trial-flow">
+            <li><span class="trial-step-b" aria-hidden="true">01</span><span data-i18n="ft.c1.step1">프롬프트 한 번 입력</span></li>
+            <li><span class="trial-step-b" aria-hidden="true">02</span><span data-i18n="ft.c1.step2">보낼 AI 앱 체크</span></li>
+            <li><span class="trial-step-b" aria-hidden="true">03</span><span data-i18n="ft.c1.step3">전송 1탭 → 차례로 자동 입력·전송</span></li>
+          </ol>
+          <h3 class="trial-name">AI Hub Helper v3.7.0</h3>
+          <p class="trial-desc" data-i18n="ft.c1.desc">같은 프롬프트를 체크한 여러 AI 앱에 차례로 입력·전송하는 안드로이드 무료 도우미입니다. 계정·광고·추적 없이 기기 안에서 동작합니다.</p>
+          <ul class="trial-tags">
+            <li data-i18n="ft.c1.t1">Android 8.0+</li>
+            <li data-i18n="ft.c1.t2">무료 APK</li>
+            <li data-i18n="ft.c1.t3">회원가입 없음</li>
+          </ul>
+          <div class="trial-foot">
+            <a class="trial-cta" href="./guide/index.html?src=home_card1" data-funnel data-base-href="./guide/index.html" data-src="home_card1" data-lang-pass="1">
+              <span data-i18n="ft.c1.cta">무료 가이드·다운로드</span><span class="trial-arrow" aria-hidden="true">→</span>
+            </a>
+            <span class="trial-wm" aria-hidden="true">Kevinshim</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2 · 핵기자 자격증 오디오북 -->
+      <article class="trial-card reveal" data-trial="home_card2">
+        <div class="trial-visual">
+          <span class="trial-badge" data-i18n="ft.c2.badge">자격증 학습 · 무료 맛보기</span>
+          <span class="trial-visual-name">핵기자</span>
+          <span class="trial-visual-sub" data-i18n="ft.c2.vis">약 90분 오디오북 + 24쪽 PDF</span>
+        </div>
+        <div class="trial-body">
+          <h3 class="trial-name" data-i18n="ft.c2.name">핵기자 자격증 오디오북</h3>
+          <p class="trial-desc" data-i18n="ft.c2.desc">기능사 필기 핵심을 약 90분 오디오북(MP3 5챕터)과 24쪽 PDF로 정리했습니다. 종목별 공개 목차와 무료 핵심 개념 3줄 맛보기로 먼저 확인하세요.</p>
+          <ul class="trial-tags">
+            <li data-i18n="ft.c2.t1">가스 · 에너지관리 · 공조냉동기계</li>
+            <li data-i18n="ft.c2.t2">MP3 5챕터</li>
+            <li data-i18n="ft.c2.t3">24쪽 PDF</li>
+          </ul>
+          <div class="trial-foot">
+            <a class="trial-cta" href="./haekgija/?src=home_card2" data-funnel data-base-href="./haekgija/" data-src="home_card2">
+              <span data-i18n="ft.c2.cta">무료 맛보기 보기</span><span class="trial-arrow" aria-hidden="true">→</span>
+            </a>
+            <span class="trial-wm" aria-hidden="true">Kevinshim</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3 · 글로벌 시장 통계 브리핑 -->
+      <article class="trial-card reveal" data-trial="home_card3">
+        <div class="trial-visual">
+          <span class="trial-badge" data-i18n="ft.c3.badge">공개 데이터 · 무료</span>
+          <span class="trial-visual-name">Global Market Data</span>
+          <span class="trial-visual-sub" data-i18n="ft.c3.vis">UTC 일일 통계 브리핑</span>
+        </div>
+        <div class="trial-body">
+          <h3 class="trial-name" data-i18n="ft.c3.name">글로벌 시장 통계 브리핑</h3>
+          <p class="trial-desc" data-i18n="ft.c3.desc">BTC·ETH 가격, 김치프리미엄, 미결제약정, 펀딩비와 미국 10년 국채 수익률·VIX·달러인덱스 등 공개 거래소·공개 API에서 확인한 수치를 UTC 기준으로 매일 정리합니다.</p>
+          <ul class="trial-tags">
+            <li data-i18n="ft.c3.t1">UTC 기준</li>
+            <li data-i18n="ft.c3.t2">공개 수치만</li>
+            <li data-i18n="ft.c3.t3">매일 갱신</li>
+          </ul>
+          <div class="trial-foot">
+            <a class="trial-cta" href="./briefings/?src=home_card3" data-funnel data-base-href="./briefings/" data-src="home_card3">
+              <span data-i18n="ft.c3.cta">공개 데이터 브리핑 보기</span><span class="trial-arrow" aria-hidden="true">→</span>
+            </a>
+            <span class="trial-wm" aria-hidden="true">Kevinshim</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <p class="trial-disclaimer reveal" data-i18n="ft.disclaimer">※ 시장 통계 카드는 공개 수치를 정리한 참고 자료이며 투자 자문·권유가 아닙니다.</p>
   </section>
 
   <!-- ===================== SERVICES ===================== -->
@@ -717,7 +883,7 @@
             <p class="download-status" data-i18n="dl.android.status">무료 직배포 (GitHub APK)</p>
             <p class="download-desc" data-i18n="dl.android.desc">GitHub에서 최신 APK를 무료로 내려받아 바로 설치할 수 있습니다. 새 버전과 업데이트 소식은 Telegram 채널에서 가장 먼저 안내합니다.</p>
             <div class="download-links">
-              <a class="btn btn-primary" href="https://github.com/gmtdanuri24/ai-hub-helper-releases/releases/latest" target="_blank" rel="noopener noreferrer"><span data-i18n="dl.android.apk">GitHub에서 APK 받기</span></a>
+              <a class="btn btn-ghost" href="https://github.com/gmtdanuri24/ai-hub-helper-releases/releases/latest" target="_blank" rel="noopener noreferrer"><span data-i18n="dl.android.apk">GitHub에서 APK 받기</span></a>
               <a class="btn btn-ghost" href="./guide/index.html" data-guide-link><span aria-hidden="true">📖</span><span data-i18n="dl.android.guide">사용설명서 보기</span></a>
               <a class="btn btn-ghost" href="https://t.me/+9uzPZyR6TO9iY2E1" target="_blank" rel="noopener noreferrer"><span data-i18n="dl.android.tg">Telegram 채널</span></a>
             </div>
@@ -736,7 +902,7 @@
         </div>
       </div>
       <div class="download-action">
-        <a class="btn btn-primary" href="https://t.me/+9uzPZyR6TO9iY2E1" target="_blank" rel="noopener noreferrer">
+        <a class="btn btn-ghost" href="https://t.me/+9uzPZyR6TO9iY2E1" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
           <span data-i18n="dl.telegram">Telegram 채널 바로가기</span>
         </a>
@@ -782,6 +948,12 @@
       <h2 class="section-title" data-i18n="channels.title">공식 채널</h2>
       <p class="section-sub" data-i18n="channels.sub">직접 운영하는 공식 채널입니다. 새 영상과 업데이트 소식을 가장 먼저 받아보세요.</p>
     </div>
+
+    <a class="guide-banner guide-banner--inline reveal" href="https://www.youtube.com/watch?v=3I00kRGbshU" target="_blank" rel="noopener noreferrer">
+      <span class="guide-badge"><span class="guide-dot" aria-hidden="true"></span><span data-i18n="guide.tag">최신 가이드</span></span>
+      <span class="guide-text" data-i18n="guide.text">AI 23개를 복붙 없이, 명령 한 번으로 지휘하는 1인 AI 공장 설계 — 새 영상 보기</span>
+      <span class="guide-cta" data-i18n="guide.cta">YouTube 영상 보기 ▶</span>
+    </a>
 
     <div class="grid-3">
       <a class="channel-card reveal" href="https://www.youtube.com/@kevinshim_ai_factory" target="_blank" rel="noopener noreferrer">
@@ -1032,6 +1204,39 @@
       'footer.terms': '이용약관',
       'footer.notice': '이용 안내',
       'theme.aria': '밝은 테마로 전환',
+      'hero.scroll': '무료 체험 3가지 먼저 보기',
+      'ft.eyebrow': 'FREE TRIAL',
+      'ft.title': '먼저 무료로 써 보고 판단하세요',
+      'ft.sub': '설치·회원가입 없이 바로 확인할 수 있는 무료 체험 3가지입니다. 마음에 드는 것부터 열어 보세요.',
+      'ft.maincta': '무료 체험 시작하기 — AI Hub Helper',
+      'ft.mainnote': '안드로이드 무료 APK · 회원가입·광고·추적 없음',
+      'ft.disclaimer': '※ 시장 통계 카드는 공개 수치를 정리한 참고 자료이며 투자 자문·권유가 아닙니다.',
+      'ft.c1.badge': '무료 앱 · v3.7.0',
+      'ft.c1.vis': '30~45초 사용 흐름',
+      'ft.c1.step1': '프롬프트 한 번 입력',
+      'ft.c1.step2': '보낼 AI 앱 체크',
+      'ft.c1.step3': '전송 1탭 → 차례로 자동 입력·전송',
+      'ft.c1.desc': '같은 프롬프트를 체크한 여러 AI 앱에 차례로 입력·전송하는 안드로이드 무료 도우미입니다. 계정·광고·추적 없이 기기 안에서 동작합니다.',
+      'ft.c1.t1': 'Android 8.0+',
+      'ft.c1.t2': '무료 APK',
+      'ft.c1.t3': '회원가입 없음',
+      'ft.c1.cta': '무료 가이드·다운로드',
+      'ft.c2.badge': '자격증 학습 · 무료 맛보기',
+      'ft.c2.name': '핵기자 자격증 오디오북',
+      'ft.c2.vis': '약 90분 오디오북 + 24쪽 PDF',
+      'ft.c2.desc': '기능사 필기 핵심을 약 90분 오디오북(MP3 5챕터)과 24쪽 PDF로 정리했습니다. 종목별 공개 목차와 무료 핵심 개념 3줄 맛보기로 먼저 확인하세요.',
+      'ft.c2.t1': '가스 · 에너지관리 · 공조냉동기계',
+      'ft.c2.t2': 'MP3 5챕터',
+      'ft.c2.t3': '24쪽 PDF',
+      'ft.c2.cta': '무료 맛보기 보기',
+      'ft.c3.badge': '공개 데이터 · 무료',
+      'ft.c3.name': '글로벌 시장 통계 브리핑',
+      'ft.c3.vis': 'UTC 일일 통계 브리핑',
+      'ft.c3.desc': 'BTC·ETH 가격, 김치프리미엄, 미결제약정, 펀딩비와 미국 10년 국채 수익률·VIX·달러인덱스 등 공개 거래소·공개 API에서 확인한 수치를 UTC 기준으로 매일 정리합니다.',
+      'ft.c3.t1': 'UTC 기준',
+      'ft.c3.t2': '공개 수치만',
+      'ft.c3.t3': '매일 갱신',
+      'ft.c3.cta': '공개 데이터 브리핑 보기',
       'theme.aria.light': '어두운 테마로 전환'
     },
     en: {
@@ -1127,6 +1332,39 @@
       'footer.terms': 'Terms of Service',
       'footer.notice': 'Notice',
       'theme.aria': 'Switch to light theme',
+      'hero.scroll': 'See the 3 free trials first',
+      'ft.eyebrow': 'FREE TRIAL',
+      'ft.title': 'Try it free first, then decide',
+      'ft.sub': 'Three free trials you can check right now — no install or sign-up required. Open whichever you like first.',
+      'ft.maincta': 'Start free — AI Hub Helper',
+      'ft.mainnote': 'Free Android APK · no sign-up, ads or tracking',
+      'ft.disclaimer': '* The market statistics card summarises public figures for reference only and is not investment advice or a solicitation.',
+      'ft.c1.badge': 'Free app · v3.7.0',
+      'ft.c1.vis': '30–45 second walkthrough',
+      'ft.c1.step1': 'Type the prompt once',
+      'ft.c1.step2': 'Tick the AI apps to send to',
+      'ft.c1.step3': 'One tap sends — typed and submitted in order',
+      'ft.c1.desc': 'A free Android helper that types and sends the same prompt across the AI apps you ticked, one after another. No account, ads or tracking — it runs on your device.',
+      'ft.c1.t1': 'Android 8.0+',
+      'ft.c1.t2': 'Free APK',
+      'ft.c1.t3': 'No sign-up',
+      'ft.c1.cta': 'Free guide·download',
+      'ft.c2.badge': 'Exam prep · free preview',
+      'ft.c2.name': 'Haekgija technician exam audiobook',
+      'ft.c2.vis': '~90 min audiobook + 24-page PDF',
+      'ft.c2.desc': 'Technician exam theory condensed into a ~90-minute audiobook (5 MP3 chapters) and a 24-page PDF. Start with each subject’s public table of contents and a free 3-line key-concept preview.',
+      'ft.c2.t1': 'Gas · Energy Mgmt · HVAC',
+      'ft.c2.t2': 'MP3, 5 chapters',
+      'ft.c2.t3': '24-page PDF',
+      'ft.c2.cta': 'See the free preview',
+      'ft.c3.badge': 'Public data · free',
+      'ft.c3.name': 'Global market data briefing',
+      'ft.c3.vis': 'Daily UTC statistics briefing',
+      'ft.c3.desc': 'Public figures such as BTC·ETH prices, Kimchi premium, open interest, funding rate, US 10-year Treasury yield, VIX and the dollar index — collected from public exchanges and public APIs and summarised daily in UTC.',
+      'ft.c3.t1': 'UTC basis',
+      'ft.c3.t2': 'Public numbers only',
+      'ft.c3.t3': 'Updated daily',
+      'ft.c3.cta': 'View the public data briefing',
       'theme.aria.light': 'Switch to dark theme'
     },
     ja: {
@@ -1222,6 +1460,39 @@
       'footer.terms': '利用規約',
       'footer.notice': 'ご利用案内',
       'theme.aria': 'ライトテーマに切り替え',
+      'hero.scroll': 'まず無料体験3つを見る',
+      'ft.eyebrow': 'FREE TRIAL',
+      'ft.title': 'まず無料で試してから判断してください',
+      'ft.sub': 'インストール・会員登録なしで今すぐ確認できる無料体験3つです。気になるものから開いてみてください。',
+      'ft.maincta': '無料体験を始める — AI Hub Helper',
+      'ft.mainnote': 'Android 無料APK · 会員登録・広告・追跡なし',
+      'ft.disclaimer': '※ 市場統計カードは公開数値をまとめた参考資料であり、投資助言・勧誘ではありません。',
+      'ft.c1.badge': '無料アプリ · v3.7.0',
+      'ft.c1.vis': '30〜45秒の利用フロー',
+      'ft.c1.step1': 'プロンプトを一度入力',
+      'ft.c1.step2': '送るAIアプリをチェック',
+      'ft.c1.step3': '1タップで順番に自動入力・送信',
+      'ft.c1.desc': '同じプロンプトを、チェックした複数のAIアプリへ順番に入力・送信するAndroid向けの無料ヘルパーです。アカウント・広告・追跡なしで端末内だけで動作します。',
+      'ft.c1.t1': 'Android 8.0+',
+      'ft.c1.t2': '無料APK',
+      'ft.c1.t3': '会員登録なし',
+      'ft.c1.cta': '無料ガイド・DL',
+      'ft.c2.badge': '資格学習 · 無料お試し',
+      'ft.c2.name': 'Haekgija 資格オーディオブック',
+      'ft.c2.vis': '約90分のオーディオ + 24ページPDF',
+      'ft.c2.desc': '技能士筆記試験の要点を約90分のオーディオブック（MP3 5チャプター）と24ページPDFに整理しました。科目ごとの公開目次と無料の要点3行お試しから確認できます。',
+      'ft.c2.t1': 'ガス・エネルギー管理・空調冷凍機',
+      'ft.c2.t2': 'MP3 5チャプター',
+      'ft.c2.t3': '24ページPDF',
+      'ft.c2.cta': '無料お試しを見る',
+      'ft.c3.badge': '公開データ · 無料',
+      'ft.c3.name': 'グローバル市場 統計ブリーフィング',
+      'ft.c3.vis': 'UTC 毎日の統計ブリーフィング',
+      'ft.c3.desc': 'BTC・ETH価格、キムチプレミアム、未決済建玉、資金調達率、米国10年国債利回り・VIX・ドル指数など、公開取引所・公開APIで確認した数値をUTC基準で毎日まとめます。',
+      'ft.c3.t1': 'UTC基準',
+      'ft.c3.t2': '公開数値のみ',
+      'ft.c3.t3': '毎日更新',
+      'ft.c3.cta': '公開データブリーフィングを見る',
       'theme.aria.light': 'ダークテーマに切り替え'
     }
   };
@@ -1286,6 +1557,14 @@
     });
     document.querySelectorAll('a[data-terms-link]').forEach(function (a) {
       a.setAttribute('href', './terms/index.html?lang=' + lang);
+    });
+    document.querySelectorAll('a[data-funnel]').forEach(function (a) {
+      var base = a.getAttribute('data-base-href');
+      var src = a.getAttribute('data-src');
+      if (!base || !src) return;
+      var q = '?src=' + encodeURIComponent(src);
+      if (a.getAttribute('data-lang-pass') === '1') q += '&lang=' + lang;
+      a.setAttribute('href', base + q);
     });
     applyTheme();
   }

@@ -307,5 +307,21 @@
   apply();
 })();
 </script>
+<script>
+(function () {
+  // SRC 유입 태그 전달 (쿠키·저장 없음): /haekgija/?src=home_card2 → 봇 /start <상품>__home_card2
+  var src = null;
+  try { src = new URLSearchParams(window.location.search).get('src'); } catch (e) {}
+  if (!src || !/^[a-z0-9_]{1,16}$/.test(src)) return;
+  document.querySelectorAll('a[href^="https://t.me/haekgija_stars_bot?start="]').forEach(function (a) {
+    var u;
+    try { u = new URL(a.href); } catch (e) { return; }
+    var p = u.searchParams.get('start') || '';
+    if (p.indexOf('__') === -1) return;
+    u.searchParams.set('start', p.split('__')[0] + '__' + src);
+    a.href = u.toString();
+  });
+})();
+</script>
 </body>
 </html>
