@@ -1,13 +1,13 @@
 {
   "channel": "public",
   "package": "com.aihub.helper",
-  "versionName": "3.7.3",
-  "versionCode": 40,
+  "versionName": "3.7.4",
+  "versionCode": 41,
   "minSdk": 26,
-  "apkUrl": "https://github.com/gmtdanuri24/ai-hub-helper-releases/releases/download/v3.7.3/AIHubHelper-v3.7.3-public-debug.apk",
-  "sha256": "29d51d1d605b028a64f7940d9e7c263ad79ec8b63b3dfdeefb1b14e3cc783669",
+  "apkUrl": "https://github.com/gmtdanuri24/ai-hub-helper-releases/releases/download/v3.7.4/AIHubHelper-v3.7.4-public-debug.apk",
+  "sha256": "98b2c6dfe5840cf36759d368c5267977b5eb45c3adc224d3c5bdfd8ceebc22a9",
   "signingCertSha256": "e5d1c9d39863e73d4b2fea20612687983004300b9a42308929a4005e5508c4ca",
   "certSha256": "e5d1c9d39863e73d4b2fea20612687983004300b9a42308929a4005e5508c4ca",
-  "notes": "무탭 자가 업데이트(Android 12+) · 하드웨어 8종 개별 ON/OFF · 오프라인(0B) 모드 · Android 15(targetSdk 35) 대응. 설치 전 SHA-256과 서명 지문을 앱이 자동 검증합니다.",
-  "publishedAt": "2027-01-02T06:19:45Z"
+  "notes": "버전 정렬 릴리스(3.7.4) — 무탭 자가 업데이트(Android 12+) · 하드웨어 8종 개별 ON/OFF · 오프라인(0B) 모드 · Android 15(targetSdk 35) 대응 유지. 설치 전 SHA-256과 서명 지문을 앱이 자동 검증합니다.",
+  "publishedAt": "2027-01-02T08:31:48Z"
 }
