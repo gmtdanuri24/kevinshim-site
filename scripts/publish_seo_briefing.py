@@ -340,7 +340,7 @@ def footer_html(prefix: str, note: str) -> str:
       <li><a href="{SITE}/rss.xml">RSS</a></li>
     </ul>
     <p class="footer-note">{html.escape(note)}</p>
-    <p class="footer-copy">© 2026 Kevinshim. All rights reserved.</p>
+    <p class="footer-copy">© 2026–2027 Kevinshim. All rights reserved.</p>
   </div>
 </footer>
 {THEME_SCRIPT}

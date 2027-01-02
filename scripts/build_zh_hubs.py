@@ -732,7 +732,7 @@ def render(lang: str, d: dict) -> str:
       <li><a href="{SITE}/rss.xml">RSS</a></li>
     </ul>
     <p class="footer-note">{t["f_note"].format(date=date)}</p>
-    <p class="footer-copy">© 2026 Kevinshim. All rights reserved.</p>
+    <p class="footer-copy">© 2026–2027 Kevinshim. All rights reserved.</p>
   </div>
 </footer>
 {THEME_SCRIPT}
