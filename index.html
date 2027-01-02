@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; media-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="author" content="Kevinshim">
-<meta name="kevinshim-build" content="kevinshim-site v2.9 · 2027-01-02 · 3-tab slim + scroll-snap · i18n 13langs">
+<meta name="kevinshim-build" content="kevinshim-site v2.10 · 2027-01-02 · one-pass slim (AI Hub tiles/QR + Q-Net cert search) · i18n 13langs">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" id="meta-desc" content="Kevinshim 공식 허브 — AI 자문·워크플로 설계, YouTube·Reddit·Telegram 콘텐츠 자동화, Android 앱(AI Hub Helper) 설계·개발.">
 <meta name="theme-color" content="#06060d">
@@ -949,6 +949,178 @@
   @media (prefers-reduced-motion: reduce) {
     .tab-panel { animation: none; }
   }
+
+
+  /* ================= v2.10: opaque header/tabbar · bottom clearance · AI Hub tiles · QR · 핵기자 검색 ================= */
+  html[data-theme="dark"] { --header-bg: rgba(6, 6, 13, .98); }
+  html[data-theme="light"] { --header-bg: rgba(246, 247, 252, .98); }
+  .site-header, .tabbar {
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    backdrop-filter: blur(20px) saturate(160%);
+  }
+  .site-header { background: var(--header-bg); }
+  .tabbar { background: var(--header-bg); }
+
+  /* 브라우저 ^(맨 위로) 버튼이 본문 마지막 줄을 가리지 않도록 하단 여백 확보 */
+  .site-footer { padding-bottom: 116px; }
+
+  /* AI Hub headline: no lonely single-word last line */
+  .ah-title, .ah-line { text-wrap: balance; }
+  #ai-hub { padding-bottom: 8px; }
+  #pro-pack { padding-top: 12px; }
+
+  /* slide cards: big single CTA */
+  .ah-slide-links .ah-slide-cta {
+    width: auto; min-height: 46px; padding: 12px 18px; border-radius: 999px;
+    font-size: .95rem; font-weight: 800; letter-spacing: -.01em; line-height: 1.2;
+  }
+  .ah-slide-links .ah-slide-cta:hover { transform: translateY(-1px); }
+  .ah-slide-links .ah-slide-cta:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  .ah-slide-name { white-space: normal; overflow-wrap: anywhere; }
+
+  /* compact 3-tile row under the slider */
+  .ah-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+  .ah-tile {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    min-height: 74px; padding: 10px 6px; border-radius: 14px;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    font: inherit; text-align: center; text-decoration: none; cursor: pointer;
+    transition: border-color .2s ease, background .2s ease, transform .2s ease;
+  }
+  .ah-tile:hover { border-color: var(--cyan); background: var(--surface); transform: translateY(-1px); }
+  .ah-tile:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  .ah-tile-ico { font-size: 1.25rem; line-height: 1; }
+  .ah-tile-t {
+    font-size: clamp(.7rem, 2.6vw, .86rem); font-weight: 800; letter-spacing: -.01em;
+    line-height: 1.25; word-break: keep-all; overflow-wrap: anywhere;
+  }
+
+  /* QR dialog */
+  .qr-dialog {
+    width: min(92vw, 380px); max-width: 380px; padding: 0; margin: auto;
+    border: 1px solid var(--border-hover); border-radius: 24px;
+    background: var(--bg-soft); color: var(--text); box-shadow: var(--card-shadow);
+  }
+  .qr-dialog::backdrop { background: rgba(0, 0, 0, .64); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+  .qr-inner { position: relative; padding: 22px 20px 20px; text-align: center; }
+  .qr-close {
+    position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
+    font: inherit; font-size: .95rem; font-weight: 800; line-height: 1; cursor: pointer;
+  }
+  .qr-close:hover { color: var(--text); border-color: var(--border-hover); }
+  .qr-close:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  .qr-title { margin: 0 0 12px; font-size: 1.2rem; font-weight: 800; letter-spacing: -.02em; }
+  .qr-code { width: 225px; height: 225px; margin: 0 auto 12px; padding: 10px; background: #fff; border-radius: 18px; }
+  .qr-code svg { width: 100%; height: 100%; display: block; }
+  .qr-scan { margin: 0 0 12px; color: var(--muted); font-size: .86rem; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+  .qr-steps { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; }
+  .qr-steps li {
+    padding: 9px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2);
+    font-size: 1.02rem; font-weight: 800; line-height: 1.35; word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .qr-open { width: 100%; padding: 12px 18px; font-size: .95rem; }
+
+  /* Tab 3 · 핵기자 — Q-Net certification search, more toggle, inline detail */
+  #haekgija { padding-top: 22px; }
+  #haekgija .section-head { margin-bottom: 10px; }
+  #haekgija .hk-title { font-size: clamp(1.24rem, 4.4vw, 1.85rem); text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; }
+  .hk-search { margin-top: 12px; }
+  .hk-search-box {
+    display: flex; align-items: center; gap: 8px; min-height: 50px; padding: 6px 16px;
+    border-radius: 999px; border: 1.5px solid var(--border-hover); background: var(--surface);
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+  .hk-search-box:focus-within { border-color: var(--cyan); box-shadow: 0 0 0 4px var(--cyan-soft); }
+  .hk-search-ico { flex: 0 0 auto; font-size: 1rem; line-height: 1; }
+  .hk-search-input {
+    flex: 1 1 auto; min-width: 0; border: 0; outline: 0; background: transparent;
+    color: var(--text); font: inherit; font-size: 1rem; font-weight: 600; padding: 8px 0;
+  }
+  .hk-search-input::placeholder { color: var(--dim); font-weight: 500; }
+  .hk-search-input::-webkit-search-cancel-button { cursor: pointer; }
+  .hk-group { margin-top: 14px; }
+  .hk-group-label { margin: 0 0 8px; color: var(--dim); font-size: .74rem; font-weight: 800; letter-spacing: .08em; word-break: keep-all; overflow-wrap: anywhere; }
+  .hk-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hk-chip {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; max-width: 100%;
+    padding: 9px 14px; border-radius: 999px; border: 1.5px solid var(--border);
+    background: var(--surface-2); color: var(--text); font: inherit; font-size: .92rem;
+    font-weight: 800; letter-spacing: -.01em; line-height: 1.25; text-align: left; cursor: pointer;
+    transition: border-color .2s ease, background .2s ease, color .2s ease, transform .2s ease;
+  }
+  .hk-chip:hover { border-color: var(--cyan); transform: translateY(-1px); }
+  .hk-chip:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  .hk-chip--ready { border-color: color-mix(in srgb, var(--cyan) 45%, var(--border)); }
+  .hk-chip-name { min-width: 0; overflow-wrap: anywhere; }
+  .hk-chip-price {
+    flex: 0 0 auto; padding: 2px 8px; border-radius: 999px; background: var(--cyan-soft);
+    color: var(--cyan); font-size: .68rem; font-weight: 800; white-space: nowrap;
+  }
+  .hk-chip-tag {
+    flex: 0 0 auto; padding: 2px 8px; border-radius: 999px; border: 1px dashed var(--border-hover);
+    color: var(--dim); font-size: .62rem; font-weight: 800; white-space: nowrap;
+  }
+  .hk-chip.is-on { background: var(--grad); color: var(--btn-text); border-color: transparent; }
+  .hk-chip.is-on .hk-chip-price { background: rgba(10, 6, 22, .18); color: var(--btn-text); }
+  .hk-chip.is-on .hk-chip-tag { border-color: currentColor; color: var(--btn-text); opacity: .9; }
+  .hk-more-row { margin-top: 12px; }
+  .hk-more {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 8px 16px;
+    border-radius: 999px; border: 1px dashed var(--border-hover); background: transparent;
+    color: var(--muted); font: inherit; font-size: .86rem; font-weight: 800; cursor: pointer;
+    transition: border-color .2s ease, color .2s ease, background .2s ease;
+  }
+  .hk-more:hover { border-color: var(--cyan); color: var(--text); background: var(--surface); }
+  .hk-more:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  .hk-more .hk-more-close { display: none; }
+  .hk-more[aria-expanded="true"] .hk-more-open { display: none; }
+  .hk-more[aria-expanded="true"] .hk-more-close { display: inline; }
+  .hk-more-caret { display: inline-block; transition: transform .2s ease; }
+  .hk-more[aria-expanded="true"] .hk-more-caret { transform: rotate(180deg); }
+  .hk-more-wrap { margin-top: 4px; }
+  .hk-more-wrap .hk-group { margin-top: 10px; }
+  .hk-soon-note { margin: 10px 0 0; color: var(--dim); font-size: .78rem; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+  .hk-empty { margin-top: 14px; padding: 16px; border-radius: 18px; border: 1px dashed var(--border-hover); background: var(--surface); text-align: center; }
+  .hk-empty-txt { margin: 0 0 10px; color: var(--muted); font-size: .92rem; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+  .hk-details { margin-top: 0; }
+  .hk-card {
+    margin-top: 14px; padding: 16px; border-radius: 20px;
+    border: 1px solid color-mix(in srgb, var(--cyan) 40%, var(--border)); background: var(--surface);
+    box-shadow: 0 18px 40px -30px rgba(0, 0, 0, .6);
+  }
+  .hk-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .hk-card-head { min-width: 0; }
+  .hk-card-state { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font-size: .66rem; font-weight: 800; letter-spacing: .03em; line-height: 1.4; }
+  .hk-card-state.is-ready { color: var(--cyan); background: var(--cyan-soft); border: 1px solid color-mix(in srgb, var(--cyan) 40%, transparent); }
+  .hk-card-state.is-soon { color: var(--dim); border: 1px dashed var(--border-hover); }
+  .hk-card-name { margin: 6px 0 2px; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.3; overflow-wrap: anywhere; }
+  .hk-card-meta { margin: 0; color: var(--dim); font-size: .8rem; font-weight: 700; }
+  .hk-card-close {
+    flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--muted); font: inherit; font-size: .95rem; font-weight: 800; line-height: 1; cursor: pointer;
+  }
+  .hk-card-close:hover { color: var(--text); border-color: var(--border-hover); }
+  .hk-card-close:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  .hk-card-desc { margin: 12px 0 0; color: var(--muted); font-size: .92rem; line-height: 1.65; word-break: keep-all; overflow-wrap: anywhere; }
+  .hk-howto { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border); }
+  .hk-howto-title { margin: 0 0 4px; color: var(--text); font-size: .82rem; font-weight: 800; letter-spacing: .04em; }
+  .hk-howto-body { margin: 0 0 10px; color: var(--muted); font-size: .86rem; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
+  .hk-card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hk-card-actions .hk-btn { width: auto; min-height: 42px; padding: 10px 16px; font-size: .86rem; border-radius: 999px; }
+  .hk-card-actions .hk-btn:hover { transform: translateY(-1px); }
+  #haekgija .hk-social { margin-top: 22px; padding-top: 16px; border-top: 1px dashed var(--border); }
+
+  @media (min-width: 760px) {
+    .site-footer { padding-bottom: 84px; }
+    .ah-tile { min-height: 86px; }
+    .hk-card { padding: 20px 22px; }
+    .qr-dialog { width: 400px; max-width: 400px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ah-tile, .hk-chip, .hk-more-caret { transition: none; }
+  }
+
 </style>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/kevinshim-site/*"},"eagerness":"moderate"}]}</script>
 </head>
@@ -1080,27 +1252,48 @@
             <h3 class="ah-slide-name">AI Hub Helper</h3>
             <p class="ah-slide-desc" data-i18n="ah.m1">월 0원 독립 코어 · 무탭 자체 업데이트</p>
             <div class="ah-slide-links">
-              <a class="btn btn-ghost" href="https://github.com/gmtdanuri24/ai-hub-helper-releases/releases/latest" target="_blank" rel="noopener noreferrer"><span data-i18n="dl.android.apk">GitHub에서 APK 받기</span></a>
-              <a class="btn btn-ghost" href="./guide/index.html" data-guide-link><span data-i18n="dl.android.guide">사용설명서 보기</span></a>
+              <a class="btn btn-primary ah-slide-cta" href="./guide/index.html?src=home_cta_main" data-funnel data-base-href="./guide/index.html" data-src="home_cta_main" data-lang-pass="1">
+                <span data-i18n="ah.cta.apk">⬇ 무료 받기 (.apk)</span>
+              </a>
             </div>
           </li>
           <li class="ah-slide">
-            <div class="ah-slide-top"><span class="ah-slide-num" aria-hidden="true">02</span></div>
+            <div class="ah-slide-top"><span class="ah-slide-num" aria-hidden="true">02</span><span class="ah-slide-state" data-i18n="ah.coming">준비 중</span></div>
             <h3 class="ah-slide-name">AI Hub Field</h3>
-            <p class="ah-slide-desc" data-i18n="ah.m2">오프라인 현장 문서 · HWP/HWPX 양방향</p>
+            <p class="ah-slide-desc" data-i18n="ah.m2">모든 문서 지원 · HWP · HWPX · PDF · Word · Excel · PPT · TXT · 사진 · HWP↔HWPX 양방향</p>
           </li>
           <li class="ah-slide">
             <div class="ah-slide-top"><span class="ah-slide-num" aria-hidden="true">03</span><span class="ah-slide-state" data-i18n="ah.coming">준비 중</span></div>
             <h3 class="ah-slide-name">AI Hub Screen</h3>
-            <p class="ah-slide-desc" data-i18n="ah.m3">1탭 원격 화면 도우미</p>
+            <p class="ah-slide-desc" data-i18n="ah.m3">원스텝(One-Step) 원격 화면 도우미</p>
           </li>
           <li class="ah-slide">
             <div class="ah-slide-top"><span class="ah-slide-num" aria-hidden="true">04</span><span class="ah-slide-state" data-i18n="ah.coming">준비 중</span></div>
             <h3 class="ah-slide-name">AI Hub Home</h3>
-            <p class="ah-slide-desc" data-i18n="ah.m4">외장 저장소 개인 클라우드</p>
+            <p class="ah-slide-desc" data-i18n="ah.m4">외장 저장소 개인 클라우드 · 구독료 X</p>
+          </li>
+          <li class="ah-slide">
+            <div class="ah-slide-top"><span class="ah-slide-num" aria-hidden="true">05</span><span class="ah-slide-state" data-i18n="ah.coming">준비 중</span></div>
+            <h3 class="ah-slide-name">AI Hub Helper · Chrome / Edge</h3>
+            <p class="ah-slide-desc" data-i18n="ah.m5">Chrome / Edge 확장 · 핵심 4종 무료 · 곧 공개</p>
           </li>
         </ol>
         <div class="hs-dots" data-hs-dots></div>
+      </div>
+
+      <div class="ah-tiles">
+        <button type="button" class="ah-tile" id="qr-open" aria-haspopup="dialog" aria-controls="qr-dialog">
+          <span class="ah-tile-ico" aria-hidden="true">📱</span>
+          <span class="ah-tile-t" data-i18n="ah.tile.guide">사용법 · QR</span>
+        </button>
+        <a class="ah-tile" href="https://t.me/kevinshim_ai_factory" target="_blank" rel="noopener noreferrer">
+          <span class="ah-tile-ico" aria-hidden="true">💬</span>
+          <span class="ah-tile-t" data-i18n="ah.tile.tg">텔레그램</span>
+        </a>
+        <a class="ah-tile" href="https://www.youtube.com/shorts/com3u3t1iBw" target="_blank" rel="noopener noreferrer">
+          <span class="ah-tile-ico" aria-hidden="true">🎬</span>
+          <span class="ah-tile-t" data-i18n="ah.tile.video">15초 영상</span>
+        </a>
       </div>
 
       <div class="ah-philosophy">
@@ -1111,52 +1304,6 @@
           <li class="ah-phil-item"><span class="ah-phil-num" aria-hidden="true">03</span><span data-i18n="ah.phil3">수정은 리눅스처럼 자유롭게</span></li>
         </ul>
         <p class="ah-quote"><span data-i18n="ah.quote">소비자는 이런 세심함에서 찾아오거든.</span></p>
-      </div>
-    </div>
-  </section>
-
-  <section id="download" class="section wrap">
-  <div class="download-guide reveal">
-      <div class="download-head">
-        <p class="eyebrow">APP DOWNLOAD</p>
-        <h3 class="download-title" data-i18n="dl.title">앱 다운로드 안내</h3>
-        <p class="download-sub" data-i18n="dl.sub">Android 앱 AI Hub Helper는 GitHub에서 무료 APK로 바로 내려받을 수 있고, PC 브라우저 확장은 Chrome 웹 스토어 공개를 준비하고 있습니다.</p>
-      </div>
-      <div class="download-grid">
-        <div class="download-card">
-          <span class="download-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
-          </span>
-          <div class="download-body">
-            <p class="download-platform">Android</p>
-            <p class="download-name" data-i18n="dl.android.name">AI Hub Helper · Android APK</p>
-            <p class="download-status" data-i18n="dl.android.status">무료 직배포 (GitHub APK)</p>
-            <p class="download-desc" data-i18n="dl.android.desc">GitHub에서 최신 APK를 무료로 내려받아 바로 설치할 수 있습니다. 새 버전과 업데이트 소식은 Telegram 채널에서 가장 먼저 안내합니다.</p>
-            <div class="download-links">
-              <a class="btn btn-ghost" href="https://github.com/gmtdanuri24/ai-hub-helper-releases/releases/latest" target="_blank" rel="noopener noreferrer"><span data-i18n="dl.android.apk">GitHub에서 APK 받기</span></a>
-              <a class="btn btn-ghost" href="./guide/index.html" data-guide-link><span aria-hidden="true">📖</span><span data-i18n="dl.android.guide">사용설명서 보기</span></a>
-              <a class="btn btn-ghost" href="https://t.me/+9uzPZyR6TO9iY2E1" target="_blank" rel="noopener noreferrer"><span data-i18n="dl.android.tg">Telegram 채널</span></a>
-            </div>
-          </div>
-        </div>
-        <div class="download-card">
-          <span class="download-icon pc" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
-          </span>
-          <div class="download-body">
-            <p class="download-platform">PC</p>
-            <p class="download-name" data-i18n="dl.pc.name">AI Hub Helper · Chrome / Edge 확장</p>
-            <p class="download-status" data-i18n="dl.pc.status">Chrome / Edge 확장 (핵심 4종 무료 · 곧 공개)</p>
-            <p class="download-desc" data-i18n="dl.pc.desc">PC 브라우저용 확장 프로그램으로 곧 공개됩니다. 핵심 4종은 무료로 제공됩니다.</p>
-          </div>
-        </div>
-      </div>
-      <div class="download-action">
-        <a class="btn btn-ghost" href="https://t.me/+9uzPZyR6TO9iY2E1" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-          <span data-i18n="dl.telegram">Telegram 채널 바로가기</span>
-        </a>
-        <span class="download-note" data-i18n="dl.note">출시·업데이트 소식은 공식 Telegram 채널에서 가장 먼저 안내합니다.</span>
       </div>
     </div>
   </section>
@@ -1540,53 +1687,270 @@
   <div class="tab-panel" id="panel-hk" role="tabpanel" aria-labelledby="tab-hk" data-panel="hk" hidden>
   <section id="haekgija" class="section wrap">
     <div class="section-head reveal">
-      <p class="eyebrow">AUDIOBOOK</p>
-      <h2 class="section-title">핵기자 — 기능사 필기 핵심요약 오디오북</h2>
-      <p class="section-sub">가스기능사·에너지관리기능사·공조냉동기계기능사 필기 핵심을 약 90분 오디오북(MP3 5챕터)과 24쪽 PDF로 정리한 학습 참고 자료입니다.</p>
+      <p class="eyebrow">HAEKGIJA · Q-NET</p>
+      <h2 class="section-title hk-title" data-i18n="hk.title">핵기자 — 큐넷 국가기술자격 시험 준비</h2>
+      <p class="section-sub" data-i18n="hk.sub">큐넷(Q-Net) 국가기술자격 시험 준비를 돕는 핵기자 오디오북. 지금 구매 가능한 3종과 확대 예정 종목을 검색해 보세요.</p>
     </div>
-    <div class="notice-card reveal">
-      <ul class="notice-list">
-        <li>가스기능사 · 에너지관리기능사 · 공조냉동기계기능사 3종 — 각 MP3 5챕터(약 90분) + 24쪽 PDF, 350 Stars(약 ₩11,000) 고정.</li>
-        <li>종목별 공개 목차와 무료 핵심 개념 3줄, Telegram @haekgija_stars_bot 구매 방법을 안내합니다.</li>
-      </ul>
-      <p class="notice-contact">
-        <span>안내</span>
-        <a href="./haekgija/index.html">핵기자 오디오북 안내 페이지 →</a>
-        <a href="./haekgija/gas/index.html">가스기능사</a>
-        <a href="./haekgija/energy/index.html">에너지관리기능사</a>
-        <a href="./haekgija/hvac/index.html">공조냉동기계기능사</a>
-      </p>
-      <div class="hk-social" role="group" aria-label="핵기자 공식 채널">
-        <span class="hk-social-label">핵기자 공식 채널</span>
-        <a class="hk-link yt" href="https://www.youtube.com/@haekgija" target="_blank" rel="noopener noreferrer" aria-label="핵기자 YouTube @haekgija" title="YouTube · @haekgija"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span>YouTube @haekgija</span></a>
-        <a class="hk-link tg" href="https://t.me/haekgija" target="_blank" rel="noopener noreferrer" aria-label="핵기자 Telegram 채널 @haekgija" title="Telegram · @haekgija"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><span>Telegram @haekgija</span></a>
-        <a class="hk-link tg" href="https://t.me/haekgija_stars_bot" target="_blank" rel="noopener noreferrer" aria-label="핵기자 판매 봇 @haekgija_stars_bot" title="Telegram bot · @haekgija_stars_bot"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><span>@haekgija_stars_bot</span></a>
+
+    <div class="hk-search" role="search">
+      <label class="hk-search-box" for="hk-search">
+        <span class="hk-search-ico" aria-hidden="true">🔍</span>
+        <input id="hk-search" class="hk-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="자격증 이름으로 검색 (예: 가스기능사)" data-i18n-placeholder="hk.search.ph" data-i18n-aria="hk.search.label" aria-label="자격증 검색">
+      </label>
+    </div>
+
+    <div class="hk-group" id="hk-group-ready">
+      <p class="hk-group-label" data-i18n="hk.group.ready">지금 구매 가능</p>
+      <div class="hk-chips" id="hk-chips-ready">
+        <button type="button" class="hk-chip hk-chip--ready" data-cert="gas" data-kw="가스기능사 gas 가스" aria-expanded="false" aria-controls="hk-card-gas">
+          <span class="hk-chip-name">가스기능사</span><span class="hk-chip-price">350 Stars</span>
+        </button>
+        <button type="button" class="hk-chip hk-chip--ready" data-cert="energy" data-kw="에너지관리기능사 energy 에너지 관리" aria-expanded="false" aria-controls="hk-card-energy">
+          <span class="hk-chip-name">에너지관리기능사</span><span class="hk-chip-price">350 Stars</span>
+        </button>
+        <button type="button" class="hk-chip hk-chip--ready" data-cert="hvac" data-kw="공조냉동기계기능사 hvac 공조 냉동 기계" aria-expanded="false" aria-controls="hk-card-hvac">
+          <span class="hk-chip-name">공조냉동기계기능사</span><span class="hk-chip-price">350 Stars</span>
+        </button>
       </div>
     </div>
-  
-    <div class="hk-trial">
-      <article class="trial-card reveal" data-trial="home_card2">
-        <div class="trial-visual">
-          <span class="trial-badge" data-i18n="ft.c2.badge">자격증 학습 · 무료 맛보기</span>
-          <span class="trial-visual-name">핵기자</span>
-          <span class="trial-visual-sub" data-i18n="ft.c2.vis">약 90분 오디오북 + 24쪽 PDF</span>
+
+    <div class="hk-more-row">
+      <button type="button" class="hk-more" id="hk-more" aria-expanded="false" aria-controls="hk-more-wrap">
+        <span class="hk-more-txt hk-more-open" data-i18n="hk.more">더 보기</span>
+        <span class="hk-more-txt hk-more-close" data-i18n="hk.less">접기</span>
+        <span class="hk-more-caret" aria-hidden="true">▾</span>
+      </button>
+    </div>
+
+    <div class="hk-more-wrap" id="hk-more-wrap" hidden>
+      <div class="hk-group" id="hk-group-soon">
+        <p class="hk-group-label" data-i18n="hk.group.soon">확대 예정 · 준비 중 · 수요 요청</p>
+        <div class="hk-chips" id="hk-chips-soon">
+        <button type="button" class="hk-chip hk-chip--soon" data-cert="electric" data-kw="전기기능사 electric 전기 electrical" aria-expanded="false" aria-controls="hk-card-electric">
+          <span class="hk-chip-name">전기기능사</span><span class="hk-chip-tag" data-i18n="hk.soon.tag">준비 중 · 수요 요청</span>
+        </button>
+        <button type="button" class="hk-chip hk-chip--soon" data-cert="hazmat" data-kw="위험물기능사 hazardous 위험물 chemical" aria-expanded="false" aria-controls="hk-card-hazmat">
+          <span class="hk-chip-name">위험물기능사</span><span class="hk-chip-tag" data-i18n="hk.soon.tag">준비 중 · 수요 요청</span>
+        </button>
+        <button type="button" class="hk-chip hk-chip--soon" data-cert="safety" data-kw="산업안전기사 industrial safety 산업안전 안전관리" aria-expanded="false" aria-controls="hk-card-safety">
+          <span class="hk-chip-name">산업안전기사</span><span class="hk-chip-tag" data-i18n="hk.soon.tag">준비 중 · 수요 요청</span>
+        </button>
+        <button type="button" class="hk-chip hk-chip--soon" data-cert="fire" data-kw="소방설비기사 fire 소방 설비 소방설비" aria-expanded="false" aria-controls="hk-card-fire">
+          <span class="hk-chip-name">소방설비기사</span><span class="hk-chip-tag" data-i18n="hk.soon.tag">준비 중 · 수요 요청</span>
+        </button>
+        <button type="button" class="hk-chip hk-chip--soon" data-cert="it" data-kw="정보처리기능사 information IT 정보처리 컴퓨터" aria-expanded="false" aria-controls="hk-card-it">
+          <span class="hk-chip-name">정보처리기능사</span><span class="hk-chip-tag" data-i18n="hk.soon.tag">준비 중 · 수요 요청</span>
+        </button>
+        <button type="button" class="hk-chip hk-chip--soon" data-cert="forklift" data-kw="지게차운전기능사 forklift 지게차 운전" aria-expanded="false" aria-controls="hk-card-forklift">
+          <span class="hk-chip-name">지게차운전기능사</span><span class="hk-chip-tag" data-i18n="hk.soon.tag">준비 중 · 수요 요청</span>
+        </button>
+        <button type="button" class="hk-chip hk-chip--soon" data-cert="cook" data-kw="한식조리기능사 cooking 한식 조리 요리" aria-expanded="false" aria-controls="hk-card-cook">
+          <span class="hk-chip-name">한식조리기능사</span><span class="hk-chip-tag" data-i18n="hk.soon.tag">준비 중 · 수요 요청</span>
+        </button>
         </div>
-        <div class="trial-body">
-          <h3 class="trial-name" data-i18n="ft.c2.name">핵기자 자격증 오디오북</h3>
-          <p class="trial-desc" data-i18n="ft.c2.desc">기능사 필기 핵심을 약 90분 오디오북(MP3 5챕터)과 24쪽 PDF로 정리했습니다. 종목별 공개 목차와 무료 핵심 개념 3줄 맛보기로 먼저 확인하세요.</p>
-          <ul class="trial-tags">
-            <li data-i18n="ft.c2.t1">가스 · 에너지관리 · 공조냉동기계</li>
-            <li data-i18n="ft.c2.t2">MP3 5챕터</li>
-            <li data-i18n="ft.c2.t3">24쪽 PDF</li>
-          </ul>
-          <div class="trial-foot">
-            <a class="trial-cta" href="./haekgija/?src=home_card2" data-funnel data-base-href="./haekgija/" data-src="home_card2">
-              <span data-i18n="ft.c2.cta">무료 맛보기 보기</span><span class="trial-arrow" aria-hidden="true">→</span>
-            </a>
-            <span class="trial-wm" aria-hidden="true">Kevinshim</span>
-          </div>
-        </div>
-      </article>
+      </div>
+      <p class="hk-soon-note" data-i18n="hk.soon.note">※ 확대 예정 종목은 아직 판매하지 않습니다. 수요 요청이 많은 종목부터 순서대로 제작합니다.</p>
+    </div>
+
+    <div class="hk-empty" id="hk-empty" hidden>
+      <p class="hk-empty-txt" data-i18n="hk.empty">검색 결과가 없습니다. 원하는 자격증을 수요 요청해 주세요.</p>
+      <div class="hk-card-actions">
+        <a class="btn btn-primary hk-btn" href="https://t.me/haekgija_stars_bot" target="_blank" rel="noopener noreferrer"><span data-i18n="hk.request">수요 요청하기</span></a>
+        <a class="btn btn-ghost hk-btn" href="https://t.me/haekgija" target="_blank" rel="noopener noreferrer"><span>Telegram @haekgija</span></a>
+      </div>
+    </div>
+
+    <div class="hk-details" id="hk-details" aria-live="polite">
+<article class="hk-card" id="hk-card-gas" data-cert="gas" hidden>
+  <div class="hk-card-top">
+    <div class="hk-card-head">
+      <span class="hk-card-state is-ready" data-i18n="hk.state.ready">판매 중 · 350 Stars</span>
+      <h3 class="hk-card-name">가스기능사</h3>
+      <p class="hk-card-meta" data-i18n="hk.meta.gas">89분 · MP3 5챕터 · 24쪽 PDF</p>
+    </div>
+    <button type="button" class="hk-card-close" data-hk-close aria-label="닫기" data-i18n-aria="qr.close">✕</button>
+  </div>
+  <p class="hk-card-desc" data-i18n="hk.c.gas.desc">가스 일반·연소·폭발, 고압가스 안전관리법 2026 개정, LPG·도시가스, 수소법·가스설비·계측·방폭, 핵심 숫자·공식 총복습 — 약 89분 MP3 5챕터 + 24쪽 PDF.</p>
+  <div class="hk-howto">
+    <p class="hk-howto-title" data-i18n="hk.howto">구매 방법</p>
+    <p class="hk-howto-body" data-i18n="hk.howto.body">Telegram @haekgija_stars_bot 에서 350 Stars로 결제하면 MP3 5챕터와 24쪽 PDF를 바로 받습니다.</p>
+    <div class="hk-card-actions">
+      <a class="btn btn-primary hk-btn" href="https://t.me/haekgija_stars_bot?start=gas-v2-90m__home_cert_gas" target="_blank" rel="noopener noreferrer"><span data-i18n="hk.buy">350 Stars로 구매하기</span><span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost hk-btn" href="./haekgija/?src=home_cert_gas"><span data-i18n="hk.guide">핵기자 안내 페이지</span><span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</article>
+<article class="hk-card" id="hk-card-energy" data-cert="energy" hidden>
+  <div class="hk-card-top">
+    <div class="hk-card-head">
+      <span class="hk-card-state is-ready" data-i18n="hk.state.ready">판매 중 · 350 Stars</span>
+      <h3 class="hk-card-name">에너지관리기능사</h3>
+      <p class="hk-card-meta" data-i18n="hk.meta.energy">90분 · MP3 5챕터 · 24쪽 PDF</p>
+    </div>
+    <button type="button" class="hk-card-close" data-hk-close aria-label="닫기" data-i18n-aria="qr.close">✕</button>
+  </div>
+  <p class="hk-card-desc" data-i18n="hk.c.energy.desc">보일러 설비 운영, 부대설비·안전장치, 연료·연소·통풍·난방설비, 열효율·제어·배관·운전·수질·안전, 에너지 관계법규 총복습 — 약 90분 MP3 5챕터 + 24쪽 PDF.</p>
+  <div class="hk-howto">
+    <p class="hk-howto-title" data-i18n="hk.howto">구매 방법</p>
+    <p class="hk-howto-body" data-i18n="hk.howto.body">Telegram @haekgija_stars_bot 에서 350 Stars로 결제하면 MP3 5챕터와 24쪽 PDF를 바로 받습니다.</p>
+    <div class="hk-card-actions">
+      <a class="btn btn-primary hk-btn" href="https://t.me/haekgija_stars_bot?start=energy-v2-90m__home_cert_energy" target="_blank" rel="noopener noreferrer"><span data-i18n="hk.buy">350 Stars로 구매하기</span><span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost hk-btn" href="./haekgija/?src=home_cert_energy"><span data-i18n="hk.guide">핵기자 안내 페이지</span><span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</article>
+<article class="hk-card" id="hk-card-hvac" data-cert="hvac" hidden>
+  <div class="hk-card-top">
+    <div class="hk-card-head">
+      <span class="hk-card-state is-ready" data-i18n="hk.state.ready">판매 중 · 350 Stars</span>
+      <h3 class="hk-card-name">공조냉동기계기능사</h3>
+      <p class="hk-card-meta" data-i18n="hk.meta.hvac">91분 · MP3 5챕터 · 24쪽 PDF</p>
+    </div>
+    <button type="button" class="hk-card-close" data-hk-close aria-label="닫기" data-i18n-aria="qr.close">✕</button>
+  </div>
+  <p class="hk-card-desc" data-i18n="hk.c.hvac.desc">냉동기계, 공기조화·보일러설비·배관, 유지보수 안전관리·법규, 제어설비와 전기, 핵심 숫자·법령 총복습 — 약 91분 MP3 5챕터 + 24쪽 PDF.</p>
+  <div class="hk-howto">
+    <p class="hk-howto-title" data-i18n="hk.howto">구매 방법</p>
+    <p class="hk-howto-body" data-i18n="hk.howto.body">Telegram @haekgija_stars_bot 에서 350 Stars로 결제하면 MP3 5챕터와 24쪽 PDF를 바로 받습니다.</p>
+    <div class="hk-card-actions">
+      <a class="btn btn-primary hk-btn" href="https://t.me/haekgija_stars_bot?start=hvac-v2-90m__home_cert_hvac" target="_blank" rel="noopener noreferrer"><span data-i18n="hk.buy">350 Stars로 구매하기</span><span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost hk-btn" href="./haekgija/?src=home_cert_hvac"><span data-i18n="hk.guide">핵기자 안내 페이지</span><span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</article>
+<article class="hk-card" id="hk-card-electric" data-cert="electric" hidden>
+  <div class="hk-card-top">
+    <div class="hk-card-head">
+      <span class="hk-card-state is-soon" data-i18n="hk.soon.tag">준비 중 · 수요 요청</span>
+      <h3 class="hk-card-name">전기기능사</h3>
+    </div>
+    <button type="button" class="hk-card-close" data-hk-close aria-label="닫기" data-i18n-aria="qr.close">✕</button>
+  </div>
+  <p class="hk-card-desc" data-i18n="hk.soon.desc">큐넷 국가기술자격 시험 준비 오디오북을 준비 중입니다. 수요 요청이 많으면 다음 제작 순서로 올라갑니다.</p>
+  <div class="hk-howto">
+    <p class="hk-howto-title" data-i18n="hk.howto.soon">수요 요청 방법</p>
+    <p class="hk-howto-body" data-i18n="hk.soon.howto">아직 판매 중이 아닙니다. Telegram @haekgija_stars_bot 또는 @haekgija 채널로 이 자격증을 요청해 주세요.</p>
+    <div class="hk-card-actions">
+      <a class="btn btn-primary hk-btn" href="https://t.me/haekgija_stars_bot" target="_blank" rel="noopener noreferrer"><span data-i18n="hk.request">수요 요청하기</span><span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost hk-btn" href="https://t.me/haekgija" target="_blank" rel="noopener noreferrer"><span>Telegram @haekgija</span></a>
+    </div>
+  </div>
+</article>
+<article class="hk-card" id="hk-card-hazmat" data-cert="hazmat" hidden>
+  <div class="hk-card-top">
+    <div class="hk-card-head">
+      <span class="hk-card-state is-soon" data-i18n="hk.soon.tag">준비 중 · 수요 요청</span>
+      <h3 class="hk-card-name">위험물기능사</h3>
+    </div>
+    <button type="button" class="hk-card-close" data-hk-close aria-label="닫기" data-i18n-aria="qr.close">✕</button>
+  </div>
+  <p class="hk-card-desc" data-i18n="hk.soon.desc">큐넷 국가기술자격 시험 준비 오디오북을 준비 중입니다. 수요 요청이 많으면 다음 제작 순서로 올라갑니다.</p>
+  <div class="hk-howto">
+    <p class="hk-howto-title" data-i18n="hk.howto.soon">수요 요청 방법</p>
+    <p class="hk-howto-body" data-i18n="hk.soon.howto">아직 판매 중이 아닙니다. Telegram @haekgija_stars_bot 또는 @haekgija 채널로 이 자격증을 요청해 주세요.</p>
+    <div class="hk-card-actions">
+      <a class="btn btn-primary hk-btn" href="https://t.me/haekgija_stars_bot" target="_blank" rel="noopener noreferrer"><span data-i18n="hk.request">수요 요청하기</span><span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost hk-btn" href="https://t.me/haekgija" target="_blank" rel="noopener noreferrer"><span>Telegram @haekgija</span></a>
+    </div>
+  </div>
+</article>
+<article class="hk-card" id="hk-card-safety" data-cert="safety" hidden>
+  <div class="hk-card-top">
+    <div class="hk-card-head">
+      <span class="hk-card-state is-soon" data-i18n="hk.soon.tag">준비 중 · 수요 요청</span>
+      <h3 class="hk-card-name">산업안전기사</h3>
+    </div>
+    <button type="button" class="hk-card-close" data-hk-close aria-label="닫기" data-i18n-aria="qr.close">✕</button>
+  </div>
+  <p class="hk-card-desc" data-i18n="hk.soon.desc">큐넷 국가기술자격 시험 준비 오디오북을 준비 중입니다. 수요 요청이 많으면 다음 제작 순서로 올라갑니다.</p>
+  <div class="hk-howto">
+    <p class="hk-howto-title" data-i18n="hk.howto.soon">수요 요청 방법</p>
+    <p class="hk-howto-body" data-i18n="hk.soon.howto">아직 판매 중이 아닙니다. Telegram @haekgija_stars_bot 또는 @haekgija 채널로 이 자격증을 요청해 주세요.</p>
+    <div class="hk-card-actions">
+      <a class="btn btn-primary hk-btn" href="https://t.me/haekgija_stars_bot" target="_blank" rel="noopener noreferrer"><span data-i18n="hk.request">수요 요청하기</span><span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost hk-btn" href="https://t.me/haekgija" target="_blank" rel="noopener noreferrer"><span>Telegram @haekgija</span></a>
+    </div>
+  </div>
+</article>
+<article class="hk-card" id="hk-card-fire" data-cert="fire" hidden>
+  <div class="hk-card-top">
+    <div class="hk-card-head">
+      <span class="hk-card-state is-soon" data-i18n="hk.soon.tag">준비 중 · 수요 요청</span>
+      <h3 class="hk-card-name">소방설비기사</h3>
+    </div>
+    <button type="button" class="hk-card-close" data-hk-close aria-label="닫기" data-i18n-aria="qr.close">✕</button>
+  </div>
+  <p class="hk-card-desc" data-i18n="hk.soon.desc">큐넷 국가기술자격 시험 준비 오디오북을 준비 중입니다. 수요 요청이 많으면 다음 제작 순서로 올라갑니다.</p>
+  <div class="hk-howto">
+    <p class="hk-howto-title" data-i18n="hk.howto.soon">수요 요청 방법</p>
+    <p class="hk-howto-body" data-i18n="hk.soon.howto">아직 판매 중이 아닙니다. Telegram @haekgija_stars_bot 또는 @haekgija 채널로 이 자격증을 요청해 주세요.</p>
+    <div class="hk-card-actions">
+      <a class="btn btn-primary hk-btn" href="https://t.me/haekgija_stars_bot" target="_blank" rel="noopener noreferrer"><span data-i18n="hk.request">수요 요청하기</span><span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost hk-btn" href="https://t.me/haekgija" target="_blank" rel="noopener noreferrer"><span>Telegram @haekgija</span></a>
+    </div>
+  </div>
+</article>
+<article class="hk-card" id="hk-card-it" data-cert="it" hidden>
+  <div class="hk-card-top">
+    <div class="hk-card-head">
+      <span class="hk-card-state is-soon" data-i18n="hk.soon.tag">준비 중 · 수요 요청</span>
+      <h3 class="hk-card-name">정보처리기능사</h3>
+    </div>
+    <button type="button" class="hk-card-close" data-hk-close aria-label="닫기" data-i18n-aria="qr.close">✕</button>
+  </div>
+  <p class="hk-card-desc" data-i18n="hk.soon.desc">큐넷 국가기술자격 시험 준비 오디오북을 준비 중입니다. 수요 요청이 많으면 다음 제작 순서로 올라갑니다.</p>
+  <div class="hk-howto">
+    <p class="hk-howto-title" data-i18n="hk.howto.soon">수요 요청 방법</p>
+    <p class="hk-howto-body" data-i18n="hk.soon.howto">아직 판매 중이 아닙니다. Telegram @haekgija_stars_bot 또는 @haekgija 채널로 이 자격증을 요청해 주세요.</p>
+    <div class="hk-card-actions">
+      <a class="btn btn-primary hk-btn" href="https://t.me/haekgija_stars_bot" target="_blank" rel="noopener noreferrer"><span data-i18n="hk.request">수요 요청하기</span><span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost hk-btn" href="https://t.me/haekgija" target="_blank" rel="noopener noreferrer"><span>Telegram @haekgija</span></a>
+    </div>
+  </div>
+</article>
+<article class="hk-card" id="hk-card-forklift" data-cert="forklift" hidden>
+  <div class="hk-card-top">
+    <div class="hk-card-head">
+      <span class="hk-card-state is-soon" data-i18n="hk.soon.tag">준비 중 · 수요 요청</span>
+      <h3 class="hk-card-name">지게차운전기능사</h3>
+    </div>
+    <button type="button" class="hk-card-close" data-hk-close aria-label="닫기" data-i18n-aria="qr.close">✕</button>
+  </div>
+  <p class="hk-card-desc" data-i18n="hk.soon.desc">큐넷 국가기술자격 시험 준비 오디오북을 준비 중입니다. 수요 요청이 많으면 다음 제작 순서로 올라갑니다.</p>
+  <div class="hk-howto">
+    <p class="hk-howto-title" data-i18n="hk.howto.soon">수요 요청 방법</p>
+    <p class="hk-howto-body" data-i18n="hk.soon.howto">아직 판매 중이 아닙니다. Telegram @haekgija_stars_bot 또는 @haekgija 채널로 이 자격증을 요청해 주세요.</p>
+    <div class="hk-card-actions">
+      <a class="btn btn-primary hk-btn" href="https://t.me/haekgija_stars_bot" target="_blank" rel="noopener noreferrer"><span data-i18n="hk.request">수요 요청하기</span><span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost hk-btn" href="https://t.me/haekgija" target="_blank" rel="noopener noreferrer"><span>Telegram @haekgija</span></a>
+    </div>
+  </div>
+</article>
+<article class="hk-card" id="hk-card-cook" data-cert="cook" hidden>
+  <div class="hk-card-top">
+    <div class="hk-card-head">
+      <span class="hk-card-state is-soon" data-i18n="hk.soon.tag">준비 중 · 수요 요청</span>
+      <h3 class="hk-card-name">한식조리기능사</h3>
+    </div>
+    <button type="button" class="hk-card-close" data-hk-close aria-label="닫기" data-i18n-aria="qr.close">✕</button>
+  </div>
+  <p class="hk-card-desc" data-i18n="hk.soon.desc">큐넷 국가기술자격 시험 준비 오디오북을 준비 중입니다. 수요 요청이 많으면 다음 제작 순서로 올라갑니다.</p>
+  <div class="hk-howto">
+    <p class="hk-howto-title" data-i18n="hk.howto.soon">수요 요청 방법</p>
+    <p class="hk-howto-body" data-i18n="hk.soon.howto">아직 판매 중이 아닙니다. Telegram @haekgija_stars_bot 또는 @haekgija 채널로 이 자격증을 요청해 주세요.</p>
+    <div class="hk-card-actions">
+      <a class="btn btn-primary hk-btn" href="https://t.me/haekgija_stars_bot" target="_blank" rel="noopener noreferrer"><span data-i18n="hk.request">수요 요청하기</span><span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost hk-btn" href="https://t.me/haekgija" target="_blank" rel="noopener noreferrer"><span>Telegram @haekgija</span></a>
+    </div>
+  </div>
+</article>
+    </div>
+
+    <div class="hk-social" role="group" aria-label="핵기자 공식 채널">
+      <span class="hk-social-label" data-i18n="hk.channels">핵기자 공식 채널</span>
+      <a class="hk-link yt" href="https://www.youtube.com/@haekgija" target="_blank" rel="noopener noreferrer" aria-label="핵기자 YouTube @haekgija" title="YouTube · @haekgija"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span>YouTube @haekgija</span></a>
+      <a class="hk-link tg" href="https://t.me/haekgija" target="_blank" rel="noopener noreferrer" aria-label="핵기자 Telegram 채널 @haekgija" title="Telegram · @haekgija"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><span>Telegram @haekgija</span></a>
+      <a class="hk-link tg" href="https://t.me/haekgija_stars_bot" target="_blank" rel="noopener noreferrer" aria-label="핵기자 판매 봇 @haekgija_stars_bot" title="Telegram bot · @haekgija_stars_bot"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><span>@haekgija_stars_bot</span></a>
     </div>
   </section>
   </div>
@@ -1627,6 +1991,25 @@
   </div>
 </footer>
 
+<dialog class="qr-dialog" id="qr-dialog" aria-labelledby="qr-title">
+  <div class="qr-inner">
+    <button type="button" class="qr-close" id="qr-close" aria-label="닫기" data-i18n-aria="qr.close">✕</button>
+    <h3 class="qr-title" id="qr-title" data-i18n="ah.tile.guide">사용법 · QR</h3>
+    <div class="qr-code" role="img" aria-label="사용설명서 QR 코드" data-i18n-aria="qr.label">
+      <svg viewBox="0 0 41 41" width="100%" height="100%" shape-rendering="crispEdges" aria-hidden="true" focusable="false" width="41" height="41" class="segno"><path class="qrline" stroke="#0a0616" d="M4 4.5h7m1 0h2m1 0h1m2 0h1m1 0h1m1 0h1m3 0h1m3 0h7m-33 1h1m5 0h1m3 0h1m2 0h2m1 0h3m1 0h3m1 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m3 0h1m2 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h3m2 0h3m1 0h1m2 0h2m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m3 0h3m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h2m1 0h1m1 0h2m1 0h1m4 0h2m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-24 1h1m1 0h1m2 0h1m3 0h1m5 0h1m-25 1h1m1 0h1m3 0h2m2 0h1m4 0h2m2 0h2m2 0h2m2 0h1m2 0h1m1 0h1m-33 1h2m5 0h2m1 0h1m1 0h1m2 0h2m1 0h3m1 0h3m1 0h1m2 0h1m2 0h1m-33 1h2m2 0h1m1 0h1m1 0h2m3 0h3m1 0h4m2 0h2m4 0h2m1 0h1m-31 1h1m2 0h1m1 0h2m2 0h2m1 0h1m3 0h3m1 0h1m1 0h2m1 0h3m2 0h1m-32 1h3m1 0h2m2 0h2m1 0h3m1 0h3m1 0h1m2 0h5m4 0h1m-33 1h1m1 0h1m6 0h6m1 0h1m1 0h1m3 0h3m1 0h2m2 0h3m-33 1h1m4 0h3m2 0h1m3 0h1m1 0h2m1 0h1m1 0h1m1 0h2m3 0h1m1 0h1m1 0h1m-33 1h1m1 0h3m2 0h2m1 0h1m1 0h1m1 0h3m2 0h2m1 0h1m1 0h3m1 0h2m-29 1h1m2 0h1m1 0h1m2 0h6m1 0h1m3 0h1m2 0h2m1 0h2m1 0h1m1 0h1m-32 1h2m5 0h1m3 0h1m1 0h1m1 0h3m1 0h1m2 0h3m1 0h1m2 0h1m1 0h2m-28 1h2m1 0h1m1 0h1m4 0h2m2 0h3m1 0h2m2 0h1m1 0h2m1 0h1m-30 1h1m1 0h1m2 0h2m2 0h2m1 0h3m2 0h1m1 0h1m1 0h2m2 0h2m1 0h1m-31 1h2m2 0h3m3 0h2m4 0h1m1 0h2m2 0h1m2 0h2m4 0h1m-30 1h2m2 0h2m4 0h1m3 0h1m1 0h1m3 0h5m1 0h2m1 0h1m-33 1h3m3 0h1m2 0h3m1 0h1m1 0h1m1 0h3m2 0h2m2 0h4m2 0h1m-30 1h2m2 0h1m1 0h1m3 0h1m6 0h1m4 0h2m1 0h2m1 0h2m-33 1h2m1 0h2m1 0h2m1 0h4m1 0h3m2 0h1m4 0h5m2 0h2m-25 1h1m1 0h1m2 0h3m2 0h2m1 0h1m1 0h2m3 0h1m3 0h1m-33 1h7m1 0h3m1 0h1m2 0h8m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h1m1 0h2m2 0h1m2 0h2m2 0h3m3 0h2m1 0h2m-33 1h1m1 0h3m1 0h1m3 0h2m1 0h1m1 0h6m2 0h6m2 0h1m-32 1h1m1 0h3m1 0h1m3 0h1m5 0h1m1 0h4m1 0h1m1 0h1m1 0h2m2 0h2m-33 1h1m1 0h3m1 0h1m1 0h3m1 0h2m2 0h2m1 0h4m2 0h1m1 0h2m2 0h2m-33 1h1m5 0h1m2 0h1m4 0h3m1 0h1m1 0h1m1 0h1m1 0h1m2 0h3m-30 1h7m1 0h4m1 0h2m1 0h1m2 0h1m2 0h1m1 0h1m2 0h3m2 0h1"/></svg>
+    </div>
+    <p class="qr-scan" data-i18n="qr.scan">휴대폰 카메라로 QR을 비추면 사용설명서가 바로 열립니다.</p>
+    <ol class="qr-steps">
+      <li data-i18n="qr.step1">① APK 무료 설치</li>
+      <li data-i18n="qr.step2">② 앱 실행</li>
+      <li data-i18n="qr.step3">③ QR/링크로 바로 확장</li>
+    </ol>
+    <a class="btn btn-primary qr-open" href="./guide/index.html?src=home_qr" data-funnel data-base-href="./guide/index.html" data-src="home_qr" data-lang-pass="1">
+      <span data-i18n="qr.open">사용설명서 열기</span><span aria-hidden="true">→</span>
+    </a>
+  </div>
+</dialog>
+
 <script>
 (function () {
   'use strict';
@@ -1635,7 +2018,7 @@
   var LANG_KEY = 'kevinshim-lang';
   var THEME_KEY = 'kevinshim-theme';
 
-  var I18N = {
+    var I18N = {
     "ko": {
       "meta.title": "Kevinshim — AI 자문 · 홍보 자동화 · 앱 설계",
       "meta.desc": "Kevinshim 공식 허브 — AI 자문·워크플로 설계, YouTube·Reddit·Telegram 콘텐츠 자동화, Android 앱(AI Hub Helper) 설계·개발.",
@@ -1777,9 +2160,9 @@
       "ah.line1": "매달 앱마다 구독하지 말고,",
       "ah.line2": "무료 본체 하나에 필요한 기능만 꽂아 쓰세요.",
       "ah.m1": "월 0원 독립 코어 · 무탭 자체 업데이트",
-      "ah.m2": "오프라인 현장 문서 · HWP/HWPX 양방향",
-      "ah.m3": "1탭 원격 화면 도우미",
-      "ah.m4": "외장 저장소 개인 클라우드",
+      "ah.m2": "모든 문서 지원 · HWP · HWPX · PDF · Word · Excel · PPT · TXT · 사진 · HWP↔HWPX 양방향",
+      "ah.m3": "원스텝(One-Step) 원격 화면 도우미",
+      "ah.m4": "외장 저장소 개인 클라우드 · 구독료 X",
       "ah.coming": "준비 중",
       "ah.phil.label": "3대 설계 철학",
       "ah.phil1": "겉은 아이폰처럼 심플하게",
@@ -1797,7 +2180,46 @@
       "bf.title": "공개 데이터 일지",
       "bf.sub": "공개 거래소·공개 API에서 확인한 수치를 UTC 기준으로 매일 정리한 시장 데이터 일지입니다.",
       "bf.cta": "시장 데이터 일지 보기",
-      "notice.summary": "법적 고지·이용 안내 펼쳐 보기"
+      "notice.summary": "법적 고지·이용 안내 펼쳐 보기",
+      "ah.cta.apk": "⬇ 무료 받기 (.apk)",
+      "ah.m5": "Chrome / Edge 확장 · 핵심 4종 무료 · 곧 공개",
+      "ah.tile.guide": "사용법 · QR",
+      "ah.tile.tg": "텔레그램",
+      "ah.tile.video": "15초 영상",
+      "qr.scan": "휴대폰 카메라로 QR을 비추면 사용설명서가 바로 열립니다.",
+      "qr.step1": "① APK 무료 설치",
+      "qr.step2": "② 앱 실행",
+      "qr.step3": "③ QR/링크로 바로 확장",
+      "qr.open": "사용설명서 열기",
+      "qr.close": "닫기",
+      "qr.label": "사용설명서 QR 코드",
+      "hk.title": "핵기자 — 큐넷 국가기술자격 시험 준비",
+      "hk.sub": "큐넷(Q-Net) 국가기술자격 시험 준비를 돕는 핵기자 오디오북. 지금 구매 가능한 3종과 확대 예정 종목을 검색해 보세요.",
+      "hk.search.label": "자격증 검색",
+      "hk.search.ph": "자격증 이름으로 검색 (예: 가스기능사)",
+      "hk.group.ready": "지금 구매 가능",
+      "hk.group.soon": "확대 예정 · 준비 중 · 수요 요청",
+      "hk.soon.tag": "준비 중 · 수요 요청",
+      "hk.more": "더 보기",
+      "hk.less": "접기",
+      "hk.soon.note": "※ 확대 예정 종목은 아직 판매하지 않습니다. 수요 요청이 많은 종목부터 순서대로 제작합니다.",
+      "hk.empty": "검색 결과가 없습니다. 원하는 자격증을 수요 요청해 주세요.",
+      "hk.request": "수요 요청하기",
+      "hk.howto": "구매 방법",
+      "hk.howto.body": "Telegram @haekgija_stars_bot 에서 350 Stars로 결제하면 MP3 5챕터와 24쪽 PDF를 바로 받습니다.",
+      "hk.buy": "350 Stars로 구매하기",
+      "hk.guide": "핵기자 안내 페이지",
+      "hk.state.ready": "판매 중 · 350 Stars",
+      "hk.soon.desc": "큐넷 국가기술자격 시험 준비 오디오북을 준비 중입니다. 수요 요청이 많으면 다음 제작 순서로 올라갑니다.",
+      "hk.howto.soon": "수요 요청 방법",
+      "hk.soon.howto": "아직 판매 중이 아닙니다. Telegram @haekgija_stars_bot 또는 @haekgija 채널로 이 자격증을 요청해 주세요.",
+      "hk.channels": "핵기자 공식 채널",
+      "hk.meta.gas": "89분 · MP3 5챕터 · 24쪽 PDF",
+      "hk.meta.energy": "90분 · MP3 5챕터 · 24쪽 PDF",
+      "hk.meta.hvac": "91분 · MP3 5챕터 · 24쪽 PDF",
+      "hk.c.gas.desc": "가스 일반·연소·폭발, 고압가스 안전관리법 2026 개정, LPG·도시가스, 수소법·가스설비·계측·방폭, 핵심 숫자·공식 총복습 — 약 89분 MP3 5챕터 + 24쪽 PDF.",
+      "hk.c.energy.desc": "보일러 설비 운영, 부대설비·안전장치, 연료·연소·통풍·난방설비, 열효율·제어·배관·운전·수질·안전, 에너지 관계법규 총복습 — 약 90분 MP3 5챕터 + 24쪽 PDF.",
+      "hk.c.hvac.desc": "냉동기계, 공기조화·보일러설비·배관, 유지보수 안전관리·법규, 제어설비와 전기, 핵심 숫자·법령 총복습 — 약 91분 MP3 5챕터 + 24쪽 PDF."
     },
     "en": {
       "meta.title": "Kevinshim — AI Advisory, Content Automation & App Engineering",
@@ -1940,9 +2362,9 @@
       "ah.line1": "Stop paying per app every month.",
       "ah.line2": "Install one $0 core hub, then snap on only what you need.",
       "ah.m1": "$0/mo standalone core · tap-free self-update",
-      "ah.m2": "Offline field documents · two-way HWP/HWPX",
-      "ah.m3": "One-tap remote screen helper",
-      "ah.m4": "Personal cloud on external storage",
+      "ah.m2": "All document formats · HWP · HWPX · PDF · Word · Excel · PPT · TXT · photos · two-way HWP↔HWPX",
+      "ah.m3": "One-Step remote screen helper",
+      "ah.m4": "Personal cloud on external storage · subscription X",
       "ah.coming": "Coming soon",
       "ah.phil.label": "Three design principles",
       "ah.phil1": "Simple like iPhone.",
@@ -1960,7 +2382,46 @@
       "bf.title": "Public Data Journal",
       "bf.sub": "A daily market data journal of figures verified from public exchanges and public APIs — compiled in UTC.",
       "bf.cta": "View the data journal",
-      "notice.summary": "Show legal notice & terms"
+      "notice.summary": "Show legal notice & terms",
+      "ah.cta.apk": "⬇ Download free (.apk)",
+      "ah.m5": "Chrome / Edge extension · 4 core tools free · coming soon",
+      "ah.tile.guide": "How to use · QR",
+      "ah.tile.tg": "Telegram",
+      "ah.tile.video": "15-sec video",
+      "qr.scan": "Point your phone camera at the QR code to open the user guide.",
+      "qr.step1": "① Install the free APK",
+      "qr.step2": "② Open the app",
+      "qr.step3": "③ Expand instantly via QR/link",
+      "qr.open": "Open the user guide",
+      "qr.close": "Close",
+      "qr.label": "User guide QR code",
+      "hk.title": "Haekgija — Q-Net National Technical Qualification Exam Prep",
+      "hk.sub": "Haekgija audiobooks for Q-Net national technical qualification exams. Search the 3 available titles and the upcoming ones.",
+      "hk.search.label": "Search certifications",
+      "hk.search.ph": "Search certifications (e.g. 가스기능사)",
+      "hk.group.ready": "Available now",
+      "hk.group.soon": "Planned · In preparation · Demand requests",
+      "hk.soon.tag": "Coming soon · Demand request",
+      "hk.more": "Show more",
+      "hk.less": "Show less",
+      "hk.soon.note": "※ Planned certifications are not on sale yet. Titles with the most demand requests are produced first.",
+      "hk.empty": "No results. Send us a demand request for the certification you want.",
+      "hk.request": "Request it",
+      "hk.howto": "How to buy",
+      "hk.howto.body": "Pay 350 Stars in Telegram @haekgija_stars_bot and receive the 5 MP3 chapters and 24-page PDF right away.",
+      "hk.buy": "Buy for 350 Stars",
+      "hk.guide": "Haekgija guide page",
+      "hk.state.ready": "On sale · 350 Stars",
+      "hk.soon.desc": "A Q-Net national technical qualification exam prep audiobook is in preparation. Certifications with the most demand requests move up the production queue.",
+      "hk.howto.soon": "How to request",
+      "hk.soon.howto": "This certification is not on sale yet. Request it via Telegram @haekgija_stars_bot or the @haekgija channel.",
+      "hk.channels": "Official Haekgija channels",
+      "hk.meta.gas": "89 min · 5 MP3 chapters · 24-page PDF",
+      "hk.meta.energy": "90 min · 5 MP3 chapters · 24-page PDF",
+      "hk.meta.hvac": "91 min · 5 MP3 chapters · 24-page PDF",
+      "hk.c.gas.desc": "Gas fundamentals, combustion and explosion; the 2026 High-Pressure Gas Safety Act revision; LPG and city gas; hydrogen law, gas equipment, instrumentation and explosion-proofing; key numbers and formulas — 89 min, 5 MP3 chapters + 24-page PDF.",
+      "hk.c.energy.desc": "Boiler operation; auxiliary equipment and safety devices; fuel, combustion, draft and heating; thermal efficiency, control, piping, operation, water quality and safety; energy regulations — 90 min, 5 MP3 chapters + 24-page PDF.",
+      "hk.c.hvac.desc": "Refrigeration machines; air conditioning, boiler equipment and piping; maintenance, safety management and regulations; control equipment and electricity; key numbers and laws — 91 min, 5 MP3 chapters + 24-page PDF."
     },
     "ja": {
       "meta.title": "Kevinshim — AIアドバイザリー・コンテンツ自動化・アプリ設計",
@@ -2103,9 +2564,9 @@
       "ah.line1": "毎月アプリごとに課金するのはやめて、",
       "ah.line2": "無料の本体ひとつに、必要な機能だけ差し込んで使ってください。",
       "ah.m1": "月0円の独立コア · タップ不要の自動更新",
-      "ah.m2": "オフライン現場文書 · HWP/HWPX 双方向",
-      "ah.m3": "ワンタップ遠隔画面アシスタント",
-      "ah.m4": "外部ストレージのパーソナルクラウド",
+      "ah.m2": "すべての文書に対応 · HWP · HWPX · PDF · Word · Excel · PPT · TXT · 写真 · HWP↔HWPX 双方向",
+      "ah.m3": "ワンステップ（One-Step）リモート画面ヘルパー",
+      "ah.m4": "外付けストレージのパーソナルクラウド · サブスク料金 X",
       "ah.coming": "準備中",
       "ah.phil.label": "3つの設計思想",
       "ah.phil1": "外見はiPhoneのようにシンプルに",
@@ -2123,7 +2584,46 @@
       "bf.title": "公開データ日誌",
       "bf.sub": "公開取引所・公開APIで確認した数値をUTC基準で毎日まとめた市場データ日誌です。",
       "bf.cta": "市場データ日誌を見る",
-      "notice.summary": "法的通知・ご利用案内を開く"
+      "notice.summary": "法的通知・ご利用案内を開く",
+      "ah.cta.apk": "⬇ 無料で入手 (.apk)",
+      "ah.m5": "Chrome / Edge 拡張 · 中核4機能 無料 · 近日公開",
+      "ah.tile.guide": "使い方 · QR",
+      "ah.tile.tg": "Telegram",
+      "ah.tile.video": "15秒動画",
+      "qr.scan": "スマートフォンのカメラでQRを読み取ると、使い方ガイドがすぐに開きます。",
+      "qr.step1": "① APKを無料インストール",
+      "qr.step2": "② アプリを起動",
+      "qr.step3": "③ QR／リンクですぐ拡張",
+      "qr.open": "使い方ガイドを開く",
+      "qr.close": "閉じる",
+      "qr.label": "使い方ガイドのQRコード",
+      "hk.title": "Haekgija — Q-Net 国家技術資格試験対策",
+      "hk.sub": "Q-Net 国家技術資格試験の対策を助ける Haekgija オーディオブック。販売中の3種と拡大予定の科目を検索できます。",
+      "hk.search.label": "資格検索",
+      "hk.search.ph": "資格名で検索（例：가스기능사）",
+      "hk.group.ready": "販売中",
+      "hk.group.soon": "拡大予定 · 準備中 · リクエスト受付",
+      "hk.soon.tag": "準備中 · リクエスト受付",
+      "hk.more": "もっと見る",
+      "hk.less": "閉じる",
+      "hk.soon.note": "※ 拡大予定の科目はまだ販売していません。リクエストの多い科目から順に制作します。",
+      "hk.empty": "検索結果がありません。ご希望の資格をリクエストしてください。",
+      "hk.request": "リクエストする",
+      "hk.howto": "購入方法",
+      "hk.howto.body": "Telegram @haekgija_stars_bot で 350 Stars を支払うと、MP3 5チャプターと24ページPDFがすぐに届きます。",
+      "hk.buy": "350 Stars で購入",
+      "hk.guide": "Haekgija 案内ページ",
+      "hk.state.ready": "販売中 · 350 Stars",
+      "hk.soon.desc": "Q-Net 国家技術資格試験対策のオーディオブックを準備中です。リクエストが多い資格から制作順が上がります。",
+      "hk.howto.soon": "リクエスト方法",
+      "hk.soon.howto": "まだ販売中ではありません。Telegram @haekgija_stars_bot または @haekgija チャンネルでご希望をお知らせください。",
+      "hk.channels": "Haekgija 公式チャンネル",
+      "hk.meta.gas": "89分 · MP3 5チャプター · 24ページPDF",
+      "hk.meta.energy": "90分 · MP3 5チャプター · 24ページPDF",
+      "hk.meta.hvac": "91分 · MP3 5チャプター · 24ページPDF",
+      "hk.c.gas.desc": "ガスの一般・燃焼・爆発、高圧ガス保安法 2026 年改正、LPG・都市ガス、水素法・ガス設備・計測・防爆、重要数値・公式の総復習 — 約89分 MP3 5チャプター + 24ページPDF。",
+      "hk.c.energy.desc": "ボイラー設備の運転、付帯設備・安全装置、燃料・燃焼・通風・暖房設備、熱効率・制御・配管・運転・水質・安全、エネルギー関係法規の総復習 — 約90分 MP3 5チャプター + 24ページPDF。",
+      "hk.c.hvac.desc": "冷凍機械、空気調和・ボイラー設備・配管、保守安全管理・法規、制御設備と電気、重要数値・法令の総復習 — 約91分 MP3 5チャプター + 24ページPDF。"
     },
     "zh-hant": {
       "meta.title": "Kevinshim — AI 顧問 · 內容自動化 · 應用設計",
@@ -2266,9 +2766,9 @@
       "ah.line1": "別再每個 App 都按月訂閱，",
       "ah.line2": "只要一個免費本體，需要什麼功能再插上用。",
       "ah.m1": "月費 0 元的獨立核心 · 免點擊自動更新",
-      "ah.m2": "離線現場文件 · HWP/HWPX 雙向轉換",
-      "ah.m3": "一鍵遠端畫面助手",
-      "ah.m4": "外接儲存個人雲端",
+      "ah.m2": "支援所有文件 · HWP · HWPX · PDF · Word · Excel · PPT · TXT · 照片 · HWP↔HWPX 雙向",
+      "ah.m3": "一步（One-Step）遠端畫面小幫手",
+      "ah.m4": "外接儲存的個人雲端 · 訂閱費 X",
       "ah.coming": "準備中",
       "ah.phil.label": "三大設計哲學",
       "ah.phil1": "外觀像 iPhone 一樣簡潔",
@@ -2286,7 +2786,46 @@
       "bf.title": "公開資料日誌",
       "bf.sub": "每日以 UTC 為基準整理公開交易所與公開 API 數值的市場資料日誌。",
       "bf.cta": "查看市場資料日誌",
-      "notice.summary": "展開法律聲明與使用說明"
+      "notice.summary": "展開法律聲明與使用說明",
+      "ah.cta.apk": "⬇ 免費下載 (.apk)",
+      "ah.m5": "Chrome / Edge 擴充功能 · 核心 4 項免費 · 即將推出",
+      "ah.tile.guide": "使用方式 · QR",
+      "ah.tile.tg": "Telegram",
+      "ah.tile.video": "15 秒影片",
+      "qr.scan": "用手機相機掃描 QR，即可立即開啟使用說明。",
+      "qr.step1": "① 免費安裝 APK",
+      "qr.step2": "② 開啟 App",
+      "qr.step3": "③ 用 QR／連結立即擴充",
+      "qr.open": "開啟使用說明",
+      "qr.close": "關閉",
+      "qr.label": "使用說明 QR 碼",
+      "hk.title": "Haekgija — Q-Net 國家技術資格考試準備",
+      "hk.sub": "協助準備 Q-Net 國家技術資格考試的 Haekgija 有聲書。可搜尋現正販售的 3 種與預計擴充的科目。",
+      "hk.search.label": "搜尋證照",
+      "hk.search.ph": "以證照名稱搜尋（例：가스기능사）",
+      "hk.group.ready": "現正販售",
+      "hk.group.soon": "預計擴充 · 準備中 · 需求許願",
+      "hk.soon.tag": "準備中 · 需求許願",
+      "hk.more": "顯示更多",
+      "hk.less": "收合",
+      "hk.soon.note": "※ 預計擴充的科目尚未販售。會從需求最多的科目開始依序製作。",
+      "hk.empty": "沒有搜尋結果。歡迎許願您想要的證照。",
+      "hk.request": "提出需求",
+      "hk.howto": "購買方式",
+      "hk.howto.body": "在 Telegram @haekgija_stars_bot 以 350 Stars 付款後，即可立即收到 MP3 5 章節與 24 頁 PDF。",
+      "hk.buy": "以 350 Stars 購買",
+      "hk.guide": "Haekgija 說明頁面",
+      "hk.state.ready": "販售中 · 350 Stars",
+      "hk.soon.desc": "Q-Net 國家技術資格考試準備有聲書正在準備中。需求越多，製作順序越前面。",
+      "hk.howto.soon": "需求許願方式",
+      "hk.soon.howto": "尚未開賣。請透過 Telegram @haekgija_stars_bot 或 @haekgija 頻道提出需求。",
+      "hk.channels": "Haekgija 官方頻道",
+      "hk.meta.gas": "89 分鐘 · MP3 5 章節 · 24 頁 PDF",
+      "hk.meta.energy": "90 分鐘 · MP3 5 章節 · 24 頁 PDF",
+      "hk.meta.hvac": "91 分鐘 · MP3 5 章節 · 24 頁 PDF",
+      "hk.c.gas.desc": "氣體一般・燃燒・爆炸、高壓氣體安全管理法 2026 修訂、LPG・都市瓦斯、氫能法・氣體設備・計測・防爆、核心數字與公式總複習 — 約 89 分鐘 MP3 5 章節 + 24 頁 PDF。",
+      "hk.c.energy.desc": "鍋爐設備操作、附屬設備・安全裝置、燃料・燃燒・通風・暖房設備、熱效率・控制・配管・運轉・水質・安全、能源相關法規總複習 — 約 90 分鐘 MP3 5 章節 + 24 頁 PDF。",
+      "hk.c.hvac.desc": "冷凍機械、空氣調節・鍋爐設備・配管、維護安全管理・法規、控制設備與電氣、核心數字・法令總複習 — 約 91 分鐘 MP3 5 章節 + 24 頁 PDF。"
     },
     "zh-hans": {
       "meta.title": "Kevinshim — AI 顾问 · 内容自动化 · 应用设计",
@@ -2429,9 +2968,9 @@
       "ah.line1": "别再每个 App 都按月订阅，",
       "ah.line2": "只要一个免费本体，需要什么功能再插上用。",
       "ah.m1": "月费 0 元的独立核心 · 免点击自动更新",
-      "ah.m2": "离线现场文档 · HWP/HWPX 双向转换",
-      "ah.m3": "一键远程画面助手",
-      "ah.m4": "外接存储个人云盘",
+      "ah.m2": "支持所有文档 · HWP · HWPX · PDF · Word · Excel · PPT · TXT · 照片 · HWP↔HWPX 双向",
+      "ah.m3": "一步（One-Step）远程屏幕助手",
+      "ah.m4": "外接存储的个人云 · 订阅费 X",
       "ah.coming": "准备中",
       "ah.phil.label": "三大设计理念",
       "ah.phil1": "外观像 iPhone 一样简洁",
@@ -2449,7 +2988,46 @@
       "bf.title": "公开数据日志",
       "bf.sub": "每日以 UTC 为基准整理公开交易所与公开 API 数值的市场数据日志。",
       "bf.cta": "查看市场数据日志",
-      "notice.summary": "展开法律声明与使用说明"
+      "notice.summary": "展开法律声明与使用说明",
+      "ah.cta.apk": "⬇ 免费下载 (.apk)",
+      "ah.m5": "Chrome / Edge 扩展 · 核心 4 项免费 · 即将推出",
+      "ah.tile.guide": "使用方法 · QR",
+      "ah.tile.tg": "Telegram",
+      "ah.tile.video": "15 秒视频",
+      "qr.scan": "用手机相机扫描 QR，即可立即打开使用说明。",
+      "qr.step1": "① 免费安装 APK",
+      "qr.step2": "② 打开 App",
+      "qr.step3": "③ 用 QR／链接立即扩展",
+      "qr.open": "打开使用说明",
+      "qr.close": "关闭",
+      "qr.label": "使用说明 QR 码",
+      "hk.title": "Haekgija — Q-Net 国家技术资格考试准备",
+      "hk.sub": "帮助准备 Q-Net 国家技术资格考试的有声书。可搜索在售的 3 种和计划扩展的科目。",
+      "hk.search.label": "搜索证书",
+      "hk.search.ph": "按证书名称搜索（例：가스기능사）",
+      "hk.group.ready": "在售中",
+      "hk.group.soon": "计划扩展 · 准备中 · 需求征集",
+      "hk.soon.tag": "准备中 · 需求征集",
+      "hk.more": "查看更多",
+      "hk.less": "收起",
+      "hk.soon.note": "※ 计划扩展的科目尚未销售。将按需求从多到少依次制作。",
+      "hk.empty": "没有搜索结果。欢迎提交您想要的证书需求。",
+      "hk.request": "提交需求",
+      "hk.howto": "购买方法",
+      "hk.howto.body": "在 Telegram @haekgija_stars_bot 用 350 Stars 付款后，即可立即收到 MP3 5 章节与 24 页 PDF。",
+      "hk.buy": "用 350 Stars 购买",
+      "hk.guide": "Haekgija 说明页面",
+      "hk.state.ready": "在售中 · 350 Stars",
+      "hk.soon.desc": "Q-Net 国家技术资格考试准备有声书正在准备中。需求越多，制作顺序越靠前。",
+      "hk.howto.soon": "需求提交方式",
+      "hk.soon.howto": "尚未开卖。请通过 Telegram @haekgija_stars_bot 或 @haekgija 频道提交需求。",
+      "hk.channels": "Haekgija 官方频道",
+      "hk.meta.gas": "89 分钟 · MP3 5 章节 · 24 页 PDF",
+      "hk.meta.energy": "90 分钟 · MP3 5 章节 · 24 页 PDF",
+      "hk.meta.hvac": "91 分钟 · MP3 5 章节 · 24 页 PDF",
+      "hk.c.gas.desc": "气体一般・燃烧・爆炸、高压气体安全管理法 2026 修订、LPG・城市燃气、氢能法・气体设备・计量・防爆、核心数字与公式总复习 — 约 89 分钟 MP3 5 章节 + 24 页 PDF。",
+      "hk.c.energy.desc": "锅炉设备操作、附属设备・安全装置、燃料・燃烧・通风・供暖设备、热效率・控制・管道・运行・水质・安全、能源相关法规总复习 — 约 90 分钟 MP3 5 章节 + 24 页 PDF。",
+      "hk.c.hvac.desc": "制冷机械、空气调节・锅炉设备・管道、维护安全管理・法规、控制设备与电气、核心数字・法令总复习 — 约 91 分钟 MP3 5 章节 + 24 页 PDF。"
     },
     "es": {
       "meta.title": "Kevinshim — Consultoría de IA · Automatización de contenidos · Diseño de apps",
@@ -2592,9 +3170,9 @@
       "ah.line1": "Deja de pagar una suscripción por cada app.",
       "ah.line2": "Instala un núcleo gratuito y añade solo lo que necesites.",
       "ah.m1": "Núcleo independiente a $0/mes · actualización automática sin toques",
-      "ah.m2": "Documentos de campo sin conexión · HWP/HWPX en ambos sentidos",
-      "ah.m3": "Asistente remoto de pantalla con un toque",
-      "ah.m4": "Nube personal en almacenamiento externo",
+      "ah.m2": "Todos los documentos · HWP · HWPX · PDF · Word · Excel · PPT · TXT · fotos · HWP↔HWPX bidireccional",
+      "ah.m3": "Asistente de pantalla remota One-Step",
+      "ah.m4": "Nube personal en almacenamiento externo · suscripción X",
       "ah.coming": "Próximamente",
       "ah.phil.label": "Tres principios de diseño",
       "ah.phil1": "Simple como iPhone.",
@@ -2612,7 +3190,46 @@
       "bf.title": "Diario de datos públicos",
       "bf.sub": "Un diario diario de datos de mercado con cifras verificadas en bolsas y API públicas, elaborado en UTC.",
       "bf.cta": "Ver el diario de datos",
-      "notice.summary": "Mostrar aviso legal y condiciones"
+      "notice.summary": "Mostrar aviso legal y condiciones",
+      "ah.cta.apk": "⬇ Descargar gratis (.apk)",
+      "ah.m5": "Extensión de Chrome / Edge · 4 funciones clave gratis · próximamente",
+      "ah.tile.guide": "Cómo usar · QR",
+      "ah.tile.tg": "Telegram",
+      "ah.tile.video": "Video de 15 s",
+      "qr.scan": "Apunta la cámara del móvil al QR para abrir la guía de uso.",
+      "qr.step1": "① Instala el APK gratis",
+      "qr.step2": "② Abre la app",
+      "qr.step3": "③ Amplía al instante con QR o enlace",
+      "qr.open": "Abrir la guía de uso",
+      "qr.close": "Cerrar",
+      "qr.label": "Código QR de la guía de uso",
+      "hk.title": "Haekgija — Preparación para exámenes nacionales Q-Net",
+      "hk.sub": "Audiolibros Haekgija para exámenes de cualificación técnica Q-Net. Busca los 3 títulos disponibles y los próximos.",
+      "hk.search.label": "Buscar certificaciones",
+      "hk.search.ph": "Buscar certificaciones (ej. 가스기능사)",
+      "hk.group.ready": "Disponible ahora",
+      "hk.group.soon": "Próximamente · En preparación · Peticiones",
+      "hk.soon.tag": "Próximamente · Petición",
+      "hk.more": "Ver más",
+      "hk.less": "Ver menos",
+      "hk.soon.note": "※ Las certificaciones previstas aún no están a la venta. Se producen primero las que reciben más peticiones.",
+      "hk.empty": "Sin resultados. Envíanos una petición para la certificación que buscas.",
+      "hk.request": "Solicitarlo",
+      "hk.howto": "Cómo comprar",
+      "hk.howto.body": "Paga 350 Stars en Telegram @haekgija_stars_bot y recibe al instante los 5 capítulos MP3 y el PDF de 24 páginas.",
+      "hk.buy": "Comprar por 350 Stars",
+      "hk.guide": "Página de Haekgija",
+      "hk.state.ready": "A la venta · 350 Stars",
+      "hk.soon.desc": "Estamos preparando un audiolibro para el examen Q-Net. Las certificaciones con más peticiones suben en la cola de producción.",
+      "hk.howto.soon": "Cómo solicitarlo",
+      "hk.soon.howto": "Aún no está a la venta. Solicítala por Telegram @haekgija_stars_bot o el canal @haekgija.",
+      "hk.channels": "Canales oficiales de Haekgija",
+      "hk.meta.gas": "89 min · 5 capítulos MP3 · PDF 24 págs.",
+      "hk.meta.energy": "90 min · 5 capítulos MP3 · PDF 24 págs.",
+      "hk.meta.hvac": "91 min · 5 capítulos MP3 · PDF 24 págs.",
+      "hk.c.gas.desc": "Fundamentos del gas, combustión y explosión; reforma 2026 de la ley de gas a alta presión; GLP y gas urbano; ley de hidrógeno, equipos, instrumentación y antiexplosión; números y fórmulas clave — 89 min, 5 capítulos MP3 + PDF de 24 páginas.",
+      "hk.c.energy.desc": "Operación de calderas; equipos auxiliares y dispositivos de seguridad; combustible, combustión, tiro y calefacción; eficiencia térmica, control, tuberías, operación, calidad del agua y seguridad; normativa energética — 90 min, 5 capítulos MP3 + PDF de 24 páginas.",
+      "hk.c.hvac.desc": "Máquinas de refrigeración; climatización, calderas y tuberías; mantenimiento, seguridad y normativa; equipos de control y electricidad; números y leyes clave — 91 min, 5 capítulos MP3 + PDF de 24 páginas."
     },
     "pt": {
       "meta.title": "Kevinshim — Consultoria de IA · Automação de conteúdo · Design de apps",
@@ -2755,9 +3372,9 @@
       "ah.line1": "Pare de pagar assinatura por cada app.",
       "ah.line2": "Instale um núcleo gratuito e encaixe só o que você precisa.",
       "ah.m1": "Núcleo independente a $0/mês · atualização automática sem toques",
-      "ah.m2": "Documentos de campo offline · HWP/HWPX nos dois sentidos",
-      "ah.m3": "Assistente remoto de tela com um toque",
-      "ah.m4": "Nuvem pessoal em armazenamento externo",
+      "ah.m2": "Todos os documentos · HWP · HWPX · PDF · Word · Excel · PPT · TXT · fotos · HWP↔HWPX bidirecional",
+      "ah.m3": "Assistente de tela remota One-Step",
+      "ah.m4": "Nuvem pessoal em armazenamento externo · assinatura X",
       "ah.coming": "Em breve",
       "ah.phil.label": "Três princípios de design",
       "ah.phil1": "Simples como iPhone.",
@@ -2775,7 +3392,46 @@
       "bf.title": "Diário de dados públicos",
       "bf.sub": "Um diário diário de dados de mercado com números verificados em bolsas e APIs públicas, compilado em UTC.",
       "bf.cta": "Ver o diário de dados",
-      "notice.summary": "Mostrar avisos legais e termos"
+      "notice.summary": "Mostrar avisos legais e termos",
+      "ah.cta.apk": "⬇ Baixar grátis (.apk)",
+      "ah.m5": "Extensão Chrome / Edge · 4 ferramentas principais grátis · em breve",
+      "ah.tile.guide": "Como usar · QR",
+      "ah.tile.tg": "Telegram",
+      "ah.tile.video": "Vídeo de 15 s",
+      "qr.scan": "Aponte a câmera do celular para o QR e abra o guia de uso.",
+      "qr.step1": "① Instale o APK grátis",
+      "qr.step2": "② Abra o app",
+      "qr.step3": "③ Expanda na hora por QR ou link",
+      "qr.open": "Abrir o guia de uso",
+      "qr.close": "Fechar",
+      "qr.label": "Código QR do guia de uso",
+      "hk.title": "Haekgija — Preparação para exames nacionais Q-Net",
+      "hk.sub": "Audiolivros Haekgija para exames de qualificação técnica Q-Net. Pesquise os 3 títulos disponíveis e os próximos.",
+      "hk.search.label": "Buscar certificações",
+      "hk.search.ph": "Buscar certificações (ex.: 가스기능사)",
+      "hk.group.ready": "Disponível agora",
+      "hk.group.soon": "Em breve · Em preparação · Pedidos",
+      "hk.soon.tag": "Em breve · Pedido",
+      "hk.more": "Ver mais",
+      "hk.less": "Ver menos",
+      "hk.soon.note": "※ As certificações previstas ainda não estão à venda. Produzimos primeiro as que recebem mais pedidos.",
+      "hk.empty": "Nenhum resultado. Envie um pedido para a certificação que deseja.",
+      "hk.request": "Pedir agora",
+      "hk.howto": "Como comprar",
+      "hk.howto.body": "Pague 350 Stars no Telegram @haekgija_stars_bot e receba na hora os 5 capítulos em MP3 e o PDF de 24 páginas.",
+      "hk.buy": "Comprar por 350 Stars",
+      "hk.guide": "Página do Haekgija",
+      "hk.state.ready": "À venda · 350 Stars",
+      "hk.soon.desc": "Estamos preparando um audiolivro para o exame Q-Net. As certificações com mais pedidos sobem na fila de produção.",
+      "hk.howto.soon": "Como pedir",
+      "hk.soon.howto": "Ainda não está à venda. Peça pelo Telegram @haekgija_stars_bot ou pelo canal @haekgija.",
+      "hk.channels": "Canais oficiais da Haekgija",
+      "hk.meta.gas": "89 min · 5 capítulos MP3 · PDF 24 págs.",
+      "hk.meta.energy": "90 min · 5 capítulos MP3 · PDF 24 págs.",
+      "hk.meta.hvac": "91 min · 5 capítulos MP3 · PDF 24 págs.",
+      "hk.c.gas.desc": "Fundamentos do gás, combustão e explosão; revisão 2026 da lei de gás de alta pressão; GLP e gás urbano; lei do hidrogênio, equipamentos, instrumentação e antiexplosão; números e fórmulas-chave — 89 min, 5 capítulos MP3 + PDF de 24 páginas.",
+      "hk.c.energy.desc": "Operação de caldeiras; equipamentos auxiliares e dispositivos de segurança; combustível, combustão, tiragem e aquecimento; eficiência térmica, controle, tubulações, operação, qualidade da água e segurança; normas de energia — 90 min, 5 capítulos MP3 + PDF de 24 páginas.",
+      "hk.c.hvac.desc": "Máquinas de refrigeração; ar-condicionado, caldeiras e tubulações; manutenção, segurança e normas; equipamentos de controle e eletricidade; números e leis-chave — 91 min, 5 capítulos MP3 + PDF de 24 páginas."
     },
     "id": {
       "meta.title": "Kevinshim — Konsultan AI · Otomasi Konten · Desain Aplikasi",
@@ -2918,9 +3574,9 @@
       "ah.line1": "Berhenti berlangganan tiap aplikasi setiap bulan.",
       "ah.line2": "Pasang satu inti gratis, lalu tambahkan hanya yang Anda butuhkan.",
       "ah.m1": "Inti mandiri $0/bulan · pembaruan otomatis tanpa ketuk",
-      "ah.m2": "Dokumen lapangan offline · HWP/HWPX dua arah",
-      "ah.m3": "Asisten layar jarak jauh sekali ketuk",
-      "ah.m4": "Cloud pribadi di penyimpanan eksternal",
+      "ah.m2": "Semua dokumen · HWP · HWPX · PDF · Word · Excel · PPT · TXT · foto · HWP↔HWPX dua arah",
+      "ah.m3": "Asisten layar jarak jauh One-Step",
+      "ah.m4": "Cloud pribadi di penyimpanan eksternal · biaya langganan X",
       "ah.coming": "Segera hadir",
       "ah.phil.label": "Tiga prinsip desain",
       "ah.phil1": "Sederhana seperti iPhone.",
@@ -2938,7 +3594,46 @@
       "bf.title": "Jurnal Data Publik",
       "bf.sub": "Jurnal data pasar harian dari angka yang diverifikasi di bursa publik dan API publik, disusun dalam UTC.",
       "bf.cta": "Lihat jurnal data",
-      "notice.summary": "Tampilkan pemberitahuan hukum & ketentuan"
+      "notice.summary": "Tampilkan pemberitahuan hukum & ketentuan",
+      "ah.cta.apk": "⬇ Unduh gratis (.apk)",
+      "ah.m5": "Ekstensi Chrome / Edge · 4 alat inti gratis · segera hadir",
+      "ah.tile.guide": "Cara pakai · QR",
+      "ah.tile.tg": "Telegram",
+      "ah.tile.video": "Video 15 detik",
+      "qr.scan": "Arahkan kamera ponsel ke QR untuk membuka panduan penggunaan.",
+      "qr.step1": "① Pasang APK gratis",
+      "qr.step2": "② Buka aplikasinya",
+      "qr.step3": "③ Perluas langsung lewat QR/tautan",
+      "qr.open": "Buka panduan penggunaan",
+      "qr.close": "Tutup",
+      "qr.label": "Kode QR panduan penggunaan",
+      "hk.title": "Haekgija — Persiapan Ujian Kualifikasi Teknis Nasional Q-Net",
+      "hk.sub": "Audiobook Haekgija untuk ujian kualifikasi teknis nasional Q-Net. Cari 3 judul tersedia dan yang akan datang.",
+      "hk.search.label": "Cari sertifikasi",
+      "hk.search.ph": "Cari sertifikasi (mis. 가스기능사)",
+      "hk.group.ready": "Tersedia sekarang",
+      "hk.group.soon": "Segera hadir · Dalam persiapan · Permintaan",
+      "hk.soon.tag": "Segera · Permintaan",
+      "hk.more": "Lihat lainnya",
+      "hk.less": "Tutup",
+      "hk.soon.note": "※ Sertifikasi yang direncanakan belum dijual. Yang paling banyak diminta diproduksi lebih dulu.",
+      "hk.empty": "Tidak ada hasil. Kirim permintaan untuk sertifikasi yang Anda inginkan.",
+      "hk.request": "Ajukan permintaan",
+      "hk.howto": "Cara membeli",
+      "hk.howto.body": "Bayar 350 Stars di Telegram @haekgija_stars_bot dan langsung terima 5 bab MP3 serta PDF 24 halaman.",
+      "hk.buy": "Beli dengan 350 Stars",
+      "hk.guide": "Halaman panduan Haekgija",
+      "hk.state.ready": "Dijual · 350 Stars",
+      "hk.soon.desc": "Audiobook persiapan ujian kualifikasi teknis Q-Net sedang disiapkan. Sertifikasi dengan permintaan terbanyak naik ke urutan produksi berikutnya.",
+      "hk.howto.soon": "Cara mengajukan permintaan",
+      "hk.soon.howto": "Belum dijual. Ajukan permintaan melalui Telegram @haekgija_stars_bot atau kanal @haekgija.",
+      "hk.channels": "Kanal resmi Haekgija",
+      "hk.meta.gas": "89 menit · 5 bab MP3 · PDF 24 hlm.",
+      "hk.meta.energy": "90 menit · 5 bab MP3 · PDF 24 hlm.",
+      "hk.meta.hvac": "91 menit · 5 bab MP3 · PDF 24 hlm.",
+      "hk.c.gas.desc": "Dasar gas, pembakaran dan ledakan; revisi UU Gas Tekanan Tinggi 2026; LPG dan gas kota; hukum hidrogen, peralatan gas, instrumentasi dan tahan ledakan; angka dan rumus penting — 89 menit, 5 bab MP3 + PDF 24 halaman.",
+      "hk.c.energy.desc": "Pengoperasian boiler; peralatan bantu dan alat keselamatan; bahan bakar, pembakaran, draf dan pemanas; efisiensi termal, kontrol, perpipaan, operasi, kualitas air dan keselamatan; regulasi energi — 90 menit, 5 bab MP3 + PDF 24 halaman.",
+      "hk.c.hvac.desc": "Mesin pendingin; tata udara, boiler dan perpipaan; pemeliharaan, keselamatan dan regulasi; peralatan kontrol dan listrik; angka dan undang-undang penting — 91 menit, 5 bab MP3 + PDF 24 halaman."
     },
     "vi": {
       "meta.title": "Kevinshim — Tư vấn AI · Tự động hóa nội dung · Thiết kế ứng dụng",
@@ -3081,9 +3776,9 @@
       "ah.line1": "Đừng trả phí đăng ký cho từng ứng dụng mỗi tháng.",
       "ah.line2": "Cài một lõi miễn phí, rồi gắn thêm đúng thứ bạn cần.",
       "ah.m1": "Lõi độc lập $0/tháng · tự cập nhật không cần chạm",
-      "ah.m2": "Tài liệu hiện trường ngoại tuyến · HWP/HWPX hai chiều",
-      "ah.m3": "Trợ lý màn hình từ xa một chạm",
-      "ah.m4": "Đám mây cá nhân trên lưu trữ ngoài",
+      "ah.m2": "Mọi định dạng tài liệu · HWP · HWPX · PDF · Word · Excel · PPT · TXT · ảnh · HWP↔HWPX hai chiều",
+      "ah.m3": "Trợ lý màn hình từ xa One-Step",
+      "ah.m4": "Đám mây cá nhân trên lưu trữ ngoài · phí thuê bao X",
       "ah.coming": "Sắp ra mắt",
       "ah.phil.label": "Ba triết lý thiết kế",
       "ah.phil1": "Đơn giản như iPhone.",
@@ -3101,7 +3796,46 @@
       "bf.title": "Nhật ký dữ liệu công khai",
       "bf.sub": "Nhật ký dữ liệu thị trường hằng ngày từ các số liệu đã kiểm chứng trên sàn và API công khai, tổng hợp theo UTC.",
       "bf.cta": "Xem nhật ký dữ liệu",
-      "notice.summary": "Xem thông báo pháp lý & điều khoản"
+      "notice.summary": "Xem thông báo pháp lý & điều khoản",
+      "ah.cta.apk": "⬇ Tải miễn phí (.apk)",
+      "ah.m5": "Tiện ích Chrome / Edge · 4 công cụ chính miễn phí · sắp ra mắt",
+      "ah.tile.guide": "Cách dùng · QR",
+      "ah.tile.tg": "Telegram",
+      "ah.tile.video": "Video 15 giây",
+      "qr.scan": "Hướng camera điện thoại vào mã QR để mở hướng dẫn sử dụng.",
+      "qr.step1": "① Cài APK miễn phí",
+      "qr.step2": "② Mở ứng dụng",
+      "qr.step3": "③ Mở rộng ngay qua QR/liên kết",
+      "qr.open": "Mở hướng dẫn sử dụng",
+      "qr.close": "Đóng",
+      "qr.label": "Mã QR hướng dẫn sử dụng",
+      "hk.title": "Haekgija — Ôn thi chứng chỉ kỹ thuật quốc gia Q-Net",
+      "hk.sub": "Sách nói Haekgija cho kỳ thi chứng chỉ kỹ thuật quốc gia Q-Net. Tìm 3 tựa hiện có và các môn sắp mở rộng.",
+      "hk.search.label": "Tìm chứng chỉ",
+      "hk.search.ph": "Tìm chứng chỉ (vd: 가스기능사)",
+      "hk.group.ready": "Đang bán",
+      "hk.group.soon": "Sắp mở rộng · Đang chuẩn bị · Nhận yêu cầu",
+      "hk.soon.tag": "Sắp có · Nhận yêu cầu",
+      "hk.more": "Xem thêm",
+      "hk.less": "Thu gọn",
+      "hk.soon.note": "※ Các chứng chỉ dự kiến chưa được bán. Môn được yêu cầu nhiều sẽ được sản xuất trước.",
+      "hk.empty": "Không có kết quả. Hãy gửi yêu cầu cho chứng chỉ bạn muốn.",
+      "hk.request": "Gửi yêu cầu",
+      "hk.howto": "Cách mua",
+      "hk.howto.body": "Thanh toán 350 Stars trong Telegram @haekgija_stars_bot để nhận ngay 5 chương MP3 và PDF 24 trang.",
+      "hk.buy": "Mua bằng 350 Stars",
+      "hk.guide": "Trang hướng dẫn Haekgija",
+      "hk.state.ready": "Đang bán · 350 Stars",
+      "hk.soon.desc": "Sách nói ôn thi chứng chỉ kỹ thuật quốc gia Q-Net đang được chuẩn bị. Chứng chỉ được yêu cầu nhiều sẽ lên đầu hàng sản xuất.",
+      "hk.howto.soon": "Cách gửi yêu cầu",
+      "hk.soon.howto": "Chứng chỉ này chưa được bán. Hãy yêu cầu qua Telegram @haekgija_stars_bot hoặc kênh @haekgija.",
+      "hk.channels": "Kênh chính thức Haekgija",
+      "hk.meta.gas": "89 phút · 5 chương MP3 · PDF 24 trang",
+      "hk.meta.energy": "90 phút · 5 chương MP3 · PDF 24 trang",
+      "hk.meta.hvac": "91 phút · 5 chương MP3 · PDF 24 trang",
+      "hk.c.gas.desc": "Khái quát khí, cháy nổ; sửa đổi Luật An toàn khí áp suất cao 2026; LPG và khí đô thị; luật hydro, thiết bị khí, đo lường và chống nổ; ôn tập số liệu và công thức — 89 phút, 5 chương MP3 + PDF 24 trang.",
+      "hk.c.energy.desc": "Vận hành lò hơi; thiết bị phụ và thiết bị an toàn; nhiên liệu, cháy, thông gió và sưởi; hiệu suất nhiệt, điều khiển, đường ống, vận hành, chất lượng nước và an toàn; quy định năng lượng — 90 phút, 5 chương MP3 + PDF 24 trang.",
+      "hk.c.hvac.desc": "Máy lạnh; điều hòa không khí, lò hơi và đường ống; bảo trì, an toàn và quy định; thiết bị điều khiển và điện; số liệu và luật quan trọng — 91 phút, 5 chương MP3 + PDF 24 trang."
     },
     "th": {
       "meta.title": "Kevinshim — ที่ปรึกษา AI · ระบบอัตโนมัติคอนเทนต์ · ออกแบบแอป",
@@ -3244,9 +3978,9 @@
       "ah.line1": "เลิกจ่ายค่าสมาชิกแยกทุกแอปทุกเดือน",
       "ah.line2": "ติดตั้งแกนกลางฟรีหนึ่งตัว แล้วเสียบเฉพาะสิ่งที่ต้องใช้",
       "ah.m1": "แกนอิสระ $0/เดือน · อัปเดตอัตโนมัติโดยไม่ต้องแตะ",
-      "ah.m2": "เอกสารภาคสนามออฟไลน์ · HWP/HWPX สองทาง",
-      "ah.m3": "ตัวช่วยหน้าจอระยะไกลในแตะเดียว",
-      "ah.m4": "คลาวด์ส่วนตัวบนที่จัดเก็บภายนอก",
+      "ah.m2": "รองรับทุกเอกสาร · HWP · HWPX · PDF · Word · Excel · PPT · TXT · รูปภาพ · HWP↔HWPX สองทาง",
+      "ah.m3": "ตัวช่วยหน้าจอระยะไกล One-Step",
+      "ah.m4": "คลาวด์ส่วนตัวบนหน่วยความจำภายนอก · ค่าสมาชิกรายเดือน X",
       "ah.coming": "เร็ว ๆ นี้",
       "ah.phil.label": "3 ปรัชญาการออกแบบ",
       "ah.phil1": "เรียบง่ายเหมือน iPhone",
@@ -3264,7 +3998,46 @@
       "bf.title": "บันทึกข้อมูลสาธารณะ",
       "bf.sub": "บันทึกข้อมูลตลาดรายวันที่รวบรวมตัวเลขที่ตรวจสอบจากตลาดและ API สาธารณะ ตามเวลา UTC",
       "bf.cta": "ดูบันทึกข้อมูลตลาด",
-      "notice.summary": "แสดงประกาศทางกฎหมายและเงื่อนไข"
+      "notice.summary": "แสดงประกาศทางกฎหมายและเงื่อนไข",
+      "ah.cta.apk": "⬇ ดาวน์โหลดฟรี (.apk)",
+      "ah.m5": "ส่วนขยาย Chrome / Edge · เครื่องมือหลัก 4 อย่างฟรี · เร็ว ๆ นี้",
+      "ah.tile.guide": "วิธีใช้ · QR",
+      "ah.tile.tg": "Telegram",
+      "ah.tile.video": "วิดีโอ 15 วินาที",
+      "qr.scan": "ส่องกล้องโทรศัพท์ไปที่ QR เพื่อเปิดคู่มือการใช้งานทันที",
+      "qr.step1": "① ติดตั้ง APK ฟรี",
+      "qr.step2": "② เปิดแอป",
+      "qr.step3": "③ ต่อยอดทันทีด้วย QR/ลิงก์",
+      "qr.open": "เปิดคู่มือการใช้งาน",
+      "qr.close": "ปิด",
+      "qr.label": "คิวอาร์โค้ดคู่มือการใช้งาน",
+      "hk.title": "Haekgija — เตรียมสอบคุณวุฒิวิชาชีพแห่งชาติ Q-Net",
+      "hk.sub": "หนังสือเสียง Haekgija สำหรับการสอบคุณวุฒิวิชาชีพแห่งชาติ Q-Net ค้นหา 3 รายการที่พร้อมขายและรายการที่จะขยายเพิ่ม",
+      "hk.search.label": "ค้นหาสาขาวิชาชีพ",
+      "hk.search.ph": "ค้นหาสาขาวิชาชีพ (เช่น 가스기능사)",
+      "hk.group.ready": "พร้อมขายตอนนี้",
+      "hk.group.soon": "จะขยายเพิ่ม · กำลังเตรียม · รับคำขอ",
+      "hk.soon.tag": "เร็ว ๆ นี้ · รับคำขอ",
+      "hk.more": "ดูเพิ่มเติม",
+      "hk.less": "ย่อ",
+      "hk.soon.note": "※ สาขาที่จะขยายเพิ่มยังไม่เปิดขาย จะผลิตตามลำดับสาขาที่มีผู้ขอมากที่สุดก่อน",
+      "hk.empty": "ไม่พบผลลัพธ์ ส่งคำขอสาขาที่คุณต้องการได้เลย",
+      "hk.request": "ส่งคำขอ",
+      "hk.howto": "วิธีซื้อ",
+      "hk.howto.body": "จ่าย 350 Stars ใน Telegram @haekgija_stars_bot แล้วรับ MP3 5 บทและ PDF 24 หน้าทันที",
+      "hk.buy": "ซื้อด้วย 350 Stars",
+      "hk.guide": "หน้าแนะนำ Haekgija",
+      "hk.state.ready": "พร้อมขาย · 350 Stars",
+      "hk.soon.desc": "หนังสือเสียงเตรียมสอบคุณวุฒิวิชาชีพแห่งชาติ Q-Net กำลังอยู่ในระหว่างการเตรียม สาขาที่มีผู้ขอมากจะได้คิวผลิตก่อน",
+      "hk.howto.soon": "วิธีส่งคำขอ",
+      "hk.soon.howto": "ยังไม่เปิดขาย ส่งคำขอได้ทาง Telegram @haekgija_stars_bot หรือช่อง @haekgija",
+      "hk.channels": "ช่องทางทางการของ Haekgija",
+      "hk.meta.gas": "89 นาที · MP3 5 บท · PDF 24 หน้า",
+      "hk.meta.energy": "90 นาที · MP3 5 บท · PDF 24 หน้า",
+      "hk.meta.hvac": "91 นาที · MP3 5 บท · PDF 24 หน้า",
+      "hk.c.gas.desc": "พื้นฐานก๊าซ การเผาไหม้และการระเบิด กฎหมายก๊าซแรงดันสูงฉบับแก้ไข 2026 LPG และก๊าซเมือง กฎหมายไฮโดรเจน อุปกรณ์ก๊าซ การวัดและป้องกันระเบิด สรุปตัวเลขและสูตรสำคัญ — 89 นาที MP3 5 บท + PDF 24 หน้า",
+      "hk.c.energy.desc": "การเดินหม้อไอน้ำ อุปกรณ์เสริมและอุปกรณ์ความปลอดภัย เชื้อเพลิง การเผาไหม้ การระบายอากาศและทำความร้อน ประสิทธิภาพความร้อน การควบคุม ท่อ การเดินระบบ คุณภาพน้ำและความปลอดภัย กฎหมายพลังงาน — 90 นาที MP3 5 บท + PDF 24 หน้า",
+      "hk.c.hvac.desc": "เครื่องทำความเย็น ปรับอากาศ หม้อไอน้ำและท่อ บำรุงรักษาความปลอดภัยและกฎหมาย อุปกรณ์ควบคุมและไฟฟ้า สรุปตัวเลขและกฎหมายสำคัญ — 91 นาที MP3 5 บท + PDF 24 หน้า"
     },
     "fr": {
       "meta.title": "Kevinshim — Conseil IA · Automatisation de contenu · Conception d’applications",
@@ -3407,9 +4180,9 @@
       "ah.line1": "Arrêtez de payer un abonnement par app chaque mois.",
       "ah.line2": "Installez un cœur gratuit, puis n’ajoutez que ce qu’il vous faut.",
       "ah.m1": "Cœur autonome à 0 $/mois · mise à jour automatique sans toucher",
-      "ah.m2": "Documents de terrain hors ligne · HWP/HWPX bidirectionnel",
-      "ah.m3": "Assistant d’écran à distance en un geste",
-      "ah.m4": "Cloud personnel sur stockage externe",
+      "ah.m2": "Tous les documents · HWP · HWPX · PDF · Word · Excel · PPT · TXT · photos · HWP↔HWPX bidirectionnel",
+      "ah.m3": "Assistant d’écran à distance One-Step",
+      "ah.m4": "Cloud personnel sur stockage externe · abonnement X",
       "ah.coming": "Bientôt disponible",
       "ah.phil.label": "Trois principes de conception",
       "ah.phil1": "Simple comme iPhone.",
@@ -3427,7 +4200,46 @@
       "bf.title": "Journal des données publiques",
       "bf.sub": "Un journal quotidien de données de marché, chiffres vérifiés sur des bourses et API publiques, compilé en UTC.",
       "bf.cta": "Voir le journal des données",
-      "notice.summary": "Afficher les mentions légales et conditions"
+      "notice.summary": "Afficher les mentions légales et conditions",
+      "ah.cta.apk": "⬇ Télécharger gratuitement (.apk)",
+      "ah.m5": "Extension Chrome / Edge · 4 outils clés gratuits · bientôt disponible",
+      "ah.tile.guide": "Mode d’emploi · QR",
+      "ah.tile.tg": "Telegram",
+      "ah.tile.video": "Vidéo de 15 s",
+      "qr.scan": "Visez le QR avec l’appareil photo du téléphone pour ouvrir le guide.",
+      "qr.step1": "① Installez l’APK gratuit",
+      "qr.step2": "② Lancez l’app",
+      "qr.step3": "③ Étendez tout de suite via QR/lien",
+      "qr.open": "Ouvrir le guide d’utilisation",
+      "qr.close": "Fermer",
+      "qr.label": "Code QR du guide d’utilisation",
+      "hk.title": "Haekgija — Préparation aux examens nationaux Q-Net",
+      "hk.sub": "Audiobooks Haekgija pour les examens nationaux Q-Net. Recherchez les 3 titres disponibles et les prochains.",
+      "hk.search.label": "Rechercher une certification",
+      "hk.search.ph": "Rechercher une certification (ex. 가스기능사)",
+      "hk.group.ready": "Disponible maintenant",
+      "hk.group.soon": "Prévu · En préparation · Demandes",
+      "hk.soon.tag": "Bientôt · Demande",
+      "hk.more": "Voir plus",
+      "hk.less": "Réduire",
+      "hk.soon.note": "※ Les certifications prévues ne sont pas encore en vente. Les plus demandées sont produites en premier.",
+      "hk.empty": "Aucun résultat. Envoyez une demande pour la certification souhaitée.",
+      "hk.request": "Faire une demande",
+      "hk.howto": "Comment acheter",
+      "hk.howto.body": "Payez 350 Stars sur Telegram @haekgija_stars_bot et recevez aussitôt les 5 chapitres MP3 et le PDF de 24 pages.",
+      "hk.buy": "Acheter pour 350 Stars",
+      "hk.guide": "Page d’aide Haekgija",
+      "hk.state.ready": "En vente · 350 Stars",
+      "hk.soon.desc": "Un audiobook de préparation à l’examen national Q-Net est en préparation. Les certifications les plus demandées passent en tête de production.",
+      "hk.howto.soon": "Comment faire une demande",
+      "hk.soon.howto": "Pas encore en vente. Demandez-la via Telegram @haekgija_stars_bot ou le canal @haekgija.",
+      "hk.channels": "Canaux officiels Haekgija",
+      "hk.meta.gas": "89 min · 5 chapitres MP3 · PDF 24 p.",
+      "hk.meta.energy": "90 min · 5 chapitres MP3 · PDF 24 p.",
+      "hk.meta.hvac": "91 min · 5 chapitres MP3 · PDF 24 p.",
+      "hk.c.gas.desc": "Bases du gaz, combustion et explosion ; révision 2026 de la loi sur les gaz haute pression ; GPL et gaz urbain ; loi hydrogène, équipements, instrumentation et antidéflagrant ; chiffres et formules clés — 89 min, 5 chapitres MP3 + PDF de 24 pages.",
+      "hk.c.energy.desc": "Exploitation des chaudières ; équipements auxiliaires et sécurités ; combustible, combustion, tirage et chauffage ; rendement thermique, régulation, tuyauterie, conduite, qualité de l’eau et sécurité ; réglementation énergétique — 90 min, 5 chapitres MP3 + PDF de 24 pages.",
+      "hk.c.hvac.desc": "Machines frigorifiques ; climatisation, chaudières et tuyauterie ; maintenance, sécurité et réglementation ; équipements de régulation et électricité ; chiffres et lois clés — 91 min, 5 chapitres MP3 + PDF de 24 pages."
     },
     "de": {
       "meta.title": "Kevinshim — KI-Beratung · Content-Automatisierung · App-Entwicklung",
@@ -3570,9 +4382,9 @@
       "ah.line1": "Hör auf, jede App monatlich zu abonnieren.",
       "ah.line2": "Installiere einen kostenlosen Kern und stecke nur an, was du brauchst.",
       "ah.m1": "Eigenständiger Kern für 0 $/Monat · automatische Updates ohne Tippen",
-      "ah.m2": "Offline-Felddokumente · HWP/HWPX in beide Richtungen",
-      "ah.m3": "Remote-Bildschirmhelfer mit einem Tipp",
-      "ah.m4": "Persönliche Cloud auf externem Speicher",
+      "ah.m2": "Alle Dokumente · HWP · HWPX · PDF · Word · Excel · PPT · TXT · Fotos · HWP↔HWPX in beide Richtungen",
+      "ah.m3": "One-Step-Fernbildschirm-Helfer",
+      "ah.m4": "Persönliche Cloud auf externem Speicher · Abo-Kosten X",
       "ah.coming": "In Vorbereitung",
       "ah.phil.label": "Drei Designprinzipien",
       "ah.phil1": "Einfach wie iPhone.",
@@ -3590,7 +4402,46 @@
       "bf.title": "Öffentliches Datenjournal",
       "bf.sub": "Ein tägliches Marktdaten-Journal mit Zahlen aus öffentlichen Börsen und öffentlichen APIs, zusammengestellt in UTC.",
       "bf.cta": "Datenjournal ansehen",
-      "notice.summary": "Rechtliche Hinweise & Bedingungen anzeigen"
+      "notice.summary": "Rechtliche Hinweise & Bedingungen anzeigen",
+      "ah.cta.apk": "⬇ Kostenlos downloaden (.apk)",
+      "ah.m5": "Chrome-/Edge-Erweiterung · 4 Kernfunktionen gratis · bald verfügbar",
+      "ah.tile.guide": "Anleitung · QR",
+      "ah.tile.tg": "Telegram",
+      "ah.tile.video": "15-Sekunden-Video",
+      "qr.scan": "Richten Sie die Handykamera auf den QR-Code, um die Anleitung zu öffnen.",
+      "qr.step1": "① APK kostenlos installieren",
+      "qr.step2": "② App starten",
+      "qr.step3": "③ Sofort per QR/Link erweitern",
+      "qr.open": "Anleitung öffnen",
+      "qr.close": "Schließen",
+      "qr.label": "QR-Code der Anleitung",
+      "hk.title": "Haekgija — Vorbereitung auf die Q-Net-Berufsprüfungen",
+      "hk.sub": "Haekgija-Hörbücher für die Q-Net-Berufsqualifikationsprüfungen. Durchsuchen Sie die 3 verfügbaren Titel und die geplanten.",
+      "hk.search.label": "Zertifikate suchen",
+      "hk.search.ph": "Zertifikate suchen (z. B. 가스기능사)",
+      "hk.group.ready": "Jetzt erhältlich",
+      "hk.group.soon": "Geplant · In Vorbereitung · Wünsche willkommen",
+      "hk.soon.tag": "Bald · Wunsch",
+      "hk.more": "Mehr anzeigen",
+      "hk.less": "Weniger anzeigen",
+      "hk.soon.note": "※ Geplante Prüfungen sind noch nicht erhältlich. Titel mit den meisten Wünschen werden zuerst produziert.",
+      "hk.empty": "Keine Ergebnisse. Senden Sie einen Wunsch für die gewünschte Qualifikation.",
+      "hk.request": "Jetzt wünschen",
+      "hk.howto": "So kaufen Sie",
+      "hk.howto.body": "Zahlen Sie 350 Stars in Telegram @haekgija_stars_bot und erhalten Sie sofort die 5 MP3-Kapitel und das 24-seitige PDF.",
+      "hk.buy": "Für 350 Stars kaufen",
+      "hk.guide": "Haekgija-Infoseite",
+      "hk.state.ready": "Erhältlich · 350 Stars",
+      "hk.soon.desc": "Ein Hörbuch zur Vorbereitung auf die Q-Net-Prüfung ist in Vorbereitung. Qualifikationen mit den meisten Wünschen rücken in der Produktionsliste nach vorn.",
+      "hk.howto.soon": "So senden Sie einen Wunsch",
+      "hk.soon.howto": "Noch nicht erhältlich. Wünschen Sie sie über Telegram @haekgija_stars_bot oder den Kanal @haekgija.",
+      "hk.channels": "Offizielle Haekgija-Kanäle",
+      "hk.meta.gas": "89 Min. · 5 MP3-Kapitel · 24 S. PDF",
+      "hk.meta.energy": "90 Min. · 5 MP3-Kapitel · 24 S. PDF",
+      "hk.meta.hvac": "91 Min. · 5 MP3-Kapitel · 24 S. PDF",
+      "hk.c.gas.desc": "Gasgrundlagen, Verbrennung und Explosion; Novelle 2026 des Hochdruckgassicherheitsgesetzes; LPG und Stadtgas; Wasserstoffgesetz, Gasanlagen, Messtechnik und Ex-Schutz; Zahlen und Formeln — 89 Min., 5 MP3-Kapitel + 24-seitiges PDF.",
+      "hk.c.energy.desc": "Kesselbetrieb; Hilfsanlagen und Sicherheitseinrichtungen; Brennstoff, Verbrennung, Zug und Heizung; thermischer Wirkungsgrad, Regelung, Rohrleitungen, Betrieb, Wasserqualität und Sicherheit; Energievorschriften — 90 Min., 5 MP3-Kapitel + 24-seitiges PDF.",
+      "hk.c.hvac.desc": "Kältemaschinen; Klima-, Kesselanlagen und Rohrleitungen; Wartung, Sicherheitsmanagement und Vorschriften; Steuerungstechnik und Elektrizität; Zahlen und Gesetze — 91 Min., 5 MP3-Kapitel + 24-seitiges PDF."
     },
     "ru": {
       "meta.title": "Kevinshim — ИИ-консалтинг · Автоматизация контента · Разработка приложений",
@@ -3733,9 +4584,9 @@
       "ah.line1": "Хватит платить за подписку на каждое приложение.",
       "ah.line2": "Установите бесплатное ядро и подключайте только нужное.",
       "ah.m1": "Независимое ядро за $0/мес · автообновление без нажатий",
-      "ah.m2": "Офлайн-документы на месте · HWP/HWPX в обе стороны",
-      "ah.m3": "Удалённый помощник экрана в одно касание",
-      "ah.m4": "Личное облако на внешнем хранилище",
+      "ah.m2": "Все документы · HWP · HWPX · PDF · Word · Excel · PPT · TXT · фото · HWP↔HWPX в обе стороны",
+      "ah.m3": "Удалённый помощник экрана One-Step",
+      "ah.m4": "Личное облако на внешнем накопителе · подписка X",
       "ah.coming": "Скоро",
       "ah.phil.label": "Три принципа дизайна",
       "ah.phil1": "Просто как iPhone.",
@@ -3753,10 +4604,48 @@
       "bf.title": "Журнал открытых данных",
       "bf.sub": "Ежедневный журнал рыночных данных с цифрами из открытых бирж и открытых API, собранный по UTC.",
       "bf.cta": "Смотреть журнал данных",
-      "notice.summary": "Показать правовую информацию и условия"
+      "notice.summary": "Показать правовую информацию и условия",
+      "ah.cta.apk": "⬇ Скачать бесплатно (.apk)",
+      "ah.m5": "Расширение Chrome / Edge · 4 ключевых инструмента бесплатно · скоро",
+      "ah.tile.guide": "Как пользоваться · QR",
+      "ah.tile.tg": "Telegram",
+      "ah.tile.video": "Видео на 15 сек",
+      "qr.scan": "Наведите камеру телефона на QR-код, чтобы открыть руководство.",
+      "qr.step1": "① Установите бесплатный APK",
+      "qr.step2": "② Запустите приложение",
+      "qr.step3": "③ Расширяйте сразу по QR/ссылке",
+      "qr.open": "Открыть руководство",
+      "qr.close": "Закрыть",
+      "qr.label": "QR-код руководства",
+      "hk.title": "Haekgija — Подготовка к национальным экзаменам Q-Net",
+      "hk.sub": "Аудиокниги Haekgija для экзаменов Q-Net. Найдите 3 доступных курса и планируемые.",
+      "hk.search.label": "Поиск квалификаций",
+      "hk.search.ph": "Поиск квалификаций (напр. 가스기능사)",
+      "hk.group.ready": "Можно купить сейчас",
+      "hk.group.soon": "В планах · Готовится · Принимаем заявки",
+      "hk.soon.tag": "Скоро · Заявка",
+      "hk.more": "Показать ещё",
+      "hk.less": "Свернуть",
+      "hk.soon.note": "※ Планируемые курсы ещё не продаются. В первую очередь готовятся самые востребованные.",
+      "hk.empty": "Ничего не найдено. Отправьте заявку на нужную квалификацию.",
+      "hk.request": "Оставить заявку",
+      "hk.howto": "Как купить",
+      "hk.howto.body": "Оплатите 350 Stars в Telegram @haekgija_stars_bot и сразу получите 5 глав MP3 и PDF на 24 страницы.",
+      "hk.buy": "Купить за 350 Stars",
+      "hk.guide": "Страница Haekgija",
+      "hk.state.ready": "В продаже · 350 Stars",
+      "hk.soon.desc": "Аудиокнига для подготовки к экзамену Q-Net готовится. Курсы с наибольшим числом заявок поднимаются в очереди производства.",
+      "hk.howto.soon": "Как оставить заявку",
+      "hk.soon.howto": "Пока не продаётся. Отправьте заявку через Telegram @haekgija_stars_bot или канал @haekgija.",
+      "hk.channels": "Официальные каналы Haekgija",
+      "hk.meta.gas": "89 мин · 5 глав MP3 · PDF 24 стр.",
+      "hk.meta.energy": "90 мин · 5 глав MP3 · PDF 24 стр.",
+      "hk.meta.hvac": "91 мин · 5 глав MP3 · PDF 24 стр.",
+      "hk.c.gas.desc": "Основы газа, горение и взрыв; поправки 2026 г. к закону о безопасности газа высокого давления; LPG и городской газ; водородный закон, газовое оборудование, КИП и взрывозащита; ключевые цифры и формулы — 89 мин, 5 глав MP3 + PDF на 24 страницы.",
+      "hk.c.energy.desc": "Эксплуатация котлов; вспомогательное оборудование и предохранительные устройства; топливо, горение, тяга и отопление; тепловой КПД, автоматика, трубопроводы, эксплуатация, качество воды и безопасность; энергетические нормы — 90 мин, 5 глав MP3 + PDF на 24 страницы.",
+      "hk.c.hvac.desc": "Холодильные машины; кондиционирование, котельные установки и трубопроводы; обслуживание, безопасность и нормативы; системы управления и электрика; ключевые цифры и законы — 91 мин, 5 глав MP3 + PDF на 24 страницы."
     }
   };
-
   var lang = 'ko';
   var theme = 'dark';
 
@@ -3818,6 +4707,10 @@
     document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
       var v = dict[el.getAttribute('data-i18n-aria')];
       if (v !== undefined) el.setAttribute('aria-label', v);
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+      var v = dict[el.getAttribute('data-i18n-placeholder')];
+      if (v !== undefined) el.setAttribute('placeholder', v);
     });
     root.setAttribute('lang', LANG_TAG[lang] || lang);
     document.title = dict['meta.title'];
@@ -4088,6 +4981,105 @@
   if (location.hash && location.hash !== '#top') {
     openTarget(location.hash, false);
   }
+
+  /* ===================== v2.10: QR dialog ===================== */
+  var qrDialog = document.getElementById('qr-dialog');
+  var qrOpenBtn = document.getElementById('qr-open');
+  if (qrDialog && qrOpenBtn) {
+    qrOpenBtn.addEventListener('click', function () {
+      if (typeof qrDialog.showModal === 'function') qrDialog.showModal();
+      else qrDialog.setAttribute('open', '');
+    });
+    var qrCloseBtn = document.getElementById('qr-close');
+    if (qrCloseBtn) qrCloseBtn.addEventListener('click', function () {
+      if (typeof qrDialog.close === 'function') qrDialog.close(); else qrDialog.removeAttribute('open');
+    });
+    qrDialog.addEventListener('click', function (e) {
+      if (e.target === qrDialog) { if (typeof qrDialog.close === 'function') qrDialog.close(); else qrDialog.removeAttribute('open'); }
+    });
+  }
+
+  /* ===================== v2.10: Haekgija Q-Net cert search + more toggle + inline detail ===================== */
+  (function () {
+    var rootHk = document.getElementById('haekgija');
+    if (!rootHk) return;
+    var search = document.getElementById('hk-search');
+    var moreBtn = document.getElementById('hk-more');
+    var moreWrap = document.getElementById('hk-more-wrap');
+    var emptyBox = document.getElementById('hk-empty');
+    var groupReady = document.getElementById('hk-group-ready');
+    var groupSoon = document.getElementById('hk-group-soon');
+    var chips = [].slice.call(rootHk.querySelectorAll('.hk-chip'));
+    var cards = [].slice.call(rootHk.querySelectorAll('.hk-card'));
+    var moreOpen = false;
+    var openCert = null;
+
+    function closeCard() {
+      openCert = null;
+      cards.forEach(function (c) { c.hidden = true; });
+      chips.forEach(function (ch) { ch.classList.remove('is-on'); ch.setAttribute('aria-expanded', 'false'); });
+    }
+
+    function openCard(cert) {
+      var card = rootHk.querySelector('.hk-card[data-cert="' + cert + '"]');
+      if (!card) return;
+      if (openCert === cert) { closeCard(); return; }
+      cards.forEach(function (c) { c.hidden = (c !== card); });
+      chips.forEach(function (ch) {
+        var on = ch.getAttribute('data-cert') === cert;
+        ch.classList.toggle('is-on', on);
+        ch.setAttribute('aria-expanded', on ? 'true' : 'false');
+      });
+      openCert = cert;
+      card.hidden = false;
+      requestAnimationFrame(function () {
+        try { card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) { /* ignore */ }
+      });
+    }
+
+    function applyFilter() {
+      var q = (search && search.value ? search.value : '').trim().toLowerCase();
+      var searching = q.length > 0;
+      var readyShown = 0, soonShown = 0;
+      chips.forEach(function (chip) {
+        var hay = ((chip.getAttribute('data-kw') || '') + ' ' + chip.textContent).toLowerCase();
+        var match = !searching || hay.indexOf(q) !== -1;
+        var isSoon = chip.classList.contains('hk-chip--soon');
+        var visible = match && (!isSoon || searching || moreOpen);
+        chip.hidden = !visible;
+        if (visible) { if (isSoon) soonShown++; else readyShown++; }
+      });
+      if (groupReady) groupReady.hidden = (readyShown === 0);
+      if (moreBtn) moreBtn.hidden = searching;
+      if (moreWrap) moreWrap.hidden = searching ? (soonShown === 0) : !moreOpen;
+      if (groupSoon) groupSoon.hidden = (soonShown === 0);
+      if (emptyBox) emptyBox.hidden = !(searching && (readyShown + soonShown) === 0);
+      if (openCert) {
+        var chipNow = rootHk.querySelector('.hk-chip[data-cert="' + openCert + '"]');
+        if (!chipNow || chipNow.hidden) closeCard();
+      }
+    }
+
+    chips.forEach(function (ch) {
+      ch.addEventListener('click', function () { openCard(ch.getAttribute('data-cert')); });
+    });
+    cards.forEach(function (card) {
+      var btn = card.querySelector('[data-hk-close]');
+      if (btn) btn.addEventListener('click', function () { closeCard(); });
+    });
+    if (moreBtn) {
+      moreBtn.addEventListener('click', function () {
+        moreOpen = !moreOpen;
+        moreBtn.setAttribute('aria-expanded', moreOpen ? 'true' : 'false');
+        applyFilter();
+      });
+    }
+    if (search) {
+      search.addEventListener('input', function () { applyFilter(); });
+      search.addEventListener('search', function () { applyFilter(); });
+    }
+    applyFilter();
+  })();
 })();
 </script>
 </body>
