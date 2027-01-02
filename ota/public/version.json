@@ -1,0 +1,13 @@
+{
+  "channel": "public",
+  "package": "com.aihub.helper",
+  "versionName": "3.7.1",
+  "versionCode": 38,
+  "minSdk": 26,
+  "apkUrl": "https://github.com/gmtdanuri24/ai-hub-helper-releases/releases/download/v3.7.1/AIHubHelper-v3.7.1-public-debug.apk",
+  "sha256": "dabfcef4bab4b144f4b4497cafa636a94d2d9a0e8281fa3cb7bea608f8891f50",
+  "signingCertSha256": "e5d1c9d39863e73d4b2fea20612687983004300b9a42308929a4005e5508c4ca",
+  "certSha256": "e5d1c9d39863e73d4b2fea20612687983004300b9a42308929a4005e5508c4ca",
+  "notes": "자체 OTA 업데이트 · 텍스트 선택 바로 보내기 · 공유 시트로 텍스트 받기. 설치 전 SHA-256과 서명 지문을 앱이 자동 검증합니다.",
+  "publishedAt": "2027-01-02T01:29:46Z"
+}
