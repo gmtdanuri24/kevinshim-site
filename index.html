@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; media-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="author" content="Kevinshim">
-<meta name="kevinshim-build" content="kevinshim-site v2.7 · 2027-01-02 · footer SNS icon bar · i18n 13langs">
+<meta name="kevinshim-build" content="kevinshim-site v2.8 · 2027-01-02 · AI Hub platform expandability · i18n 13langs">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" id="meta-desc" content="Kevinshim 공식 허브 — AI 자문·워크플로 설계, YouTube·Reddit·Telegram 콘텐츠 자동화, Android 앱(AI Hub Helper) 설계·개발.">
 <meta name="theme-color" content="#06060d">
@@ -616,6 +616,96 @@
     .trial-wm { text-align: right; }
   }
 
+  /* ---------- AI Hub platform: one $0 core hub, snap-on modules ---------- */
+  #ai-hub { scroll-margin-top: 76px; padding-top: 12px; padding-bottom: 44px; }
+  .ah-card {
+    position: relative; overflow: hidden;
+    border-radius: 28px; border: 1px solid var(--border);
+    background:
+      radial-gradient(120% 130% at 8% 0%, var(--violet-soft), transparent 58%),
+      radial-gradient(120% 130% at 96% 100%, var(--cyan-soft), transparent 58%),
+      var(--surface);
+    padding: 34px 22px 30px;
+  }
+  .ah-card::after {
+    content: ""; position: absolute; top: 0; left: 24px; right: 24px; height: 1px; pointer-events: none;
+    background: linear-gradient(90deg, transparent, var(--violet), var(--cyan), transparent);
+    opacity: .7;
+  }
+  .ah-intro { position: relative; text-align: center; }
+  .ah-slogan {
+    display: block; width: fit-content; max-width: 100%; margin: 0 auto 16px; padding: 7px 16px;
+    border-radius: 999px; border: 1px solid color-mix(in srgb, var(--cyan) 40%, transparent);
+    background: var(--cyan-soft); color: var(--cyan);
+    font-size: clamp(.84rem, 1.6vw, .96rem); font-weight: 800; letter-spacing: -.01em; line-height: 1.45;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .ah-title {
+    margin: 0 auto; max-width: 28ch;
+    font-size: clamp(1.5rem, 4.4vw, 2.4rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.34;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .ah-line { display: block; }
+  .ah-line-accent {
+    background: var(--hero-grad);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent; -webkit-text-fill-color: transparent;
+    padding-bottom: .06em;
+  }
+  .ah-modules { position: relative; list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 10px; }
+  .ah-module {
+    display: grid; align-items: center; gap: 4px 18px;
+    grid-template-columns: minmax(10.5em, max-content) minmax(0, 1fr) auto;
+    grid-template-areas: "name desc state";
+    padding: 15px 20px; border: 1px solid var(--border); border-radius: 16px;
+    background: var(--surface-2);
+  }
+  .ah-module--core {
+    border-color: color-mix(in srgb, var(--violet) 42%, var(--border));
+    background: linear-gradient(100deg, var(--violet-soft), var(--surface-2) 62%);
+  }
+  .ah-mod-name {
+    grid-area: name; display: inline-flex; align-items: center; gap: 9px;
+    font-size: 1.02rem; font-weight: 800; letter-spacing: -.015em; line-height: 1.3; white-space: nowrap;
+  }
+  .ah-mod-name::before { content: ""; flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; background: var(--grad); }
+  .ah-module--core .ah-mod-name::before { box-shadow: 0 0 0 4px var(--violet-soft); }
+  .ah-mod-desc { grid-area: desc; color: var(--muted); font-size: .93rem; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+  .ah-mod-state {
+    grid-area: state; justify-self: end; display: inline-flex; align-items: center;
+    padding: 4px 11px; border-radius: 999px; border: 1px dashed var(--border-hover);
+    color: var(--dim); font-size: .72rem; font-weight: 800; letter-spacing: .04em; white-space: nowrap;
+  }
+  .ah-philosophy { position: relative; margin-top: 26px; padding-top: 22px; border-top: 1px dashed var(--border); text-align: center; }
+  .ah-phil-label { margin: 0 0 12px; font-size: .74rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+  .ah-phil-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .ah-phil-item { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: .95rem; font-weight: 700; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+  .ah-phil-num { font-size: .7rem; font-weight: 800; letter-spacing: .06em; color: var(--cyan); }
+  .ah-quote {
+    margin: 22px auto 0; max-width: 48ch; text-align: center;
+    font-size: 1rem; font-weight: 800; line-height: 1.6; color: var(--text);
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .ah-quote::before { content: "\201C"; color: var(--cyan); }
+  .ah-quote::after { content: "\201D"; color: var(--cyan); }
+  @media (min-width: 760px) {
+    .ah-card { padding: 44px 40px 38px; }
+    .ah-module { padding: 17px 24px; }
+    .ah-phil-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .ah-phil-item { padding: 0 10px; }
+  }
+  @media (max-width: 640px) {
+    .ah-module {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: "name state" "desc desc";
+      padding: 14px 16px;
+    }
+    .ah-mod-name { white-space: normal; }
+  }
+  @media (max-width: 420px) {
+    .ah-card { padding: 26px 16px 24px; border-radius: 20px; }
+  }
+
   /* ---------- scroll render optimization: below-the-fold sections skip offscreen layout/paint ---------- */
   #services, #principles, #channels, #notice { content-visibility: auto; }
   #services { contain-intrinsic-size: auto 2710px; }
@@ -739,6 +829,51 @@
       <li data-i18n="chip.3">앱 설계 · Android</li>
       <li data-i18n="chip.4">KO · EN · JA</li>
     </ul>
+  </section>
+
+  <!-- ===================== AI HUB PLATFORM · 무료 본체 하나 + 확장 모듈 ===================== -->
+  <section id="ai-hub" class="section wrap" aria-labelledby="ah-title">
+    <div class="ah-card reveal">
+      <div class="ah-intro">
+        <p class="eyebrow" data-i18n="ah.eyebrow">AI HUB PLATFORM</p>
+        <p class="ah-slogan" data-i18n="ah.slogan">매달 결제, 이제 지긋지긋하다. 돈 없다!!</p>
+        <h2 class="ah-title" id="ah-title">
+          <span class="ah-line" data-i18n="ah.line1">매달 앱마다 구독하지 말고,</span>
+          <span class="ah-line ah-line-accent" data-i18n="ah.line2">무료 본체 하나에 필요한 기능만 꽂아 쓰세요.</span>
+        </h2>
+      </div>
+
+      <ol class="ah-modules" aria-label="AI Hub modules">
+        <li class="ah-module ah-module--core">
+          <span class="ah-mod-name">AI Hub Helper</span>
+          <span class="ah-mod-desc" data-i18n="ah.m1">월 0원 독립 코어 · 무탭 자체 업데이트</span>
+        </li>
+        <li class="ah-module">
+          <span class="ah-mod-name">AI Hub Field</span>
+          <span class="ah-mod-desc" data-i18n="ah.m2">오프라인 현장 문서 · HWP/HWPX 양방향</span>
+        </li>
+        <li class="ah-module">
+          <span class="ah-mod-name">AI Hub Screen</span>
+          <span class="ah-mod-desc" data-i18n="ah.m3">1탭 원격 화면 도우미</span>
+          <span class="ah-mod-state" data-i18n="ah.coming">준비 중</span>
+        </li>
+        <li class="ah-module">
+          <span class="ah-mod-name">AI Hub Home</span>
+          <span class="ah-mod-desc" data-i18n="ah.m4">외장 저장소 개인 클라우드</span>
+          <span class="ah-mod-state" data-i18n="ah.coming">준비 중</span>
+        </li>
+      </ol>
+
+      <div class="ah-philosophy">
+        <p class="ah-phil-label" data-i18n="ah.phil.label">3대 설계 철학</p>
+        <ul class="ah-phil-list">
+          <li class="ah-phil-item"><span class="ah-phil-num" aria-hidden="true">01</span><span data-i18n="ah.phil1">겉은 아이폰처럼 심플하게</span></li>
+          <li class="ah-phil-item"><span class="ah-phil-num" aria-hidden="true">02</span><span data-i18n="ah.phil2">속은 안드로이드처럼 다양하게</span></li>
+          <li class="ah-phil-item"><span class="ah-phil-num" aria-hidden="true">03</span><span data-i18n="ah.phil3">수정은 리눅스처럼 자유롭게</span></li>
+        </ul>
+        <p class="ah-quote"><span data-i18n="ah.quote">소비자는 이런 세심함에서 찾아오거든.</span></p>
+      </div>
+    </div>
   </section>
 
   <!-- ===================== FREE TRIAL (3 cards → 1 main CTA) ===================== -->
@@ -1353,7 +1488,21 @@
       'pp.desc': '공개 피드와 공개 API를 정리해 Telegram 다이제스트로 보내는 n8n 워크플로 3종(AI 뉴스 레이더, 공개 통계 다이제스트, 체인지로그 감시)과 README·설치 안내를 ZIP 한 파일로 담았습니다. 커뮤니티 노드 없이 n8n 1.x에서 동작하고, 모든 시간은 UTC 기준입니다.',
       'pp.t4': 'n8n 1.x · 커뮤니티 노드 불필요',
       'pp.cta': 'Pro 팩 구매 — $19',
-      'pp.disclaimer': '※ 일회 구매 디지털 상품입니다. 결제·영수증·환불은 Polar가 처리하며, 패키지는 JSON 검증과 Code 노드 시뮬레이션까지 마쳤고 실제 n8n 가져오기 후 1회 실행 확인을 권장합니다. n8n과 제휴·후원 관계가 없습니다.'
+      'pp.disclaimer': '※ 일회 구매 디지털 상품입니다. 결제·영수증·환불은 Polar가 처리하며, 패키지는 JSON 검증과 Code 노드 시뮬레이션까지 마쳤고 실제 n8n 가져오기 후 1회 실행 확인을 권장합니다. n8n과 제휴·후원 관계가 없습니다.',
+      'ah.eyebrow': 'AI HUB PLATFORM',
+      'ah.slogan': '매달 결제, 이제 지긋지긋하다. 돈 없다!!',
+      'ah.line1': '매달 앱마다 구독하지 말고,',
+      'ah.line2': '무료 본체 하나에 필요한 기능만 꽂아 쓰세요.',
+      'ah.m1': '월 0원 독립 코어 · 무탭 자체 업데이트',
+      'ah.m2': '오프라인 현장 문서 · HWP/HWPX 양방향',
+      'ah.m3': '1탭 원격 화면 도우미',
+      'ah.m4': '외장 저장소 개인 클라우드',
+      'ah.coming': '준비 중',
+      'ah.phil.label': '3대 설계 철학',
+      'ah.phil1': '겉은 아이폰처럼 심플하게',
+      'ah.phil2': '속은 안드로이드처럼 다양하게',
+      'ah.phil3': '수정은 리눅스처럼 자유롭게',
+      'ah.quote': '소비자는 이런 세심함에서 찾아오거든.',
     },
     en: {
       'meta.title': 'Kevinshim — AI Advisory, Content Automation & App Engineering',
@@ -1490,7 +1639,21 @@
       'pp.desc': 'Three n8n workflows that turn public feeds and public APIs into one clean Telegram digest — AI News Radar, Public Stats Digest and Changelog Watcher — plus a README and setup notes in one ZIP. Runs on n8n 1.x with no community nodes, and every time is UTC.',
       'pp.t4': 'n8n 1.x · no community nodes',
       'pp.cta': 'Buy Pro Pack — $19',
-      'pp.disclaimer': '※ One-time digital product. Payment, receipts and refunds are handled by Polar. The pack is validated JSON with Code nodes simulated; run each workflow once after import to confirm. Not affiliated with or endorsed by n8n.'
+      'pp.disclaimer': '※ One-time digital product. Payment, receipts and refunds are handled by Polar. The pack is validated JSON with Code nodes simulated; run each workflow once after import to confirm. Not affiliated with or endorsed by n8n.',
+      'ah.eyebrow': 'AI HUB PLATFORM',
+      'ah.slogan': 'Tired of monthly subscriptions? Own it for $0/mo.',
+      'ah.line1': 'Stop paying per app every month.',
+      'ah.line2': 'Install one $0 core hub, then snap on only what you need.',
+      'ah.m1': '$0/mo standalone core · tap-free self-update',
+      'ah.m2': 'Offline field documents · two-way HWP/HWPX',
+      'ah.m3': 'One-tap remote screen helper',
+      'ah.m4': 'Personal cloud on external storage',
+      'ah.coming': 'Coming soon',
+      'ah.phil.label': 'Three design principles',
+      'ah.phil1': 'Simple like iPhone.',
+      'ah.phil2': 'Flexible like Android.',
+      'ah.phil3': 'Modifiable like Linux.',
+      'ah.quote': 'Users stay for the details you didn’t skip.',
     },
     ja: {
       'meta.title': 'Kevinshim — AIアドバイザリー・コンテンツ自動化・アプリ設計',
@@ -1627,7 +1790,21 @@
       'pp.desc': '公開フィードと公開 API を整理して Telegram ダイジェストにまとめる n8n ワークフロー 3 種（AI ニュースレーダー、公開統計ダイジェスト、変更履歴ウォッチャー）と README・導入手順を 1 つの ZIP にまとめました。コミュニティノード不要で n8n 1.x で動作し、時刻はすべて UTC 基準です。',
       'pp.t4': 'n8n 1.x · コミュニティノード不要',
       'pp.cta': 'Pro パックを購入 — $19',
-      'pp.disclaimer': '※ 買い切りのデジタル商品です。決済・領収書・返金は Polar が処理します。パッケージは JSON 検証と Code ノードのシミュレーションまで実施済みで、実際の n8n への取り込み後に 1 回実行して確認することをおすすめします。n8n とは提携・後援関係はありません。'
+      'pp.disclaimer': '※ 買い切りのデジタル商品です。決済・領収書・返金は Polar が処理します。パッケージは JSON 検証と Code ノードのシミュレーションまで実施済みで、実際の n8n への取り込み後に 1 回実行して確認することをおすすめします。n8n とは提携・後援関係はありません。',
+      'ah.eyebrow': 'AI HUB PLATFORM',
+      'ah.slogan': '毎月の課金、もううんざりだ。お金はない！！',
+      'ah.line1': '毎月アプリごとに課金するのはやめて、',
+      'ah.line2': '無料の本体ひとつに、必要な機能だけ差し込んで使ってください。',
+      'ah.m1': '月0円の独立コア · タップ不要の自動更新',
+      'ah.m2': 'オフライン現場文書 · HWP/HWPX 双方向',
+      'ah.m3': 'ワンタップ遠隔画面アシスタント',
+      'ah.m4': '外部ストレージのパーソナルクラウド',
+      'ah.coming': '準備中',
+      'ah.phil.label': '3つの設計思想',
+      'ah.phil1': '外見はiPhoneのようにシンプルに',
+      'ah.phil2': '中身はAndroidのように自由に',
+      'ah.phil3': '改造はLinuxのように自在に',
+      'ah.quote': 'ユーザーは、こうした細やかさに惹かれてやってくる。',
     },
     'zh-hant': {
       'meta.title': 'Kevinshim — AI 顧問 · 內容自動化 · 應用設計',
@@ -1764,7 +1941,21 @@
       'pp.desc': '3 個 n8n 工作流程，把公開資訊來源與公開 API 整理成一份乾淨的 Telegram 摘要：AI 新聞雷達、公開統計摘要、變更紀錄監測，另附 README 與安裝說明，全部放在同一個 ZIP。無需社群節點，可在 n8n 1.x 執行，所有時間皆為 UTC。',
       'pp.t4': 'n8n 1.x · 無需社群節點',
       'pp.cta': '購買 Pro Pack — $19',
-      'pp.disclaimer': '※ 單次購買的數位商品。付款、收據與退款由 Polar 處理。本包已通過 JSON 驗證與 Code 節點模擬，建議匯入實際 n8n 後先執行一次確認。與 n8n 無合作或背書關係。'
+      'pp.disclaimer': '※ 單次購買的數位商品。付款、收據與退款由 Polar 處理。本包已通過 JSON 驗證與 Code 節點模擬，建議匯入實際 n8n 後先執行一次確認。與 n8n 無合作或背書關係。',
+      'ah.eyebrow': 'AI HUB PLATFORM',
+      'ah.slogan': '每月付費，真的受夠了。沒錢！！',
+      'ah.line1': '別再每個 App 都按月訂閱，',
+      'ah.line2': '只要一個免費本體，需要什麼功能再插上用。',
+      'ah.m1': '月費 0 元的獨立核心 · 免點擊自動更新',
+      'ah.m2': '離線現場文件 · HWP/HWPX 雙向轉換',
+      'ah.m3': '一鍵遠端畫面助手',
+      'ah.m4': '外接儲存個人雲端',
+      'ah.coming': '準備中',
+      'ah.phil.label': '三大設計哲學',
+      'ah.phil1': '外觀像 iPhone 一樣簡潔',
+      'ah.phil2': '內在像 Android 一樣多元',
+      'ah.phil3': '修改像 Linux 一樣自由',
+      'ah.quote': '消費者，就是被這種細心吸引來的。',
     },
     'zh-hans': {
       'meta.title': 'Kevinshim — AI 顾问 · 内容自动化 · 应用设计',
@@ -1901,7 +2092,21 @@
       'pp.desc': '3 个 n8n 工作流，把公开信息源与公开 API 整理成一份干净的 Telegram 摘要：AI 新闻雷达、公开统计摘要、变更记录监测，另附 README 与安装说明，全部放在同一个 ZIP。无需社区节点，可在 n8n 1.x 运行，所有时间均为 UTC。',
       'pp.t4': 'n8n 1.x · 无需社区节点',
       'pp.cta': '购买 Pro Pack — $19',
-      'pp.disclaimer': '※ 单次购买的数字商品。付款、收据与退款由 Polar 处理。本包已通过 JSON 验证与 Code 节点模拟，建议导入实际 n8n 后先运行一次确认。与 n8n 无合作或背书关系。'
+      'pp.disclaimer': '※ 单次购买的数字商品。付款、收据与退款由 Polar 处理。本包已通过 JSON 验证与 Code 节点模拟，建议导入实际 n8n 后先运行一次确认。与 n8n 无合作或背书关系。',
+      'ah.eyebrow': 'AI HUB PLATFORM',
+      'ah.slogan': '每月付费，真的受够了。没钱！！',
+      'ah.line1': '别再每个 App 都按月订阅，',
+      'ah.line2': '只要一个免费本体，需要什么功能再插上用。',
+      'ah.m1': '月费 0 元的独立核心 · 免点击自动更新',
+      'ah.m2': '离线现场文档 · HWP/HWPX 双向转换',
+      'ah.m3': '一键远程画面助手',
+      'ah.m4': '外接存储个人云盘',
+      'ah.coming': '准备中',
+      'ah.phil.label': '三大设计理念',
+      'ah.phil1': '外观像 iPhone 一样简洁',
+      'ah.phil2': '内在像 Android 一样多元',
+      'ah.phil3': '修改像 Linux 一样自由',
+      'ah.quote': '用户，就是被这种细心吸引来的。',
     },
     'es': {
       'meta.title': 'Kevinshim — Consultoría de IA · Automatización de contenidos · Diseño de apps',
@@ -2038,7 +2243,21 @@
       'pp.desc': 'Tres flujos de n8n que convierten fuentes públicas y API públicas en un resumen de Telegram —Radar de noticias de IA, Resumen de estadísticas públicas y Vigilante de registros de cambios—, más un README y notas de instalación en un solo ZIP. Funciona en n8n 1.x sin nodos de la comunidad y todas las horas están en UTC.',
       'pp.t4': 'n8n 1.x · sin nodos de la comunidad',
       'pp.cta': 'Comprar Pro Pack — $19',
-      'pp.disclaimer': '※ Producto digital de pago único. El pago, los recibos y los reembolsos los gestiona Polar. El paquete tiene JSON validado y nodos Code simulados; conviene ejecutar cada flujo una vez tras importarlo. Sin afiliación ni respaldo de n8n.'
+      'pp.disclaimer': '※ Producto digital de pago único. El pago, los recibos y los reembolsos los gestiona Polar. El paquete tiene JSON validado y nodos Code simulados; conviene ejecutar cada flujo una vez tras importarlo. Sin afiliación ni respaldo de n8n.',
+      'ah.eyebrow': 'AI HUB PLATFORM',
+      'ah.slogan': '¿Cansado de pagar cada mes? Hazlo tuyo por $0/mes.',
+      'ah.line1': 'Deja de pagar una suscripción por cada app.',
+      'ah.line2': 'Instala un núcleo gratuito y añade solo lo que necesites.',
+      'ah.m1': 'Núcleo independiente a $0/mes · actualización automática sin toques',
+      'ah.m2': 'Documentos de campo sin conexión · HWP/HWPX en ambos sentidos',
+      'ah.m3': 'Asistente remoto de pantalla con un toque',
+      'ah.m4': 'Nube personal en almacenamiento externo',
+      'ah.coming': 'Próximamente',
+      'ah.phil.label': 'Tres principios de diseño',
+      'ah.phil1': 'Simple como iPhone.',
+      'ah.phil2': 'Flexible como Android.',
+      'ah.phil3': 'Modificable como Linux.',
+      'ah.quote': 'Los usuarios se quedan por los detalles que no te saltaste.',
     },
     'pt': {
       'meta.title': 'Kevinshim — Consultoria de IA · Automação de conteúdo · Design de apps',
@@ -2175,7 +2394,21 @@
       'pp.desc': 'Três fluxos de n8n que transformam feeds e APIs públicas num resumo limpo no Telegram — Radar de notícias de IA, Resumo de estatísticas públicas e Monitor de changelog —, além de README e notas de instalação num único ZIP. Funciona no n8n 1.x sem nós da comunidade e todos os horários estão em UTC.',
       'pp.t4': 'n8n 1.x · sem nós da comunidade',
       'pp.cta': 'Comprar Pro Pack — $19',
-      'pp.disclaimer': '※ Produto digital de pagamento único. Pagamento, recibos e reembolsos são processados pela Polar. O pacote tem JSON validado e nós Code simulados; execute cada fluxo uma vez após importar. Sem afiliação ou endosso do n8n.'
+      'pp.disclaimer': '※ Produto digital de pagamento único. Pagamento, recibos e reembolsos são processados pela Polar. O pacote tem JSON validado e nós Code simulados; execute cada fluxo uma vez após importar. Sem afiliação ou endosso do n8n.',
+      'ah.eyebrow': 'AI HUB PLATFORM',
+      'ah.slogan': 'Cansado de pagar todo mês? É seu por $0/mês.',
+      'ah.line1': 'Pare de pagar assinatura por cada app.',
+      'ah.line2': 'Instale um núcleo gratuito e encaixe só o que você precisa.',
+      'ah.m1': 'Núcleo independente a $0/mês · atualização automática sem toques',
+      'ah.m2': 'Documentos de campo offline · HWP/HWPX nos dois sentidos',
+      'ah.m3': 'Assistente remoto de tela com um toque',
+      'ah.m4': 'Nuvem pessoal em armazenamento externo',
+      'ah.coming': 'Em breve',
+      'ah.phil.label': 'Três princípios de design',
+      'ah.phil1': 'Simples como iPhone.',
+      'ah.phil2': 'Flexível como Android.',
+      'ah.phil3': 'Modificável como Linux.',
+      'ah.quote': 'Os usuários ficam pelos detalhes que você não deixou passar.',
     },
     'id': {
       'meta.title': 'Kevinshim — Konsultan AI · Otomasi Konten · Desain Aplikasi',
@@ -2312,7 +2545,21 @@
       'pp.desc': 'Tiga workflow n8n yang mengubah feed publik dan API publik menjadi satu ringkasan Telegram — AI News Radar, Public Stats Digest, dan Changelog Watcher — plus README dan catatan pemasangan dalam satu ZIP. Berjalan di n8n 1.x tanpa node komunitas, dan semua waktu memakai UTC.',
       'pp.t4': 'n8n 1.x · tanpa node komunitas',
       'pp.cta': 'Beli Pro Pack — $19',
-      'pp.disclaimer': '※ Produk digital sekali bayar. Pembayaran, kuitansi, dan pengembalian dana ditangani Polar. Paket sudah divalidasi JSON dan node Code disimulasikan; jalankan sekali tiap workflow setelah impor. Tidak berafiliasi dengan n8n.'
+      'pp.disclaimer': '※ Produk digital sekali bayar. Pembayaran, kuitansi, dan pengembalian dana ditangani Polar. Paket sudah divalidasi JSON dan node Code disimulasikan; jalankan sekali tiap workflow setelah impor. Tidak berafiliasi dengan n8n.',
+      'ah.eyebrow': 'AI HUB PLATFORM',
+      'ah.slogan': 'Capek bayar tiap bulan? Miliki sendiri $0/bulan.',
+      'ah.line1': 'Berhenti berlangganan tiap aplikasi setiap bulan.',
+      'ah.line2': 'Pasang satu inti gratis, lalu tambahkan hanya yang Anda butuhkan.',
+      'ah.m1': 'Inti mandiri $0/bulan · pembaruan otomatis tanpa ketuk',
+      'ah.m2': 'Dokumen lapangan offline · HWP/HWPX dua arah',
+      'ah.m3': 'Asisten layar jarak jauh sekali ketuk',
+      'ah.m4': 'Cloud pribadi di penyimpanan eksternal',
+      'ah.coming': 'Segera hadir',
+      'ah.phil.label': 'Tiga prinsip desain',
+      'ah.phil1': 'Sederhana seperti iPhone.',
+      'ah.phil2': 'Fleksibel seperti Android.',
+      'ah.phil3': 'Bisa dimodifikasi seperti Linux.',
+      'ah.quote': 'Pengguna bertahan karena detail yang tidak Anda lewatkan.',
     },
     'vi': {
       'meta.title': 'Kevinshim — Tư vấn AI · Tự động hóa nội dung · Thiết kế ứng dụng',
@@ -2449,7 +2696,21 @@
       'pp.desc': 'Ba quy trình n8n biến nguồn tin công khai và API công khai thành một bản tóm tắt Telegram gọn gàng — AI News Radar, Public Stats Digest và Changelog Watcher — kèm README và hướng dẫn cài đặt trong một ZIP. Chạy trên n8n 1.x không cần node cộng đồng, mọi mốc thời gian theo UTC.',
       'pp.t4': 'n8n 1.x · không cần node cộng đồng',
       'pp.cta': 'Mua Pro Pack — $19',
-      'pp.disclaimer': '※ Sản phẩm số trả một lần. Thanh toán, biên nhận và hoàn tiền do Polar xử lý. Gói đã được kiểm tra JSON và mô phỏng node Code; hãy chạy thử mỗi quy trình một lần sau khi nhập. Không liên kết hay được n8n bảo trợ.'
+      'pp.disclaimer': '※ Sản phẩm số trả một lần. Thanh toán, biên nhận và hoàn tiền do Polar xử lý. Gói đã được kiểm tra JSON và mô phỏng node Code; hãy chạy thử mỗi quy trình một lần sau khi nhập. Không liên kết hay được n8n bảo trợ.',
+      'ah.eyebrow': 'AI HUB PLATFORM',
+      'ah.slogan': 'Chán trả tiền hàng tháng? Sở hữu với $0/tháng.',
+      'ah.line1': 'Đừng trả phí đăng ký cho từng ứng dụng mỗi tháng.',
+      'ah.line2': 'Cài một lõi miễn phí, rồi gắn thêm đúng thứ bạn cần.',
+      'ah.m1': 'Lõi độc lập $0/tháng · tự cập nhật không cần chạm',
+      'ah.m2': 'Tài liệu hiện trường ngoại tuyến · HWP/HWPX hai chiều',
+      'ah.m3': 'Trợ lý màn hình từ xa một chạm',
+      'ah.m4': 'Đám mây cá nhân trên lưu trữ ngoài',
+      'ah.coming': 'Sắp ra mắt',
+      'ah.phil.label': 'Ba triết lý thiết kế',
+      'ah.phil1': 'Đơn giản như iPhone.',
+      'ah.phil2': 'Linh hoạt như Android.',
+      'ah.phil3': 'Tùy biến như Linux.',
+      'ah.quote': 'Người dùng ở lại vì những chi tiết bạn không bỏ qua.',
     },
     'th': {
       'meta.title': 'Kevinshim — ที่ปรึกษา AI · ระบบอัตโนมัติคอนเทนต์ · ออกแบบแอป',
@@ -2586,7 +2847,21 @@
       'pp.desc': 'เวิร์กโฟลว์ n8n 3 ชุดที่แปลงฟีดสาธารณะและ API สาธารณะเป็นสรุป Telegram เดียว — AI News Radar, Public Stats Digest และ Changelog Watcher — พร้อม README และคู่มือติดตั้งใน ZIP เดียว ทำงานบน n8n 1.x โดยไม่ต้องใช้ community node และทุกเวลาอ้างอิง UTC',
       'pp.t4': 'n8n 1.x · ไม่ต้องใช้ community node',
       'pp.cta': 'ซื้อ Pro Pack — $19',
-      'pp.disclaimer': '※ สินค้าดิจิทัลจ่ายครั้งเดียว การชำระเงิน ใบเสร็จ และการคืนเงินดำเนินการโดย Polar แพ็กผ่านการตรวจ JSON และจำลอง Code node แล้ว แนะนำให้รันเวิร์กโฟลว์ละหนึ่งครั้งหลังนำเข้า ไม่มีความเกี่ยวข้องหรือการรับรองจาก n8n'
+      'pp.disclaimer': '※ สินค้าดิจิทัลจ่ายครั้งเดียว การชำระเงิน ใบเสร็จ และการคืนเงินดำเนินการโดย Polar แพ็กผ่านการตรวจ JSON และจำลอง Code node แล้ว แนะนำให้รันเวิร์กโฟลว์ละหนึ่งครั้งหลังนำเข้า ไม่มีความเกี่ยวข้องหรือการรับรองจาก n8n',
+      'ah.eyebrow': 'AI HUB PLATFORM',
+      'ah.slogan': 'เบื่อจ่ายรายเดือนแล้วใช่ไหม? ครอบครองในราคา $0/เดือน',
+      'ah.line1': 'เลิกจ่ายค่าสมาชิกแยกทุกแอปทุกเดือน',
+      'ah.line2': 'ติดตั้งแกนกลางฟรีหนึ่งตัว แล้วเสียบเฉพาะสิ่งที่ต้องใช้',
+      'ah.m1': 'แกนอิสระ $0/เดือน · อัปเดตอัตโนมัติโดยไม่ต้องแตะ',
+      'ah.m2': 'เอกสารภาคสนามออฟไลน์ · HWP/HWPX สองทาง',
+      'ah.m3': 'ตัวช่วยหน้าจอระยะไกลในแตะเดียว',
+      'ah.m4': 'คลาวด์ส่วนตัวบนที่จัดเก็บภายนอก',
+      'ah.coming': 'เร็ว ๆ นี้',
+      'ah.phil.label': '3 ปรัชญาการออกแบบ',
+      'ah.phil1': 'เรียบง่ายเหมือน iPhone',
+      'ah.phil2': 'ยืดหยุ่นเหมือน Android',
+      'ah.phil3': 'ปรับแก้ได้เหมือน Linux',
+      'ah.quote': 'ผู้ใช้อยู่ต่อเพราะรายละเอียดที่คุณไม่ข้าม',
     },
     'fr': {
       'meta.title': 'Kevinshim — Conseil IA · Automatisation de contenu · Conception d’applications',
@@ -2723,7 +2998,21 @@
       'pp.desc': 'Trois workflows n8n qui transforment des flux et API publics en un résumé Telegram propre — AI News Radar, Public Stats Digest et Changelog Watcher —, avec un README et des notes d\'installation dans un seul ZIP. Fonctionne sur n8n 1.x sans nœuds communautaires, et toutes les heures sont en UTC.',
       'pp.t4': 'n8n 1.x · sans nœuds communautaires',
       'pp.cta': 'Acheter le Pro Pack — $19',
-      'pp.disclaimer': '※ Produit numérique à achat unique. Le paiement, les reçus et les remboursements sont gérés par Polar. Le pack a des JSON validés et des nœuds Code simulés ; exécutez chaque workflow une fois après l\'import. Sans affiliation ni approbation de n8n.'
+      'pp.disclaimer': '※ Produit numérique à achat unique. Le paiement, les reçus et les remboursements sont gérés par Polar. Le pack a des JSON validés et des nœuds Code simulés ; exécutez chaque workflow une fois après l\'import. Sans affiliation ni approbation de n8n.',
+      'ah.eyebrow': 'AI HUB PLATFORM',
+      'ah.slogan': 'Fatigué des abonnements mensuels ? À vous pour 0 $/mois.',
+      'ah.line1': 'Arrêtez de payer un abonnement par app chaque mois.',
+      'ah.line2': 'Installez un cœur gratuit, puis n’ajoutez que ce qu’il vous faut.',
+      'ah.m1': 'Cœur autonome à 0 $/mois · mise à jour automatique sans toucher',
+      'ah.m2': 'Documents de terrain hors ligne · HWP/HWPX bidirectionnel',
+      'ah.m3': 'Assistant d’écran à distance en un geste',
+      'ah.m4': 'Cloud personnel sur stockage externe',
+      'ah.coming': 'Bientôt disponible',
+      'ah.phil.label': 'Trois principes de conception',
+      'ah.phil1': 'Simple comme iPhone.',
+      'ah.phil2': 'Flexible comme Android.',
+      'ah.phil3': 'Modifiable comme Linux.',
+      'ah.quote': 'Les utilisateurs restent pour les détails que vous n’avez pas négligés.',
     },
     'de': {
       'meta.title': 'Kevinshim — KI-Beratung · Content-Automatisierung · App-Entwicklung',
@@ -2860,7 +3149,21 @@
       'pp.desc': 'Drei n8n-Workflows, die öffentliche Feeds und APIs in einen sauberen Telegram-Digest verwandeln — AI News Radar, Public Stats Digest und Changelog Watcher —, dazu README und Installationshinweise in einem ZIP. Läuft auf n8n 1.x ohne Community-Nodes; alle Zeiten sind in UTC.',
       'pp.t4': 'n8n 1.x · keine Community-Nodes',
       'pp.cta': 'Pro Pack kaufen — $19',
-      'pp.disclaimer': '※ Digitales Produkt zum Einmalkauf. Zahlung, Belege und Erstattungen werden von Polar abgewickelt. Das Paket ist JSON-validiert und die Code-Nodes sind simuliert; bitte jeden Workflow nach dem Import einmal ausführen. Keine Verbindung zu n8n, keine Unterstützung durch n8n.'
+      'pp.disclaimer': '※ Digitales Produkt zum Einmalkauf. Zahlung, Belege und Erstattungen werden von Polar abgewickelt. Das Paket ist JSON-validiert und die Code-Nodes sind simuliert; bitte jeden Workflow nach dem Import einmal ausführen. Keine Verbindung zu n8n, keine Unterstützung durch n8n.',
+      'ah.eyebrow': 'AI HUB PLATFORM',
+      'ah.slogan': 'Monatlich zahlen? Schluss damit. Deins für 0 $/Monat.',
+      'ah.line1': 'Hör auf, jede App monatlich zu abonnieren.',
+      'ah.line2': 'Installiere einen kostenlosen Kern und stecke nur an, was du brauchst.',
+      'ah.m1': 'Eigenständiger Kern für 0 $/Monat · automatische Updates ohne Tippen',
+      'ah.m2': 'Offline-Felddokumente · HWP/HWPX in beide Richtungen',
+      'ah.m3': 'Remote-Bildschirmhelfer mit einem Tipp',
+      'ah.m4': 'Persönliche Cloud auf externem Speicher',
+      'ah.coming': 'In Vorbereitung',
+      'ah.phil.label': 'Drei Designprinzipien',
+      'ah.phil1': 'Einfach wie iPhone.',
+      'ah.phil2': 'Flexibel wie Android.',
+      'ah.phil3': 'Modifizierbar wie Linux.',
+      'ah.quote': 'Nutzer bleiben wegen der Details, die du nicht ausgelassen hast.',
     },
     'ru': {
       'meta.title': 'Kevinshim — ИИ-консалтинг · Автоматизация контента · Разработка приложений',
@@ -2997,7 +3300,21 @@
       'pp.desc': 'Три воркфлоу n8n, которые превращают открытые ленты и публичные API в один аккуратный дайджест в Telegram — AI News Radar, Public Stats Digest и Changelog Watcher —, а также README и инструкция по установке в одном ZIP. Работает на n8n 1.x без community-нод; всё время указано в UTC.',
       'pp.t4': 'n8n 1.x · без community-нод',
       'pp.cta': 'Купить Pro Pack — $19',
-      'pp.disclaimer': '※ Цифровой продукт с разовой оплатой. Платёж, чеки и возврат средств обрабатывает Polar. Пакет проверен валидацией JSON и симуляцией Code-нод; после импорта запустите каждый воркфлоу один раз. Не связано с n8n и не одобрено n8n.'
+      'pp.disclaimer': '※ Цифровой продукт с разовой оплатой. Платёж, чеки и возврат средств обрабатывает Polar. Пакет проверен валидацией JSON и симуляцией Code-нод; после импорта запустите каждый воркфлоу один раз. Не связано с n8n и не одобрено n8n.',
+      'ah.eyebrow': 'AI HUB PLATFORM',
+      'ah.slogan': 'Надоело платить каждый месяц? Ваше за $0/мес.',
+      'ah.line1': 'Хватит платить за подписку на каждое приложение.',
+      'ah.line2': 'Установите бесплатное ядро и подключайте только нужное.',
+      'ah.m1': 'Независимое ядро за $0/мес · автообновление без нажатий',
+      'ah.m2': 'Офлайн-документы на месте · HWP/HWPX в обе стороны',
+      'ah.m3': 'Удалённый помощник экрана в одно касание',
+      'ah.m4': 'Личное облако на внешнем хранилище',
+      'ah.coming': 'Скоро',
+      'ah.phil.label': 'Три принципа дизайна',
+      'ah.phil1': 'Просто как iPhone.',
+      'ah.phil2': 'Гибко как Android.',
+      'ah.phil3': 'Модифицируемо как Linux.',
+      'ah.quote': 'Пользователи остаются ради деталей, которые вы не пропустили.',
     }
   };
 
